@@ -38,12 +38,8 @@ export default function MentorsPage() {
           </header>
 
           <div className="mentors-grid">
-            {mentors.map((mentor, index) => (
+            {mentors.map((mentor) => (
               <article className="mentor-card" key={mentor.name}>
-                <div className="mentor-card-top">
-                  <span className="mentor-index">MENTOR_{String(index + 1).padStart(2, "0")}</span>
-                  <span className="mentor-domain">{mentor.domain}</span>
-                </div>
                 <div className="mentor-photo">
                   <Image
                     src={mentor.image}
