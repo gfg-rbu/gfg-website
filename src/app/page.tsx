@@ -1,2 +1,3 @@
 import HeroPage from "@/routes/hero/page";
-export default function Page() { return <HeroPage />; }
+import HomeScrollSections from "@/components/home-scroll/HomeScrollSections";
+export default function Page() { return <HeroPage><HomeScrollSections /></HeroPage>; }

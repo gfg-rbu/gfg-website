@@ -1,0 +1,7 @@
+:global(.hero#home) {
+  scroll-margin-top: 96px;
+}
+
+.section {
+  scroll-margin-top: 96px;
+}

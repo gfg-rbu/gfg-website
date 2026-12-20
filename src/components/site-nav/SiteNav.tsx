@@ -104,7 +104,7 @@ export default function SiteNav({ active }: {
 
         <Link
           className={`home-nav-link ${active === "events" ? "active" : ""}`}
-          href="/events"
+          href="/#events"
           onClick={() => setMenuOpen(false)}
         >
           EVENTS
@@ -122,7 +122,7 @@ export default function SiteNav({ active }: {
           className={`home-nav-link home-domain-link ${
             active === "domains" ? "active" : ""
           }`}
-          href="/domains"
+          href="/#domains"
           onClick={() => setMenuOpen(false)}
         >
           DOMAINS

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import Hero from "@/components/hero/Hero";
 import FeedbackSection from "@/components/feedback/FeedbackSection";
@@ -46,6 +48,7 @@ function StartupIntro() {
 
 function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
     const closeOnDesktop = () => { if (window.innerWidth > 900) setMenuOpen(false); };
@@ -56,26 +59,39 @@ function SiteNav() {
       window.removeEventListener("resize", closeOnDesktop);
     };
   }, []);
+  useEffect(() => {
+    const sections = ["home", "events", "domains"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSections = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => second.intersectionRatio - first.intersectionRatio);
+      if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
+    }, { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className={`nav ${menuOpen ? "is-menu-open" : ""}`}>
-      <button className="brand" type="button" onClick={() => { setMenuOpen(false); window.location.assign("/#home"); }}>
+      <Link className="brand" href="/#home" onClick={() => setMenuOpen(false)}>
         <img className="brand-logo" src="/assets/gfg-logo.png" alt="" />
-      </button>
+      </Link>
       <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
         <span /><span /><span />
       </button>
       <nav id="site-navigation" aria-label="Main navigation">
-        <a className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</a>
-        <a className="home-nav-link" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</a>
-        <a className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
-        <a className="home-nav-link home-domain-link" href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
+        <Link className={`home-nav-link ${activeSection === "home" ? "active" : ""}`} href="/#home" onClick={() => setMenuOpen(false)}>HOME</Link>
+        <Link className={`home-nav-link ${activeSection === "events" ? "active" : ""}`} href="/#events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
+        <Link className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</Link>
+        <Link className={`home-nav-link home-domain-link ${activeSection === "domains" ? "active" : ""}`} href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
       </nav>
     </header>
   );
 }
 
-export default function HeroPage() {
+export default function HeroPage({ children }: { children?: ReactNode }) {
   const [lightMode, setLightMode] = useState(false);
   useEffect(() => {
     localStorage.setItem("gfg-theme", "dark");
@@ -92,6 +108,7 @@ export default function HeroPage() {
       <SiteNav />
       <main>
         <Hero />
+        {children}
         <FeedbackSection />
       </main>
     </div>
