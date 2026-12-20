@@ -9,6 +9,7 @@ export type DomainMember = {
 };
 
 export type Domain = {
+  number: string;
   slug: string;
   name: string;
   code: string;
@@ -19,7 +20,7 @@ export type Domain = {
   members: DomainMember[];
 };
 
-const domainContent: Omit<Domain, "image" | "gallery">[] = [
+const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
   {
     slug: "technical",
     name: "Technical",
@@ -85,6 +86,7 @@ const domainContent: Omit<Domain, "image" | "gallery">[] = [
 
 export const domains: Domain[] = domainContent.map((domain, index) => ({
   ...domain,
+  number: String(index + 1).padStart(2, "0"),
   image: `/assets/domains/${domain.slug}-01.svg`,
   gallery: [
     { title: "Inside the domain", caption: "A glimpse into the people and work behind the scenes.", image: `/assets/domains/${domain.slug}-01.svg` },
