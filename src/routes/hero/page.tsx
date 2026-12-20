@@ -71,7 +71,6 @@ function SiteNav() {
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>BUILDS</a>
         <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>PEOPLE</a>
-        <a className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
         <a className="home-nav-link home-domain-link" href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
       </nav>
     </header>
