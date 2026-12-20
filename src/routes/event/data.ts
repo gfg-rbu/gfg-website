@@ -36,7 +36,7 @@ export const eventDetails: EventDetail[] = [
     tone: "green",
     registration: "240 BUILDERS",
     status: "OPEN",
-    image: "/assets/events/hackathon-calendar.jpg",
+    image: "/assets/events/hackathon-calendar-doodle.jpg",
   },
   {
     slug: "upcoming-events",
@@ -52,7 +52,7 @@ export const eventDetails: EventDetail[] = [
     tone: "green",
     registration: "180 ATTENDEES",
     status: "OPEN",
-    image: "/assets/events/upcoming-event.jpg",
+    image: "/assets/events/upcoming-event-doodle.jpg",
   },
   {
     slug: "recent-events",
@@ -68,7 +68,7 @@ export const eventDetails: EventDetail[] = [
     tone: "green",
     registration: "OPEN TO ALL",
     status: "OPEN",
-    image: "/assets/events/blogs.jpg",
+    image: "/assets/events/recent-events-doodle.jpg",
     recentEvents: [
       {
         name: "GeekstoberFest",
