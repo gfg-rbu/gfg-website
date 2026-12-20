@@ -32,7 +32,7 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />
       <main>
         <article className="event-detail">
-          <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> BACK TO EVENTS</Link>
+          <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> Back to events</Link>
           <header className="event-detail-header">
             <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>
             <h1>{event.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>

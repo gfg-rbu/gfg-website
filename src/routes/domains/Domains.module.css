@@ -1,23 +1,20 @@
-.page { min-height: 100vh; background: radial-gradient(circle at 88% 12%, rgba(47,141,70,.12), transparent 30rem), #06100c; }
-.catalog, .detail { width: min(100% - 10vw, 1600px); margin: 0 auto; padding: 46px 0 70px; }
-.topline, .bottomline { display:flex; justify-content:space-between; align-items:center; gap:20px; color:var(--grey); font-size:9px; letter-spacing:.14em; }
-.topline .domain-back-link { margin:0; }
+.page { min-height: 100vh; background: #07110c; }
+.catalog, .detail { width: min(100% - 10vw, 1600px); margin: 0 auto; padding: 94px 0 70px; }
+.topline { display:flex; justify-content:space-between; align-items:center; gap:20px; color:var(--grey); font-size:11px; letter-spacing:.11em; }
+.topline .domain-back-link { margin:0; padding:12px 0; font-size:14px; letter-spacing:.04em; }
 .heading { margin: 42px 0 68px; }
-.eyebrow { display:block; color:var(--green-light); font-size:10px; letter-spacing:.18em; }
+.eyebrow { display:block; color:var(--green-light); font-size:13px; letter-spacing:.13em; }
 .eyebrow i { color:var(--grey); font-style:normal; margin-left:10px; }
 .heading h1 { margin:18px 0 12px; color:var(--paper); font:900 clamp(68px, 9vw, 132px)/.88 "Barlow Condensed",sans-serif; letter-spacing:-.035em; }
 .heading h1 em, .detailCopy h1 em, .galleryHeading h2 em { color:var(--green); font-style:normal; }
-.heading p { max-width:540px; color:var(--grey); font-size:12px; line-height:1.8; }
+.heading p { max-width:540px; color:var(--grey); font-size:16px; line-height:1.7; }
 .domainGrid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
-.domainCard { min-height:318px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:30px 16px 26px; overflow:hidden; border:1px solid rgba(67,166,95,.85); background:linear-gradient(145deg,rgba(47,141,70,.12),transparent 58%),rgba(16,32,25,.82); color:var(--paper); clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%); transition:transform .25s ease,background .25s ease; }
+.domainCard { min-height:318px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:30px 16px 26px; overflow:hidden; border:1px solid rgba(67,166,95,.85); background:#102019; color:var(--paper); clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%); transition:transform .25s ease,background .25s ease; }
 .domainCard::before { content:""; position:absolute; width:180px; height:180px; right:-100px; bottom:-80px; border:1px solid rgba(67,166,95,.25); transform:rotate(45deg); }
-.domainCard:hover, .domainCard:focus-visible { transform:translateY(-8px); background:linear-gradient(145deg,rgba(47,141,70,.25),transparent 58%),#102019; outline:none; }
+.domainCard:hover, .domainCard:focus-visible { transform:translateY(-8px); background:#14271c; outline:none; }
 .number { color:var(--grey); font-size:10px; letter-spacing:.16em; }
 .cardTitle { margin:auto 0; text-align:center; font:800 clamp(20px,2vw,31px)/1 "Barlow Condensed",sans-serif; text-transform:uppercase; }
 .cardRule { width:38px; height:3px; background:var(--green); }
-.cardHint { margin-top:13px; color:var(--grey); font-size:8px; letter-spacing:.12em; opacity:0; transform:translateY(5px); transition:.2s ease; }
-.domainCard:hover .cardHint, .domainCard:focus-visible .cardHint { opacity:1; transform:translateY(0); }
-.bottomline { margin-top:76px; padding-top:18px; border-top:1px solid var(--border); }
 .detail { padding-top:38px; }
 .detail > .domain-back-link { margin-bottom:34px; }
 .detailHero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7vw; padding:20px 0 100px; }
@@ -50,13 +47,13 @@
 .theme-light { color-scheme:light; }
 
 @media (max-width:1100px) { .domainGrid { grid-template-columns:repeat(3,minmax(0,1fr)); } .domainCard { min-height:280px; } }
-@media (max-width:760px) { .catalog,.detail { width:calc(100% - 40px); padding-top:28px; } .heading { margin:34px 0 42px; } .domainGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .domainCard { min-height:245px; padding:22px 10px; } .cardTitle { font-size:25px; } .detailHero { grid-template-columns:1fr; gap:30px; padding-bottom:65px; } .heroImage { min-height:300px; } .gallerySection { padding:55px 0; } .galleryGrid { grid-template-columns:1fr; gap:30px; } .galleryImage { height:260px; } .galleryHeading { align-items:start; flex-direction:column; } .footer { flex-direction:column; padding:20px; } }
-@media (max-width:420px) { .domainGrid { grid-template-columns:1fr; } .domainCard { min-height:230px; } .topline > span,.bottomline span:last-child { display:none; } }
+@media (max-width:760px) { .catalog,.detail { width:calc(100% - 40px); padding-top:88px; } .heading { margin:34px 0 42px; } .domainGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .domainCard { min-height:245px; padding:22px 10px; } .cardTitle { font-size:25px; } .detailHero { grid-template-columns:1fr; gap:30px; padding-bottom:65px; } .heroImage { min-height:300px; } .gallerySection { padding:55px 0; } .galleryGrid { grid-template-columns:1fr; gap:30px; } .galleryImage { height:260px; } .galleryHeading { align-items:start; flex-direction:column; } .footer { flex-direction:column; padding:20px; } }
+@media (max-width:420px) { .domainGrid { grid-template-columns:1fr; } .domainCard { min-height:230px; } .topline > span { display:none; } }
 
 .membersSection { padding: 70px 0 90px; border-top: 1px solid var(--border); }
 .memberGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.memberCard { min-width: 0; border: 1px solid rgba(67,166,95,.42); background: linear-gradient(150deg, rgba(47,141,70,.10), transparent 48%), rgba(10,24,17,.72); }
-.memberPhoto { height: 290px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid rgba(67,166,95,.35); background: radial-gradient(circle at 50% 35%, rgba(47,141,70,.25), transparent 55%), #0d1b13; }
+.memberCard { min-width: 0; border: 1px solid rgba(67,166,95,.42); background: #0b1711; }
+.memberPhoto { height: 290px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid rgba(67,166,95,.35); background: #0d1b13; }
 .memberPhoto img { object-fit: cover; object-position: center 30%; transition: transform .45s ease; }
 .memberCard:hover .memberPhoto img { transform: scale(1.045); }
 .memberInitials { color: rgba(238,241,231,.85); font: 900 clamp(76px, 10vw, 130px)/1 "Barlow Condensed", sans-serif; letter-spacing: -.06em; }
@@ -72,3 +69,45 @@
 .memberStats strong { color: var(--green-light); font: 700 22px/1 "Barlow Condensed", sans-serif; }
 @media (max-width: 900px) { .memberGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .membersSection { padding: 55px 0; } .memberGrid { grid-template-columns: 1fr; gap: 16px; } .memberPhoto { height: 320px; } }
+
+.directoryGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.directoryCard { min-width: 0; border: 1px solid rgba(67,166,95,.48); background: #0b1711; transition: border-color .2s ease, background .2s ease; }
+.directoryCard:hover { border-color: rgba(67,166,95,.85); background: #102019; }
+.directoryPhoto { height: clamp(240px, 28vw, 390px); position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid rgba(67,166,95,.38); background: #0d1b13; }
+.directoryPhoto::after { content: ""; position: absolute; width: 58%; aspect-ratio: 1; border: 1px solid rgba(67,166,95,.14); transform: rotate(45deg); pointer-events: none; }
+.directoryInitials { position: relative; z-index: 1; color: rgba(238,241,231,.88); font: 900 clamp(104px, 12vw, 180px)/.85 "Barlow Condensed", sans-serif; letter-spacing: -.06em; }
+.directoryIndex, .directoryLevel { position: absolute; z-index: 2; top: 14px; padding: 9px 11px; color: var(--paper); background: rgba(6,16,12,.84); font-size: 8px; letter-spacing: .14em; }
+.directoryIndex { left: 14px; }
+.directoryLevel { right: 14px; color: var(--green-light); }
+.directoryInfo { padding: 22px 22px 17px; }
+.directoryInfo h3 { margin: 0 0 6px; color: var(--paper); font: 800 clamp(25px, 3vw, 42px)/.98 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.directoryInfo > p { margin: 0; color: var(--green-light); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.directoryFooter { display: flex; justify-content: space-between; gap: 12px; margin-top: 25px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--grey); font-size: 8px; letter-spacing: .13em; }
+@media (max-width: 760px) { .directoryGrid { grid-template-columns: 1fr; gap: 14px; } .directoryPhoto { height: clamp(240px, 65vw, 360px); } .directoryInitials { font-size: clamp(105px, 26vw, 160px); } .directoryInfo { padding: 18px 18px 15px; } }
+@media (prefers-reduced-motion: reduce) { .directoryCard { transition: none; } }
+
+/* Hex tiles keep the catalog cohesive while the roster reads as its own group. */
+.domainGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; padding: 10px 0 0; }
+.domainCard { width: 100%; min-height: 0; aspect-ratio: 1.08; margin: 0; padding: 28px 18px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.domainCard::before { right: 5%; bottom: 8%; width: 100px; height: 100px; }
+.domainCard:nth-child(even) { background: #102019; }
+.domainCard:hover, .domainCard:focus-visible { transform: translateY(-5px); }
+.cardTitle { max-width: 92%; font-size: clamp(22px, 2vw, 31px); }
+.leadershipSection { margin-top: 34px; padding-top: 0; border-top: 0; }
+.leadershipSectionHeader { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.leadershipSectionHeader h1 { margin: 11px 0 0; color: var(--paper); font: 900 clamp(46px, 6vw, 78px)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.025em; }
+.leadershipSectionHeader h1 em { color: var(--green); font-style: normal; }
+.leadershipGrid { width: min(100%, 1050px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto; }
+.leadershipGrid .domainCard { aspect-ratio: 1.12; background: #102019; }
+.leadershipGrid .cardTitle { font-size: clamp(25px, 2.7vw, 38px); }
+@media (max-width: 1150px) { .domainGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .domainGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .leadershipGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .leadershipSection { margin-top: 28px; padding-top: 0; } .leadershipSectionHeader { align-items: flex-start; flex-direction: column; gap: 13px; } }
+@media (max-width: 520px) { .domainGrid, .leadershipGrid { grid-template-columns: 1fr; gap: 7px; } .domainCard { width: min(100%, 400px); aspect-ratio: 1.35; margin: 0 auto; padding: 28px 24px; } .cardTitle { font-size: clamp(27px, 9vw, 38px); } .leadershipGrid .domainCard { aspect-ratio: 1.35; } }
+
+.domainSection { margin-top: 104px; padding-top: 58px; border-top: 1px solid var(--border); }
+.domainSection .heading { margin: 0 0 36px; }
+.domainSection .heading p { max-width: 660px; font-size: 16px; line-height: 1.7; }
+.domainSection .heading h2 { margin: 18px 0 12px; color: var(--paper); font: 900 clamp(62px, 8vw, 112px)/.88 "Barlow Condensed", sans-serif; letter-spacing: -.035em; }
+.domainSection .heading h2 em { color: var(--green); font-style: normal; }
+@media (max-width: 760px) { .domainSection { margin-top: 74px; padding-top: 42px; } .domainSection .heading { margin-bottom: 30px; } .domainSection .heading h2 { font-size: clamp(56px, 12vw, 84px); } }
+@media (prefers-reduced-motion: reduce) { .domainCard { transition: none; } }

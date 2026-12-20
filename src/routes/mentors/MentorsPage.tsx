@@ -28,7 +28,7 @@ export default function MentorsPage() {
       <main>
         <section className="mentors-catalog" aria-label="Chapter mentors">
           <Link className="domain-back-link" href="/#home">
-            <span aria-hidden="true">←</span> BACK HOME
+            <span aria-hidden="true">←</span> Back home
           </Link>
 
           <header className="mentors-page-title">

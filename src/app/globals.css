@@ -375,26 +375,34 @@ img {
 }
 .instagram-link {
   grid-column: 3;
-  height: 100%;
-  padding: 0 18px;
-  color: var(--grey);
+  height: 38px;
+  margin: 0 12px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--paper);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  font-size: 8px;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
   transition:
     color 0.2s,
+    border-color 0.2s,
     background 0.2s;
 }
 .instagram-link:hover {
-  color: var(--green);
-  background: var(--dark-green);
+  color: var(--green-light);
+  border-color: rgba(67, 166, 95, 0.55);
+  background: rgba(47, 141, 70, 0.08);
 }
 .instagram-link svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
 }
 .instagram-link .icon-fill {
   fill: currentColor;
@@ -1128,8 +1136,9 @@ svg {
   padding: 10px 0;
   border-bottom: 1px solid var(--green);
   color: var(--green);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .domain-back-link:hover,
 .domain-back-link:focus-visible {

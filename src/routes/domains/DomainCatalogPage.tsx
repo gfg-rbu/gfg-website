@@ -33,55 +33,42 @@ export default function DomainCatalogPage() {
       <main className={styles.catalog}>
         <div className={styles.topline}>
           <Link className="domain-back-link" href="/#home">
-            ← BACK HOME
+            ← Back home
           </Link>
-          <span>GFG / CAMPUS BODY / 2026</span>
         </div>
 
-        <header className={styles.heading}>
-          <span className={styles.eyebrow}>
-            THE PEOPLE BEHIND THE WORK <i>— 05 DOMAINS</i>
-          </span>
-
-          <h1>
-            OUR <em>DOMAINS</em>
-          </h1>
-
-          <p>
-            Different strengths. One community. Find the space where you want
-            to build.
-          </p>
-        </header>
-
-        <section
-          className={styles.domainGrid}
-          aria-label="Explore our domains"
-        >
-          {domains.map((domain, index) => (
-            <Link
-              className={styles.domainCard}
-              href={`/domains/${domain.slug}`}
-              key={domain.slug}
-            >
-              <span className={styles.number}>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <span className={styles.cardTitle}>{domain.name}</span>
-
-              <span className={styles.cardRule} aria-hidden="true" />
-
-              <span className={styles.cardHint}>
-                EXPLORE DOMAIN ↗
-              </span>
-            </Link>
-          ))}
+        <section className={styles.leadershipSection} aria-labelledby="leadership-heading">
+          <header className={styles.leadershipSectionHeader}>
+            <div>
+              <span className={styles.eyebrow}>THE GFG RBU TEAM</span>
+              <h1 id="leadership-heading">CHAPTER <em>LEADERSHIP.</em></h1>
+            </div>
+          </header>
+          <div className={styles.leadershipGrid} aria-label="Explore leadership teams">
+            {domains.slice(5).map((domain, index) => (
+              <Link className={styles.domainCard} href={`/domains/${domain.slug}`} key={domain.slug}>
+                <span className={styles.cardTitle}>{domain.name}</span>
+                <span className={styles.cardRule} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
         </section>
 
-        <div className={styles.bottomline}>
-          <span>MAKE SOMETHING THAT MATTERS.</span>
-          <span>GFG // RBU</span>
-        </div>
+        <section className={styles.domainSection} aria-labelledby="domains-heading">
+          <header className={styles.heading}>
+            <h2 id="domains-heading">OUR <em>DOMAINS</em></h2>
+            <p>From software and design to media, outreach and events, these are the teams behind GFG RBU.</p>
+          </header>
+          <div className={styles.domainGrid} aria-label="Explore our domains">
+            {domains.slice(0, 5).map((domain, index) => (
+              <Link className={styles.domainCard} href={`/domains/${domain.slug}`} key={domain.slug}>
+                <span className={styles.cardTitle}>{domain.name}</span>
+                <span className={styles.cardRule} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
       </main>
     </div>
   );

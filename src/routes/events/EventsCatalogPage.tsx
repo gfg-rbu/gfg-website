@@ -24,7 +24,7 @@ export default function EventsCatalogPage() {
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />
       <main>
         <section className={styles.catalog} aria-label="Chapter events">
-          <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> BACK HOME</Link>
+          <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> Back home</Link>
 
           <header className={styles.sectionTitle}>
             <div className="section-kicker"><span>01</span><span>EVENTS</span></div>

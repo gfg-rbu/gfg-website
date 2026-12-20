@@ -168,7 +168,7 @@ export default function SiteNav({
         aria-label="Open GFG Campus Body RBU on Instagram"
       >
         <InstagramIcon />
-        <span>@GFG_CAMPUSBODY_RBU</span>
+        <span>@gfg_campusbody_rbu</span>
       </a>
 
       <button

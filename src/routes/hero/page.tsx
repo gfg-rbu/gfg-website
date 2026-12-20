@@ -35,7 +35,7 @@ function StartupIntro() {
       <div className="intro-frame" aria-hidden="true"><span>GFG / COMMUNITY</span><span>EST. 2025</span></div>
       <div className="intro-lockup" aria-hidden="true">
         <div className="intro-mark"><img src="/assets/gfg-logo.png" alt="" /></div>
-        <div className="intro-copy"><h1>GeeksforGeeks</h1><p>A community of builders.</p></div>
+        <div className="intro-copy"><h1>GeeksforGeeks</h1><p>Built by students at RBU.</p></div>
       </div>
       <button className="intro-skip" type="button" onClick={() => setExiting(true)} aria-label="Skip introduction">
         SKIP INTRO <span aria-hidden="true">&times;</span>

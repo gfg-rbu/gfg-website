@@ -26,7 +26,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
     <div className={`app ${styles.page} ${lightMode ? "theme-light" : "theme-dark"}`}>
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="domains" />
       <main className={styles.detail}>
-        <Link className="domain-back-link" href="/domains">← ALL DOMAINS</Link>
+        <Link className="domain-back-link" href="/domains">← All domains</Link>
         <section className={styles.detailHero}>
           <div className={styles.detailCopy}>
             <span className={styles.eyebrow}>DOMAIN_{domain.number} / GFG RBU</span>
@@ -38,34 +38,56 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
         </section>
         <section className={styles.membersSection}>
           <div className={styles.galleryHeading}>
-            <div><span className={styles.eyebrow}>MEET THE BUILDERS / {domain.code}</span><h2>THE PEOPLE <em>BEHIND IT.</em></h2></div>
-            <span>{String(domain.members.length).padStart(2, "0")} / MEMBERS</span>
+            <div>
+              <span className={styles.eyebrow}>{domain.directoryMembers ? "MEET THE TEAM / " + domain.code : `MEET THE BUILDERS / ${domain.code}`}</span>
+              <h2>{domain.directoryMembers ? <>MEET THE <em>{domain.name.toUpperCase()}.</em></> : <>THE PEOPLE <em>BEHIND IT.</em></>}</h2>
+            </div>
+            <span>{String(domain.directoryMembers ? domain.directoryMembers.length : domain.members.length).padStart(2, "0")} / MEMBERS</span>
           </div>
-          <div className={styles.memberGrid}>
-            {domain.members.map((member, index) => (
-              <article className={styles.memberCard} key={`${domain.slug}-${member.name}`}>
-                <div className={styles.memberPhoto}>
-                  {member.image ? (
-                    // Member photos are optional; add them under public/assets/team/.
-                    <Image src={member.image} alt={member.name} fill sizes="(max-width: 700px) 100vw, 33vw" />
-                  ) : (
-                    <span className={styles.memberInitials}>{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
-                  )}
-                  <span className={styles.memberIndex}>0{index + 1}</span>
-                  <span className={styles.memberLevel}>LVL {member.level}</span>
-                </div>
-                <div className={styles.memberInfo}>
-                  <span className={styles.memberCourse}>{member.course}</span>
-                  <h3>{member.name}</h3>
-                  <p className={styles.memberRole}>{member.role}</p>
-                  <p className={styles.memberStack}>{member.stack}</p>
-                  <div className={styles.memberStats}><span>CONTRIBUTIONS</span><strong>{member.contributions}</strong></div>
-                </div>
-              </article>
-            ))}
-          </div>
+          {domain.directoryMembers ? (
+            <div className={styles.directoryGrid}>
+              {domain.directoryMembers.map((member, index) => (
+                <article className={styles.directoryCard} key={member.name}>
+                  <div className={styles.directoryPhoto}>
+                    <span className={styles.directoryInitials} aria-hidden="true">{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
+                    <span className={styles.directoryIndex}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className={styles.directoryLevel}>{domain.code}</span>
+                  </div>
+                  <div className={styles.directoryInfo}>
+                    <h3>{member.name}</h3>
+                    <p>{member.role}</p>
+                    <div className={styles.directoryFooter}><span>GFG / RBU</span><span>TEAM {String(index + 1).padStart(2, "0")}</span></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.memberGrid}>
+              {domain.members.map((member, index) => (
+                <article className={styles.memberCard} key={`${domain.slug}-${member.name}`}>
+                  <div className={styles.memberPhoto}>
+                    {member.image ? (
+                      // Member photos are optional; add them under public/assets/team/.
+                      <Image src={member.image} alt={member.name} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                    ) : (
+                      <span className={styles.memberInitials}>{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
+                    )}
+                    <span className={styles.memberIndex}>0{index + 1}</span>
+                    <span className={styles.memberLevel}>LVL {member.level}</span>
+                  </div>
+                  <div className={styles.memberInfo}>
+                    <span className={styles.memberCourse}>{member.course}</span>
+                    <h3>{member.name}</h3>
+                    <p className={styles.memberRole}>{member.role}</p>
+                    <p className={styles.memberStack}>{member.stack}</p>
+                    <div className={styles.memberStats}><span>CONTRIBUTIONS</span><strong>{member.contributions}</strong></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
-        <section className={styles.gallerySection}>
+        {!domain.directoryMembers && <section className={styles.gallerySection}>
           <div className={styles.galleryHeading}><div><span className={styles.eyebrow}>A CLOSER LOOK</span><h2>INSIDE THE <em>DOMAIN.</em></h2></div><span>01 — 03 / GALLERY</span></div>
           <div className={styles.galleryGrid}>
             {domain.gallery.map((item, index) => (
@@ -75,7 +97,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
               </article>
             ))}
           </div>
-        </section>
+        </section>}
         <Link className={styles.nextDomain} href={`/domains/${nextDomain.slug}`}><span>NEXT DOMAIN / {nextDomain.number}</span><strong>{nextDomain.name} ↗</strong></Link>
       </main>
       <footer className={styles.footer}><span>GFG // CAMPUS BODY RBU</span><Link href="/domains">EXPLORE ALL DOMAINS ↗</Link><span>© 2026</span></footer>
