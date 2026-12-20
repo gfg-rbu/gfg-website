@@ -45,10 +45,6 @@ export default function EventsCatalogPage() {
                 <div className={styles.content}>
                   <span className={styles.index}>EVENT_{String(index + 1).padStart(2, "0")} / {event.type}</span>
                   <h2 className={styles.cardTitle}>{event.title.replace(/\n/g, " ")}</h2>
-                  <dl className={styles.metadata}>
-                    <div><dt>DATE</dt><dd>{event.dateTime}</dd></div>
-                    <div><dt>LOCATION</dt><dd>{event.location}</dd></div>
-                  </dl>
                   <p className={styles.overview}>{event.overview}</p>
                   <span className={styles.cardAction}>VIEW DETAILS <ArrowIcon /></span>
                 </div>

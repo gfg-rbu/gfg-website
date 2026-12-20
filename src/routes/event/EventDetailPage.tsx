@@ -23,8 +23,6 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
   }, [lightMode]);
 
   const metadata = [
-    ["DATE & TIME", event.dateTime],
-    ["LOCATION", event.location],
     ["REGISTRATION", event.registration],
     ["STATUS", event.status],
   ];
@@ -43,6 +41,23 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
           <section className="event-info-strip" aria-label="Event information">
             {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
           </section>
+          {event.recentEvents && event.recentEvents.length > 0 && (
+            <section className="event-recent-list" aria-label="Recently happening events">
+              <span>RECENTLY HAPPENING</span>
+              <div className="event-recent-grid">
+                {event.recentEvents.map((item) => (
+                  <article className="event-recent-card" key={`${item.name}-${item.date}`}>
+                    <div className="event-recent-meta">
+                      <span>RECENT EVENT</span>
+                      <time>DATE: {item.date}</time>
+                    </div>
+                    <h2>{item.name}</h2>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
             {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><Image src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} fill sizes="(max-width: 600px) 100vw, 65vw" /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
           </section>

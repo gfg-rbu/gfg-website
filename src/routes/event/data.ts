@@ -1,3 +1,9 @@
+export type RecentEventItem = {
+  name: string;
+  date: string;
+  description: string;
+};
+
 export type EventDetail = {
   slug: string;
   date: string;
@@ -9,11 +15,10 @@ export type EventDetail = {
   cta: string;
   stamp: string;
   tone: string;
-  dateTime: string;
-  location: string;
   registration: string;
   status: "OPEN" | "CLOSED";
   image: string;
+  recentEvents?: RecentEventItem[];
 };
 
 export const eventDetails: EventDetail[] = [
@@ -29,10 +34,48 @@ export const eventDetails: EventDetail[] = [
     cta: "VIEW CALENDAR",
     stamp: "DEADLINE TRACKER",
     tone: "green",
-    dateTime: "15 NOV 2025 / 09:00 AM",
-    location: "MAIN AUDITORIUM / CAMPUS",
     registration: "240 BUILDERS",
     status: "OPEN",
     image: "/assets/events/hackathon-calendar.jpg",
+  },
+  {
+    slug: "upcoming-events",
+    date: "22",
+    month: "NOV",
+    title: "UPCOMING\nEVENTS",
+    type: "WORKSHOPS. SESSIONS. MEETUPS.",
+    meta: "6 SESSIONS / THIS MONTH",
+    overview:
+      "Hands-on workshops, technical talks and chapter meetups scheduled for the weeks ahead. Join peers to learn new stacks, collaborate on live builds and connect with mentors across domains.",
+    cta: "VIEW SCHEDULE",
+    stamp: "CHAPTER SCHEDULE",
+    tone: "green",
+    registration: "180 ATTENDEES",
+    status: "OPEN",
+    image: "/assets/events/upcoming-event.jpg",
+  },
+  {
+    slug: "recent-events",
+    date: "07",
+    month: "OCT",
+    title: "RECENT\nEVENTS",
+    type: "RECAPS. HIGHLIGHTS. OPEN SOURCE.",
+    meta: "RECENTLY HAPPENING / CHAPTER ARCHIVE",
+    overview:
+      "A look at recent and ongoing chapter events, open-source sprints and community highlights across campus.",
+    cta: "VIEW RECENT",
+    stamp: "RECENTLY HAPPENING",
+    tone: "green",
+    registration: "OPEN TO ALL",
+    status: "OPEN",
+    image: "/assets/events/blogs.jpg",
+    recentEvents: [
+      {
+        name: "GeekstoberFest",
+        date: "7 OCT - 18 OCT",
+        description:
+          "An open source event where your contributions count, contribute, earn points, slay on the leaderboard and win the cash prize.",
+      },
+    ],
   },
 ];
