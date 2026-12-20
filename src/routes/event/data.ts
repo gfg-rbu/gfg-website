@@ -18,24 +18,6 @@ export type EventDetail = {
 
 export const eventDetails: EventDetail[] = [
   {
-    slug: "upcoming-event",
-    date: "02",
-    month: "DEC",
-    title: "UPCOMING\nEVENT",
-    type: "NEXT CHAPTER SESSION",
-    meta: "DETAILS / VENUE / REGISTRATION",
-    overview:
-      "Everything you need for the chapter's next workshop, meetup or build session. Join builders from across campus for a focused day of practical learning, collaborative problem-solving and project shipping.",
-    cta: "VIEW EVENT",
-    stamp: "REGISTRATION OPEN",
-    tone: "paper",
-    dateTime: "02 DEC 2025 / 11:00 AM",
-    location: "INNOVATION LAB / CAMPUS",
-    registration: "128 BUILDERS",
-    status: "OPEN",
-    image: "/assets/events/upcoming-event.jpg",
-  },
-  {
     slug: "hackathon-calendar",
     date: "15",
     month: "NOV",
@@ -52,23 +34,5 @@ export const eventDetails: EventDetail[] = [
     registration: "240 BUILDERS",
     status: "OPEN",
     image: "/assets/events/hackathon-calendar.jpg",
-  },
-  {
-    slug: "blogs",
-    date: "20",
-    month: "DEC",
-    title: "BLOGS",
-    type: "NOTES FROM OUR BUILDERS",
-    meta: "TUTORIALS / PROJECTS / OPINIONS",
-    overview:
-      "Technical notes, project breakdowns and lessons written by chapter members. This editorial session helps builders turn experiments, failures and shipped work into useful stories for the wider developer community.",
-    cta: "READ BLOGS",
-    stamp: "LATEST WRITING",
-    tone: "dark",
-    dateTime: "20 DEC 2025 / 05:00 PM",
-    location: "MEDIA LAB / ONLINE",
-    registration: "64 WRITERS",
-    status: "OPEN",
-    image: "/assets/events/blogs.jpg",
   },
 ];
