@@ -56,8 +56,7 @@ export default function DomainCatalogPage() {
 
         <section className={styles.domainSection} aria-labelledby="domains-heading">
           <header className={styles.heading}>
-            <h2 id="domains-heading">OUR <em>DOMAINS</em></h2>
-            <p>From software and design to media, outreach and events, these are the teams behind GFG RBU.</p>
+            <h2 id="domains-heading">DOMAIN</h2>
           </header>
           <div className={styles.domainGrid} aria-label="Explore our domains">
             {domains.slice(0, 5).map((domain, index) => (

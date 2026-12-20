@@ -66,9 +66,9 @@ function SiteNav() {
         <span /><span /><span />
       </button>
       <nav id="site-navigation" aria-label="Main navigation">
-        <a style={{ fontSize: "15px" }} className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</a>
-        <a style={{ fontSize: "15px" }} className="home-nav-link" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</a>
-        <a style={{ fontSize: "15px" }} className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
+        <a className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</a>
+        <a className="home-nav-link" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</a>
+        <a className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
         <a className="home-nav-link home-domain-link" href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
       </nav>
     </header>
@@ -78,8 +78,8 @@ function SiteNav() {
 export default function HeroPage() {
   const [lightMode, setLightMode] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("gfg-theme");
-    setLightMode(saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches);
+    localStorage.setItem("gfg-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
   }, []);
   useEffect(() => {
     localStorage.setItem("gfg-theme", lightMode ? "light" : "dark");

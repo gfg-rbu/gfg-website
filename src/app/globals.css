@@ -307,16 +307,22 @@ img {
 }
 
 .nav {
-  height: 64px;
+  height: 72px;
   position: fixed;
   z-index: 60;
-  inset: 0 0 auto;
-  border-bottom: 1px solid var(--border);
-  background: rgba(6, 16, 12, 0.94);
-  box-shadow: 0 1px 0 var(--olive-glow);
-  backdrop-filter: blur(12px);
+  top: 12px;
+  left: 50%;
+  right: auto;
+  width: min(890px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  padding: 0 16px;
+  border: 1px solid rgba(210, 228, 214, 0.24);
+  border-radius: 999px;
+  background: rgba(20, 28, 23, 0.42);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2), inset 0 1px rgba(238, 246, 240, 0.12);
+  backdrop-filter: blur(26px) saturate(155%);
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
 }
 .brand {
@@ -324,8 +330,7 @@ img {
   color: var(--paper);
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 clamp(24px, 4vw, 56px);
+  padding: 0 28px 0 12px;
   font-size: 11px;
   letter-spacing: 0.08em;
 }
@@ -336,77 +341,37 @@ img {
   flex: 0 0 auto;
 }
 .nav nav {
-  min-width: 0;
-  position: static;
-  transform: translateX(14px);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   justify-content: center;
-  gap: clamp(12px, 2vw, 36px);
+  gap: clamp(14px, 2vw, 32px);
   font-size: 10px;
   letter-spacing: 0.15em;
   white-space: nowrap;
 }
 .nav nav a {
   position: relative;
-  padding: 22px 0;
-}
-.nav nav a.home-nav-link {
-  font-size: 13px;
-}
-.nav nav a.home-domain-link {
-  font-size: 15px;
-}
-.nav nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 17px;
-  width: 0;
-  height: 1px;
-  background: var(--green);
-  transition: width 0.25s;
-}
-.nav nav a:hover::after,
-.nav nav a.active::after {
-  width: 100%;
-}
-.nav nav a.active {
-  color: var(--green);
-}
-.instagram-link {
-  grid-column: 3;
-  height: 38px;
-  margin: 0 12px;
-  padding: 0 13px;
-  border: 1px solid var(--border);
+  padding: 11px 12px;
   border-radius: 999px;
-  color: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.015em;
-  white-space: nowrap;
   transition:
     color 0.2s,
-    border-color 0.2s,
     background 0.2s;
 }
-.instagram-link:hover {
-  color: var(--green-light);
-  border-color: rgba(67, 166, 95, 0.55);
-  background: rgba(47, 141, 70, 0.08);
+.nav nav a.home-nav-link {
+  font-size: 16px;
 }
-.instagram-link svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
+.nav nav a.home-domain-link {
+  font-size: 17px;
 }
-.instagram-link .icon-fill {
-  fill: currentColor;
-  stroke: none;
+.nav nav a::after {
+  content: none;
+}
+.nav nav a:hover,
+.nav nav a.active {
+  color: #cbd4a6;
+  background: rgba(157, 169, 122, 0.2);
 }
 .live-dot {
   display: inline-block;
@@ -429,7 +394,7 @@ img {
   gap: 24px;
 }
 .theme-toggle {
-  grid-column: 4;
+  grid-column: 3;
   height: 100%;
   padding: 0 16px;
   border-left: 1px solid var(--border);
@@ -2264,7 +2229,14 @@ footer > span.text-\[18px\] {
   background: var(--black);
 }
 .theme-light .nav {
-  background: rgba(245, 241, 230, 0.94);
+  border-color: rgba(16, 23, 19, 0.13);
+  background: rgba(245, 241, 230, 0.86);
+  box-shadow: 0 10px 32px rgba(16, 23, 19, 0.1), inset 0 1px rgba(255, 255, 255, 0.55);
+}
+.theme-light .nav nav a:hover,
+.theme-light .nav nav a.active {
+  color: #435b36;
+  background: rgba(111, 125, 40, 0.13);
 }
 .theme-light .nav-join,
 .theme-light .brutal-button:not(.ghost),
@@ -2461,19 +2433,15 @@ footer > span.text-\[18px\] {
 @media (max-width: 900px) {
   .nav {
     grid-template-columns: 1fr auto auto;
+    border-radius: 24px;
+    width: calc(100vw - 32px);
   }
   .nav nav {
     display: none;
   }
-  .instagram-link {
-    padding: 0 13px;
-    border-left: 1px solid var(--border);
-  }
-  .instagram-link span {
-    display: none;
-  }
   .brand {
-    border: 0;
+    border-right: 0;
+    padding-left: 14px;
   }
   .hero {
     padding-inline: 25px;
@@ -2561,9 +2529,15 @@ footer > span.text-\[18px\] {
   }
   .nav {
     height: 58px;
+    top: 8px;
+    left: 50%;
+    right: auto;
+    width: calc(100vw - 24px);
+    padding: 0 8px;
+    border-radius: 20px;
   }
   .brand {
-    padding: 0 12px;
+    padding: 0 12px 0 6px;
     font-size: 8px;
   }
   .nav-join {
@@ -3549,12 +3523,9 @@ footer > span.text-\[18px\] {
 /* Responsive fit overrides: keep every card and display heading inside the viewport. */
 @media (max-width: 1180px) {
   .nav {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
   .nav nav {
-    display: none;
-  }
-  .instagram-link span {
     display: none;
   }
   .mobile-menu-toggle {
@@ -3589,12 +3560,13 @@ footer > span.text-\[18px\] {
   }
   .nav.is-menu-open nav {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     right: 0;
     left: 0;
     padding: 8px 18px 14px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(6, 16, 12, 0.98);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(6, 16, 12, 0.96);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
     transform: none;
     display: flex;
@@ -3846,7 +3818,6 @@ footer > span.text-\[18px\] {
   .brand {
     padding-inline: 9px;
   }
-  .instagram-link,
   .theme-toggle {
     padding-inline: 10px;
   }
@@ -3902,6 +3873,23 @@ footer > span.text-\[18px\] {
 .mentors-page-heading i {
   color: var(--green);
   font-style: italic;
+}
+.mentors-page-heading i span {
+  color: var(--paper);
+}
+.mentors-page .domain-back-link {
+  margin-bottom: 34px;
+  padding: 0;
+  border: 0;
+  color: var(--grey);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mentors-page .domain-back-link:hover,
+.mentors-page .domain-back-link:focus-visible {
+  color: var(--paper);
 }
 .mentors-grid {
   display: grid;

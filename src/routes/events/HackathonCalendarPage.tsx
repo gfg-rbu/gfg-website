@@ -70,10 +70,7 @@ export default function HackathonCalendarPage() {
     setToday(localToday);
     setActiveMonth(getMonthStart(localToday));
 
-    const saved = localStorage.getItem("gfg-theme");
-    const isLight = saved
-      ? saved === "light"
-      : window.matchMedia("(prefers-color-scheme: light)").matches;
+    const isLight = false;
     themeReady.current = true;
     setLightMode(isLight);
     document.documentElement.style.colorScheme = isLight ? "light" : "dark";
@@ -85,7 +82,7 @@ export default function HackathonCalendarPage() {
   // THEME HOOK: Connect to the main site theme provider/state when one is introduced.
   useEffect(() => {
     if (!themeReady.current) return;
-    localStorage.setItem("gfg-theme", lightMode ? "light" : "dark");
+    localStorage.setItem("gfg-theme", "dark");
     document.documentElement.style.colorScheme = lightMode ? "light" : "dark";
   }, [lightMode]);
 

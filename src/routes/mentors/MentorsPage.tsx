@@ -37,9 +37,7 @@ export default function MentorsPage() {
               <span>MENTORS</span>
             </div>
             <h1 className="mentors-page-heading">
-              THE
-              <br />
-              <i>MENTORS.</i>
+              <i><span>OUR</span> MENTORS</i>
             </h1>
           </header>
 

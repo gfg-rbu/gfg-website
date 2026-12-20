@@ -18,11 +18,7 @@ function subscribeToTheme(onChange: () => void) {
 }
 
 function getThemeSnapshot() {
-  const saved = localStorage.getItem("gfg-theme");
-
-  return saved
-    ? saved === "light"
-    : window.matchMedia("(prefers-color-scheme: light)").matches;
+  return false;
 }
 
 function getServerThemeSnapshot() {
@@ -38,40 +34,13 @@ export function useSiteTheme() {
 }
 
 export function saveSiteTheme(lightMode: boolean) {
-  localStorage.setItem("gfg-theme", lightMode ? "light" : "dark");
+  localStorage.setItem("gfg-theme", "dark");
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
 
-function ThemeIcon({ light }: { light: boolean }) {
-  return light ? (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="3.5" />
-      <path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6 5 5M15 15l1.4 1.4M16.4 3.6 15 5M5 15l-1.4 1.4" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M16.5 13.2A7 7 0 0 1 6.8 3.5 7 7 0 1 0 16.5 13.2Z" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" className="icon-fill" />
-    </svg>
-  );
-}
-
-export default function SiteNav({
-  lightMode,
-  onThemeToggle,
-  active,
-}: {
-  lightMode: boolean;
-  onThemeToggle: () => void;
+export default function SiteNav({ active }: {
+  lightMode?: boolean;
+  onThemeToggle?: () => void;
   active?: "events" | "mentors" | "domains";
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -160,27 +129,6 @@ export default function SiteNav({
         </Link>
       </nav>
 
-      <a
-        className="instagram-link"
-        href="https://www.instagram.com/gfg_campusbody_rbu?rpxt=ZDNlZDc0MzIxNw=="
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Open GFG Campus Body RBU on Instagram"
-      >
-        <InstagramIcon />
-        <span>@gfg_campusbody_rbu</span>
-      </a>
-
-      <button
-        className="theme-toggle"
-        type="button"
-        onClick={onThemeToggle}
-        aria-label={`Switch to ${lightMode ? "dark" : "light"} mode`}
-        title={`Switch to ${lightMode ? "dark" : "light"} mode`}
-      >
-        <ThemeIcon light={lightMode} />
-        <span>{lightMode ? "DARK" : "LIGHT"}</span>
-      </button>
     </header>
   );
 }
