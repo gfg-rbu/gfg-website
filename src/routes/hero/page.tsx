@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import Hero from "@/components/hero/Hero";
+import HomeMoments from "@/components/home-scroll/HomeMoments";
 import FeedbackSection from "@/components/feedback/FeedbackSection";
 
 function StartupIntro() {
@@ -34,7 +35,7 @@ function StartupIntro() {
         if (event.target === event.currentTarget) setVisible(false);
       }}
     >
-      <div className="intro-frame" aria-hidden="true"><span>GFG / COMMUNITY</span><span>EST. 2025</span></div>
+      <div className="intro-frame" aria-hidden="true"><span>GFG / COMMUNITY</span><span>EST. 2026</span></div>
       <div className="intro-lockup" aria-hidden="true">
         <div className="intro-mark"><img src="/assets/gfg-logo.png" alt="" /></div>
         <div className="intro-copy"><h1>GeeksforGeeks</h1><p>Built by students at RBU.</p></div>
@@ -108,6 +109,7 @@ export default function HeroPage({ children }: { children?: ReactNode }) {
       <SiteNav />
       <main>
         <Hero />
+        <HomeMoments />
         {children}
         <FeedbackSection />
       </main>

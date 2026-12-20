@@ -1,0 +1,98 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import styles from "./HomeMoments.module.css";
+
+const motto = "BUILT BY STUDENTS. FOR WHAT'S NEXT.";
+
+export default function HomeMoments() {
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
+  }, []);
+
+  async function copyMotto() {
+    try {
+      await navigator.clipboard.writeText(motto);
+      setCopied(true);
+      if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
+      resetTimer.current = window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function moveMagnet(event: PointerEvent<HTMLAnchorElement>) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) * 0.12;
+    const y = (event.clientY - rect.top - rect.height / 2) * 0.12;
+    event.currentTarget.style.setProperty("--magnet-x", `${x}px`);
+    event.currentTarget.style.setProperty("--magnet-y", `${y}px`);
+  }
+
+  function resetMagnet(event: PointerEvent<HTMLAnchorElement>) {
+    event.currentTarget.style.setProperty("--magnet-x", "0px");
+    event.currentTarget.style.setProperty("--magnet-y", "0px");
+  }
+
+  return (
+    <section className={styles.section} aria-labelledby="home-moments-title">
+      <div className={styles.ticker} aria-hidden="true">
+        <div className={styles.tickerTrack}>
+          {Array.from({ length: 4 }, (_, index) => <span key={index}>MAKE THINGS THAT MATTER <i>✳</i> FIND YOUR PEOPLE <i>✳</i> SHIP SOMETHING REAL <i>✳</i></span>)}
+        </div>
+      </div>
+
+      <div className={styles.content}>
+        <div className={styles.intro}>
+          <span className={styles.eyebrow}>YOUR NEXT MOVE / START HERE</span>
+          <h2 id="home-moments-title">Pick a path.<br /><em>Make some noise.</em></h2>
+          <p>Show up curious. Leave with people to build with and something real to show for it.</p>
+          <button className={styles.motto} type="button" onClick={copyMotto} aria-label="Copy the chapter motto">
+            {copied && <span className={styles.confetti} aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
+            <span>{copied ? "COPIED TO CLIPBOARD" : "COPY OUR MOTTO"}</span>
+            <strong>{motto}</strong>
+            <span className={styles.copyIcon} aria-hidden="true">{copied ? "✓" : "↗"}</span>
+          </button>
+          <span className={styles.liveStatus} role="status" aria-live="polite">{copied ? "Nice. Pass it on." : ""}</span>
+        </div>
+
+        <div className={styles.paths}>
+          <article className={`${styles.pathCard} ${styles.eventCard}`}>
+            <span className={styles.cardIndex}>01 / SHOW UP</span>
+            <span className={styles.cardGlyph} aria-hidden="true">↗</span>
+            <h3>Find your next event.</h3>
+            <p>Workshops, meetups, and the chapter schedule live here.</p>
+            <details className={styles.eventDetails}>
+              <summary>WHAT TO EXPECT <span aria-hidden="true">＋</span></summary>
+              <ul>
+                <li>Pick a session that interests you.</li>
+                <li>Open its details for the latest info.</li>
+                <li>Bring a question, an idea, or a friend.</li>
+              </ul>
+            </details>
+            <Link className={styles.pathLink} href="/events" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>EXPLORE EVENTS <span aria-hidden="true">→</span></Link>
+          </article>
+          <article className={`${styles.pathCard} ${styles.domainCard}`}>
+            <span className={styles.cardIndex}>02 / FIND YOUR CREW</span>
+            <span className={styles.cardGlyph} aria-hidden="true">✳</span>
+            <h3>Build in a domain.</h3>
+            <p>Explore teams, meet collaborators, and find a place to start.</p>
+            <Link className={styles.pathLink} href="/#domains" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE DOMAINS <span aria-hidden="true">→</span></Link>
+          </article>
+          <article className={`${styles.pathCard} ${styles.mentorCard}`}>
+            <span className={styles.cardIndex}>03 / LEVEL UP</span>
+            <span className={styles.cardGlyph} aria-hidden="true">✦</span>
+            <h3>Learn from builders.</h3>
+            <p>Get perspective from people who have been in the build loop.</p>
+            <Link className={styles.pathLink} href="/mentors" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE MENTORS <span aria-hidden="true">→</span></Link>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

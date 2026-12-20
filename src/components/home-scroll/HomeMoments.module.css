@@ -1,0 +1,381 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid #f5f1e6;
+  background: #f5f1e6;
+  color: #06100c;
+}
+
+.ticker {
+  overflow: hidden;
+  border-bottom: 3px solid #06100c;
+  background: #ffe066;
+  white-space: nowrap;
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: ticker 34s linear infinite;
+}
+
+.tickerTrack > span {
+  flex: none;
+  padding: 13px 0;
+  font: 800 12px/1 "Bricolage Grotesque", sans-serif;
+  letter-spacing: .12em;
+}
+
+.tickerTrack i {
+  padding: 0 22px;
+  color: #2f8d46;
+  font-style: normal;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.5fr);
+  gap: clamp(36px, 7vw, 112px);
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(54px, 8vw, 112px) clamp(22px, 6vw, 96px);
+}
+
+.intro {
+  align-self: start;
+  position: sticky;
+  top: 116px;
+}
+
+.eyebrow,
+.cardIndex,
+.motto > span:first-child {
+  display: block;
+  font: 600 10px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .13em;
+}
+
+.eyebrow {
+  color: #2f8d46;
+}
+
+.intro h2 {
+  margin: 22px 0 16px;
+  font: 800 clamp(44px, 5.2vw, 76px)/.9 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.055em;
+}
+
+.intro h2 em {
+  color: #2f8d46;
+  font-style: normal;
+}
+
+.intro > p {
+  max-width: 390px;
+  margin: 0;
+  color: #3a4840;
+  font: 500 14px/1.7 "Figtree", sans-serif;
+}
+
+.motto {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin-top: 30px;
+  padding: 16px 44px 16px 16px;
+  border: 2px solid #06100c;
+  box-shadow: 4px 4px 0 #41c464;
+  background: #fffdf8;
+  color: #06100c;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.motto:hover,
+.motto:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #41c464;
+  outline: none;
+}
+
+.motto > span:first-child {
+  color: #2f8d46;
+}
+
+.motto strong {
+  display: block;
+  margin-top: 7px;
+  font: 800 13px/1.35 "Bricolage Grotesque", sans-serif;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 11px;
+  border: 1px solid #06100c;
+  background: #41c464;
+  animation: confetti-pop 600ms cubic-bezier(.15,.75,.25,1) both;
+}
+
+.confetti i:nth-child(2) { background: #ffe066; animation-delay: 25ms; }
+.confetti i:nth-child(3) { background: #a78bfa; animation-delay: 50ms; }
+.confetti i:nth-child(4) { background: #ff6b6b; animation-delay: 75ms; }
+.confetti i:nth-child(5) { background: #4ecdc4; animation-delay: 100ms; }
+.confetti i:nth-child(6) { background: #ffa552; animation-delay: 125ms; }
+
+.copyIcon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe066;
+  font-size: 16px;
+  transform: translateY(-50%);
+}
+
+.liveStatus {
+  display: block;
+  min-height: 18px;
+  margin-top: 10px;
+  color: #2f8d46;
+  font: 600 11px/1.4 "IBM Plex Mono", monospace;
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pathCard {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.5vw, 32px);
+  border: 3px solid #06100c;
+  box-shadow: 6px 6px 0 #06100c;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms ease;
+}
+
+.pathCard:hover,
+.pathCard:focus-within {
+  transform: translate(-3px, -4px) rotate(-.5deg);
+  box-shadow: 9px 10px 0 #06100c;
+}
+
+.eventCard {
+  background: #41c464;
+}
+
+.domainCard {
+  margin-top: 42px;
+  background: #ffe066;
+}
+
+.mentorCard {
+  grid-column: 1 / -1;
+  min-height: 226px;
+  background: #ffd1d1;
+}
+
+.cardIndex {
+  opacity: .72;
+}
+
+.cardGlyph {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 38px;
+  line-height: 1;
+  transition: transform 220ms ease;
+}
+
+.pathCard:hover .cardGlyph {
+  transform: rotate(12deg) scale(1.12);
+}
+
+.pathCard h3 {
+  max-width: 330px;
+  margin: 42px 0 8px;
+  font: 800 clamp(24px, 2.7vw, 38px)/.95 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.04em;
+}
+
+.pathCard p {
+  max-width: 360px;
+  margin: 0 0 24px;
+  font: 500 13px/1.55 "Figtree", sans-serif;
+}
+
+.eventDetails {
+  width: 100%;
+  margin: 0 0 20px;
+  border-top: 1px solid rgba(6, 16, 12, .42);
+  border-bottom: 1px solid rgba(6, 16, 12, .42);
+  font: 600 10px/1.4 "IBM Plex Mono", monospace;
+}
+
+.eventDetails summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.eventDetails summary::-webkit-details-marker {
+  display: none;
+}
+
+.eventDetails summary:focus-visible {
+  outline: 2px solid #06100c;
+  outline-offset: 3px;
+}
+
+.eventDetails[open] summary span {
+  transform: rotate(45deg);
+}
+
+.eventDetails summary span {
+  font-size: 17px;
+  transition: transform 150ms ease;
+}
+
+.eventDetails ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0 0 12px 16px;
+  font: 500 12px/1.45 "Figtree", sans-serif;
+}
+
+.pathLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 2px solid currentColor;
+  color: inherit;
+  font: 700 10px/1.2 "IBM Plex Mono", monospace;
+  letter-spacing: .06em;
+  text-decoration: none;
+  transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0);
+  transition: transform 130ms ease;
+}
+
+.pathLink span {
+  font-size: 19px;
+  transition: transform 150ms ease;
+}
+
+.pathLink:hover span,
+.pathLink:focus-visible span {
+  transform: translateX(4px);
+}
+
+.pathLink:focus-visible {
+  outline: 3px solid #06100c;
+  outline-offset: 5px;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes confetti-pop {
+  from { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(.7); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--confetti-x, 24px)), calc(-50% + var(--confetti-y, -35px))) rotate(145deg) scale(1); }
+}
+
+.confetti i:nth-child(1) { --confetti-x: -65px; --confetti-y: -34px; }
+.confetti i:nth-child(2) { --confetti-x: -35px; --confetti-y: -58px; }
+.confetti i:nth-child(3) { --confetti-x: 13px; --confetti-y: -53px; }
+.confetti i:nth-child(4) { --confetti-x: 56px; --confetti-y: -27px; }
+.confetti i:nth-child(5) { --confetti-x: -53px; --confetti-y: 24px; }
+.confetti i:nth-child(6) { --confetti-x: 45px; --confetti-y: 26px; }
+
+@media (max-width: 820px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .intro {
+    position: static;
+  }
+
+  .intro h2 {
+    max-width: 600px;
+  }
+
+  .paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .domainCard {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tickerTrack > span {
+    padding-block: 11px;
+    font-size: 10px;
+  }
+
+  .content {
+    padding-inline: 20px;
+  }
+
+  .paths {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .pathCard,
+  .mentorCard {
+    grid-column: auto;
+    min-height: 230px;
+  }
+
+  .domainCard {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation: none;
+  }
+
+  .pathCard,
+  .cardGlyph,
+  .pathLink,
+  .pathLink span,
+  .motto,
+  .eventDetails summary span {
+    transition: none;
+  }
+}

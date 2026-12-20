@@ -578,6 +578,11 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
+  /* Keep desktop links out of the compact bar until the drawer is opened. */
+  .nb .nav nav {
+    display: none;
+  }
+
   .nb .mobile-menu-toggle {
     grid-column: 3;
     justify-self: end;
