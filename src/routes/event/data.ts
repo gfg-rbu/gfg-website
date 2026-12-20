@@ -18,6 +18,7 @@ export type EventDetail = {
   registration: string;
   status: "OPEN" | "CLOSED";
   image: string;
+  cardImage?: string;
   recentEvents?: RecentEventItem[];
 };
 
@@ -37,6 +38,7 @@ export const eventDetails: EventDetail[] = [
     registration: "240 BUILDERS",
     status: "OPEN",
     image: "/assets/events/hackathon-calendar.jpg",
+    cardImage: "/assets/events/hackathon-calendar-december.png",
   },
   {
     slug: "upcoming-events",
@@ -53,6 +55,7 @@ export const eventDetails: EventDetail[] = [
     registration: "180 ATTENDEES",
     status: "OPEN",
     image: "/assets/events/upcoming-event.jpg",
+    cardImage: "/assets/events/upcoming-events-icpc.png",
   },
   {
     slug: "recent-events",
@@ -69,6 +72,7 @@ export const eventDetails: EventDetail[] = [
     registration: "OPEN TO ALL",
     status: "OPEN",
     image: "/assets/events/blogs.jpg",
+    cardImage: "/assets/events/recent-events-geektober.png",
     recentEvents: [
       {
         name: "GeekstoberFest",

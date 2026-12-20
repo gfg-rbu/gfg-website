@@ -27,25 +27,20 @@ export default function EventsCatalogPage() {
           <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> Back home</Link>
 
           <header className={styles.sectionTitle}>
-            <div className="section-kicker"><span>01</span><span>EVENTS</span></div>
             <h1 className={styles.sectionHeading}>
-              CHAPTER
-              <br />
-              <i>EVENTS.</i>
+              CHAPTER{" "}
+              <i>EVENTS</i>
             </h1>
           </header>
 
           <div className={styles.grid}>
-            {eventDetails.map((event, index) => (
+            {eventDetails.map((event) => (
               <Link className={styles.card} key={event.slug} href={`/events/${event.slug}`}>
-                <div className={styles.image}>
-                  <Image src={event.image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
-                  <span className={styles.stamp}>{event.stamp}</span>
+                <div className={`${styles.image} ${event.slug === "hackathon-calendar" ? styles.calendarImage : ""} ${event.slug === "recent-events" ? styles.recentImage : ""} ${event.slug === "upcoming-events" ? styles.upcomingImage : ""}`}>
+                  <Image src={event.cardImage ?? event.image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
                 </div>
                 <div className={styles.content}>
-                  <span className={styles.index}>EVENT_{String(index + 1).padStart(2, "0")} / {event.type}</span>
-                  <h2 className={styles.cardTitle}>{event.title.replace(/\n/g, " ")}</h2>
-                  <p className={styles.overview}>{event.overview}</p>
+                  <h2 className={styles.cardTitle}>{event.title}</h2>
                   <span className={styles.cardAction}>VIEW DETAILS <ArrowIcon /></span>
                 </div>
               </Link>

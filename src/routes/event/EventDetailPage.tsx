@@ -13,6 +13,7 @@ function ArrowIcon() {
 export default function EventDetailPage({ event, index }: { event: EventDetail; index: number }) {
   const [registered, setRegistered] = useState(false);
   const lightMode = useSiteTheme();
+  const simplifyHeader = event.slug === "upcoming-events" || event.slug === "recent-events";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -33,10 +34,10 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
       <main>
         <article className="event-detail">
           <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> Back to events</Link>
-          <header className="event-detail-header">
-            <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>
+          <header className={`event-detail-header ${event.slug === "upcoming-events" ? "upcoming-event-header" : event.slug === "recent-events" ? "recent-event-header" : ""}`}>
+            {!simplifyHeader && <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>}
             <h1>{event.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
-            <p>{event.meta}</p>
+            {!simplifyHeader && <p>{event.meta}</p>}
           </header>
           <section className="event-info-strip" aria-label="Event information">
             {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}

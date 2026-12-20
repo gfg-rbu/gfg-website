@@ -32,10 +32,6 @@ export default function MentorsPage() {
           </Link>
 
           <header className="mentors-page-title">
-            <div className="section-kicker">
-              <span>02</span>
-              <span>MENTORS</span>
-            </div>
             <h1 className="mentors-page-heading">
               <i><span>OUR</span> MENTORS</i>
             </h1>
@@ -58,7 +54,6 @@ export default function MentorsPage() {
                   />
                 </div>
                 <h3 className="mentor-name">{mentor.name}</h3>
-                <p className="mentor-note">{mentor.note}</p>
               </article>
             ))}
           </div>

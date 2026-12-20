@@ -1,7 +1,7 @@
 .page { min-height: 100vh; background: #07110c; }
 .catalog, .detail { width: min(100% - 10vw, 1600px); margin: 0 auto; padding: 94px 0 70px; }
 .topline { display:flex; justify-content:space-between; align-items:center; gap:20px; color:var(--grey); font-size:11px; letter-spacing:.11em; }
-.topline .domain-back-link { margin:0; padding:12px 0; font-size:14px; letter-spacing:.04em; }
+.topline .domain-back-link { margin:0; padding:12px 0; font-size:16px; letter-spacing:.04em; }
 .heading { margin: 42px 0 68px; }
 .eyebrow { display:block; color:var(--green-light); font-size:13px; letter-spacing:.13em; }
 .eyebrow i { color:var(--grey); font-style:normal; margin-left:10px; }
@@ -95,8 +95,8 @@
 .cardTitle { max-width: 92%; font-size: clamp(22px, 2vw, 31px); }
 .leadershipSection { margin-top: 34px; padding-top: 0; border-top: 0; }
 .leadershipSectionHeader { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-.leadershipSectionHeader h1 { margin: 11px 0 0; color: var(--paper); font: 900 clamp(46px, 6vw, 78px)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.025em; }
-.leadershipSectionHeader h1 em { color: var(--green); font-style: normal; }
+.leadershipSectionHeader h1 { margin: 11px 0 0; color: var(--paper); font: 400 clamp(75px, calc(12vw - 10px), 160px)/.95 "Bahiana", sans-serif; letter-spacing: .012em; }
+.leadershipSectionHeader h1 em { color: var(--olive); font-style: normal; }
 .leadershipGrid { width: min(100%, 1050px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto; }
 .leadershipGrid .domainCard { aspect-ratio: 1.12; background: #102019; }
 .leadershipGrid .cardTitle { font-size: clamp(25px, 2.7vw, 38px); }
@@ -107,7 +107,8 @@
 .domainSection { margin-top: 104px; padding-top: 58px; border-top: 1px solid var(--border); }
 .domainSection .heading { margin: 0 0 36px; }
 .domainSection .heading p { max-width: 660px; font-size: 16px; line-height: 1.7; }
-.domainSection .heading h2 { margin: 18px 0 12px; color: var(--paper); font: 900 clamp(62px, 8vw, 112px)/.88 "Barlow Condensed", sans-serif; letter-spacing: -.035em; }
+.domainSection .heading h2 { margin: 18px 0 12px; color: var(--paper); font: 400 clamp(62px, 8vw, 112px)/.95 "Bahiana", sans-serif; letter-spacing: .02em; }
 .domainSection .heading h2 em { color: var(--green); font-style: normal; }
 @media (max-width: 760px) { .domainSection { margin-top: 74px; padding-top: 42px; } .domainSection .heading { margin-bottom: 30px; } .domainSection .heading h2 { font-size: clamp(56px, 12vw, 84px); } }
+@media (max-width: 700px) { .leadershipSectionHeader h1 { font-size: clamp(42px, calc(14vw - 10px), 68px); } }
 @media (prefers-reduced-motion: reduce) { .domainCard { transition: none; } }

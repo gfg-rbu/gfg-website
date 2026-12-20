@@ -148,13 +148,11 @@ export default function HackathonCalendarPage() {
         </Link>
 
         <header className="hackathon-calendar-hero">
-          <span>EVENT / 02 / DATES. DEADLINES. REGISTRATIONS.</span>
           <h1>
             HACKATHON
             <br />
             CALENDAR
           </h1>
-          <p>{events.length} HACKATHONS / ONE CALENDAR</p>
         </header>
 
         <section className="hackathon-info-strip" aria-label="Calendar information">

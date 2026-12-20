@@ -12,26 +12,23 @@
 }
 
 .sectionTitle {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  align-items: start;
   margin: 48px 0 80px;
 }
 
 .sectionHeading {
-  grid-column: 2;
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(85px, 12vw, 170px);
-  font-weight: 900;
-  line-height: 0.82;
+  font-family: "Bahiana", sans-serif;
+  font-size: clamp(75px, calc(12vw - 10px), 160px);
+  font-weight: 400;
+  line-height: 0.95;
   letter-spacing: 0.012em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .sectionHeading i {
-  color: var(--green);
-  font-style: italic;
+  color: var(--olive);
+  font-style: normal;
 }
 
 .grid {
@@ -83,6 +80,20 @@
   transform: scale(1.035);
 }
 
+.calendarImage img,
+.recentImage img,
+.upcomingImage img,
+.card:hover .calendarImage img,
+.card:hover .recentImage img,
+.card:hover .upcomingImage img,
+.card:focus-visible .calendarImage img,
+.card:focus-visible .recentImage img,
+.card:focus-visible .upcomingImage img {
+  object-fit: contain;
+  filter: none;
+  transform: none;
+}
+
 .stamp {
   position: absolute;
   top: 16px;
@@ -109,11 +120,13 @@
 }
 
 .cardTitle {
-  margin: 22px 0 0;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(42px, 4.5vw, 68px);
-  font-weight: 900;
-  line-height: 0.86;
+  margin: 0;
+  font-family: "Bahiana", sans-serif;
+  font-size: clamp(32px, calc(4.5vw - 10px), 58px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  white-space: pre-line;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -214,7 +227,7 @@
   }
 
   .sectionHeading {
-    font-size: clamp(52px, 14vw, 78px);
+    font-size: clamp(42px, calc(14vw - 10px), 68px);
     overflow-wrap: anywhere;
   }
 }

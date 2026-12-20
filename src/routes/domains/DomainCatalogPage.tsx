@@ -41,7 +41,7 @@ export default function DomainCatalogPage() {
           <header className={styles.leadershipSectionHeader}>
             <div>
               <span className={styles.eyebrow}>THE GFG RBU TEAM</span>
-              <h1 id="leadership-heading">CHAPTER <em>LEADERSHIP.</em></h1>
+              <h1 id="leadership-heading">CHAPTER <em>LEADERSHIP</em></h1>
             </div>
           </header>
           <div className={styles.leadershipGrid} aria-label="Explore leadership teams">
@@ -56,7 +56,7 @@ export default function DomainCatalogPage() {
 
         <section className={styles.domainSection} aria-labelledby="domains-heading">
           <header className={styles.heading}>
-            <h2 id="domains-heading">DOMAIN</h2>
+            <h2 id="domains-heading">DOMAINS</h2>
           </header>
           <div className={styles.domainGrid} aria-label="Explore our domains">
             {domains.slice(0, 5).map((domain, index) => (

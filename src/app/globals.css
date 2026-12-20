@@ -711,6 +711,16 @@ svg {
 .event-detail-header {
   margin: 48px 0 70px;
 }
+.upcoming-event-header {
+  --event-heading-reduction: 10px;
+}
+.recent-event-header {
+  --event-heading-reduction: 5px;
+}
+.upcoming-event-header h1,
+.recent-event-header h1 {
+  margin-top: 0;
+}
 .event-detail-header > span,
 .event-description > span {
   color: var(--green);
@@ -721,7 +731,7 @@ svg {
   max-width: 1120px;
   margin-top: 18px;
   font:
-    900 clamp(82px, 12vw, 180px) / 0.82 "Barlow Condensed",
+    900 clamp(calc(82px - var(--event-heading-reduction, 0px)), calc(12vw - var(--event-heading-reduction, 0px)), calc(180px - var(--event-heading-reduction, 0px))) / 0.82 "Barlow Condensed",
     sans-serif;
   letter-spacing: 0.012em;
   text-transform: uppercase;
@@ -1101,7 +1111,7 @@ svg {
   padding: 10px 0;
   border-bottom: 1px solid var(--green);
   color: var(--green);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -2900,7 +2910,7 @@ footer > span.text-\[18px\] {
     margin: 36px 0 50px;
   }
   .event-detail-header h1 {
-    font-size: clamp(68px, 23vw, 110px);
+    font-size: clamp(calc(68px - var(--event-heading-reduction, 0px)), calc(23vw - var(--event-heading-reduction, 0px)), calc(110px - var(--event-heading-reduction, 0px)));
   }
   .event-info-strip {
     grid-template-columns: 1fr;
@@ -3118,7 +3128,7 @@ footer > span.text-\[18px\] {
   padding: 10px 0;
   border-bottom: 1px solid var(--hc-accent);
   color: var(--hc-accent);
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: 0.14em;
 }
 .hackathon-back-link:hover,
@@ -3137,10 +3147,10 @@ footer > span.text-\[18px\] {
 }
 .hackathon-calendar-hero h1 {
   max-width: 1120px;
-  margin-top: 28px;
+  margin-top: 0;
   color: var(--hc-text);
   font:
-    900 clamp(88px, 12vw, 180px) / 0.82 "Barlow Condensed",
+    900 clamp(78px, calc(12vw - 10px), 170px) / 0.82 "Barlow Condensed",
     sans-serif;
   letter-spacing: 0.012em;
   text-transform: uppercase;
@@ -3431,7 +3441,7 @@ footer > span.text-\[18px\] {
     margin: 60px 0 50px;
   }
   .hackathon-calendar-hero h1 {
-    font-size: clamp(65px, 21vw, 105px);
+    font-size: clamp(55px, calc(21vw - 10px), 95px);
   }
   .hackathon-info-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3704,10 +3714,13 @@ footer > span.text-\[18px\] {
   .manifesto-statement {
     font-size: clamp(42px, 12vw, 60px) !important;
   }
-  .event-detail-header h1,
   .project-detail-header h1,
   .hackathon-calendar-hero h1 {
-    font-size: clamp(48px, 16vw, 82px);
+    font-size: clamp(38px, calc(16vw - 10px), 72px);
+    overflow-wrap: anywhere;
+  }
+  .event-detail-header h1 {
+    font-size: clamp(calc(38px - var(--event-heading-reduction, 0px)), calc(16vw - 10px - var(--event-heading-reduction, 0px)), calc(72px - var(--event-heading-reduction, 0px)));
     overflow-wrap: anywhere;
   }
 }
@@ -3790,11 +3803,13 @@ footer > span.text-\[18px\] {
   .case-file {
     max-height: calc(100dvh - 24px);
   }
-  .event-detail-header h1,
   .project-detail-header h1,
   .hackathon-calendar-hero h1 {
-    font-size: clamp(48px, 18vw, 74px);
+    font-size: clamp(38px, calc(18vw - 10px), 64px);
     overflow-wrap: anywhere;
+  }
+  .event-detail-header h1 {
+    font-size: clamp(calc(38px - var(--event-heading-reduction, 0px)), calc(18vw - 10px - var(--event-heading-reduction, 0px)), calc(64px - var(--event-heading-reduction, 0px)));
   }
   .events-catalog-content h3,
   .event-description h2,
@@ -3855,40 +3870,22 @@ footer > span.text-\[18px\] {
     linear-gradient(160deg, var(--black), var(--forest));
 }
 .mentors-page-title {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  align-items: start;
   margin: 48px 0 80px;
 }
 .mentors-page-heading {
-  grid-column: 2;
   margin: 0;
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(85px, 12vw, 170px);
-  font-weight: 900;
-  line-height: 0.82;
+  font-family: "Bahiana", sans-serif;
+  font-size: clamp(75px, calc(12vw - 10px), 160px);
+  font-weight: 400;
+  line-height: 0.95;
   letter-spacing: 0.012em;
   text-transform: uppercase;
 }
 .mentors-page-heading i {
-  color: var(--green);
-  font-style: italic;
+  color: var(--olive);
+  font-style: normal;
 }
 .mentors-page-heading i span {
-  color: var(--paper);
-}
-.mentors-page .domain-back-link {
-  margin-bottom: 34px;
-  padding: 0;
-  border: 0;
-  color: var(--grey);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.mentors-page .domain-back-link:hover,
-.mentors-page .domain-back-link:focus-visible {
   color: var(--paper);
 }
 .mentors-grid {
@@ -3954,10 +3951,11 @@ footer > span.text-\[18px\] {
 }
 .mentor-name {
   margin: 28px 0 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Bahiana", sans-serif;
   font-size: clamp(34px, 3.6vw, 52px);
-  font-weight: 900;
-  line-height: 0.92;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 .mentor-note {
@@ -3991,7 +3989,7 @@ footer > span.text-\[18px\] {
     gap: 24px;
   }
   .mentors-page-heading {
-    font-size: clamp(52px, 14vw, 78px);
+    font-size: clamp(42px, calc(14vw - 10px), 68px);
     overflow-wrap: anywhere;
   }
   .mentors-grid {
