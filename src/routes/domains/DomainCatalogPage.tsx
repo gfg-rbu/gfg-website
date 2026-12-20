@@ -10,32 +10,33 @@ import SiteNav, {
 import { domains } from "./data";
 import styles from "./Domains.module.css";
 
-export default function DomainCatalogPage() {
+export default function DomainCatalogPage({ embedded = false }: { embedded?: boolean }) {
   const lightMode = useSiteTheme();
+  const ContentWrapper = embedded ? "div" : "main";
 
   useEffect(() => {
     document.documentElement.style.colorScheme = lightMode ? "light" : "dark";
-    window.scrollTo(0, 0);
-  }, [lightMode]);
+    if (!embedded) window.scrollTo(0, 0);
+  }, [embedded, lightMode]);
 
   return (
     <div
-      className={`app ${styles.page} ${
+      className={embedded ? undefined : `app ${styles.page} ${
         lightMode ? "theme-light" : "theme-dark"
       }`}
     >
-      <SiteNav
+      {!embedded && <SiteNav
         lightMode={lightMode}
         onThemeToggle={() => saveSiteTheme(!lightMode)}
         active="domains"
-      />
+      />}
 
-      <main className={styles.catalog}>
-        <div className={styles.topline}>
+      <ContentWrapper className={styles.catalog}>
+        {!embedded && <div className={styles.topline}>
           <Link className="domain-back-link" href="/#home">
             ← Back home
           </Link>
-        </div>
+        </div>}
 
         <section className={styles.leadershipSection} aria-labelledby="leadership-heading">
           <header className={styles.leadershipSectionHeader}>
@@ -68,7 +69,7 @@ export default function DomainCatalogPage() {
           </div>
         </section>
 
-      </main>
+      </ContentWrapper>
     </div>
   );
 }

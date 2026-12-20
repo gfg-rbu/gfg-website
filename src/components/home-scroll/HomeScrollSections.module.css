@@ -1,0 +1,7 @@
+:global(.app.home-scroll-enabled) {
+  overflow: visible;
+}
+
+.section {
+  scroll-margin-top: 96px;
+}

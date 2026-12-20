@@ -11,20 +11,21 @@ function ArrowIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
 }
 
-export default function EventsCatalogPage() {
+export default function EventsCatalogPage({ embedded = false }: { embedded?: boolean }) {
   const lightMode = useSiteTheme();
+  const ContentWrapper = embedded ? "div" : "main";
 
   useEffect(() => {
     document.documentElement.style.colorScheme = lightMode ? "light" : "dark";
-    window.scrollTo(0, 0);
-  }, [lightMode]);
+    if (!embedded) window.scrollTo(0, 0);
+  }, [embedded, lightMode]);
 
   return (
-    <div className={`app events-page ${styles.page} ${lightMode ? "theme-light" : "theme-dark"}`}>
-      <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />
-      <main>
+    <div className={embedded ? undefined : `app events-page ${styles.page} ${lightMode ? "theme-light" : "theme-dark"}`}>
+      {!embedded && <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />}
+      <ContentWrapper>
         <section className={styles.catalog} aria-label="Chapter events">
-          <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> Back home</Link>
+          {!embedded && <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> Back home</Link>}
 
           <header className={styles.sectionTitle}>
             <h1 className={styles.sectionHeading}>
@@ -47,12 +48,12 @@ export default function EventsCatalogPage() {
             ))}
           </div>
         </section>
-      </main>
-      <footer className={styles.footer}>
+      </ContentWrapper>
+      {!embedded && <footer className={styles.footer}>
         <span>GFG // COLLEGE CHAPTER</span>
         <span>EVENTS / CHAPTER CALENDAR</span>
         <span>© 2025 / CHAPTER ACTIVE</span>
-      </footer>
+      </footer>}
     </div>
   );
 }
