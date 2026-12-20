@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
-  const dotRef = useRef<HTMLSpanElement>(null);
+  const pulseRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -13,8 +13,8 @@ export default function CustomCursor() {
 
     const cursor = cursorRef.current;
     const ring = ringRef.current;
-    const dot = dotRef.current;
-    if (!cursor || !ring || !dot) return;
+    const pulse = pulseRef.current;
+    if (!cursor || !ring || !pulse) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let x = -100;
@@ -23,12 +23,17 @@ export default function CustomCursor() {
     let ringY = y;
     let frame = 0;
     let visible = false;
+    let pulseTimer = 0;
 
     const paint = () => {
-      const follow = reducedMotion.matches ? 1 : 0.15;
-      ringX += (x - ringX) * follow;
-      ringY += (y - ringY) * follow;
-      ring.style.transform = `translate3d(${ringX - 16}px, ${ringY - 16}px, 0)`;
+      if (reducedMotion.matches) {
+        ringX = x;
+        ringY = y;
+      } else {
+        ringX += (x - ringX) * 0.14;
+        ringY += (y - ringY) * 0.14;
+      }
+      ring.style.transform = `translate3d(${ringX - 18}px, ${ringY - 18}px, 0)`;
       frame = requestAnimationFrame(paint);
     };
 
@@ -37,15 +42,14 @@ export default function CustomCursor() {
         cursor.dataset.mode = "default";
         return;
       }
-      const element = target.closest("a, button, [role='button'], [data-cursor='hover']");
       const textEntry = target.closest("input, textarea, select, [contenteditable='true'], [role='textbox']");
+      const element = target.closest("a, button, [role='button'], [data-cursor='hover'], summary");
       cursor.dataset.mode = textEntry ? "text" : element ? "hover" : "default";
     };
 
     const onPointerMove = (event: PointerEvent) => {
       x = event.clientX;
       y = event.clientY;
-      dot.style.transform = `translate3d(${x - 3}px, ${y - 3}px, 0)`;
       updateTarget(event.target);
       if (!visible) {
         visible = true;
@@ -54,10 +58,33 @@ export default function CustomCursor() {
         ringY = y;
       }
     };
-    const onPointerDown = () => { cursor.dataset.pressed = "true"; };
-    const onPointerUp = () => { cursor.dataset.pressed = "false"; };
-    const onPointerLeave = () => { visible = false; cursor.dataset.visible = "false"; };
-    const onPointerEnter = () => { visible = true; cursor.dataset.visible = "true"; };
+
+    const onPointerDown = (event: PointerEvent) => {
+      cursor.dataset.pressed = "true";
+      if (reducedMotion.matches) return;
+      pulse.style.transform = `translate3d(${event.clientX - 18}px, ${event.clientY - 18}px, 0)`;
+      pulse.dataset.active = "false";
+      void pulse.offsetWidth;
+      pulse.dataset.active = "true";
+      window.clearTimeout(pulseTimer);
+      pulseTimer = window.setTimeout(() => {
+        pulse.dataset.active = "false";
+      }, 380);
+    };
+
+    const onPointerUp = () => {
+      cursor.dataset.pressed = "false";
+    };
+
+    const onPointerLeave = () => {
+      visible = false;
+      cursor.dataset.visible = "false";
+    };
+
+    const onPointerEnter = () => {
+      visible = true;
+      cursor.dataset.visible = "true";
+    };
 
     frame = requestAnimationFrame(paint);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -68,6 +95,7 @@ export default function CustomCursor() {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(pulseTimer);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
@@ -77,11 +105,18 @@ export default function CustomCursor() {
   }, []);
 
   return (
-    <div ref={cursorRef} className="custom-cursor" aria-hidden="true" data-visible="false" data-mode="default" data-pressed="false">
+    <div
+      ref={cursorRef}
+      className="custom-cursor"
+      aria-hidden="true"
+      data-visible="false"
+      data-mode="default"
+      data-pressed="false"
+    >
       <span ref={ringRef} className="custom-cursor__ring-position">
         <span className="custom-cursor__ring" />
       </span>
-      <span ref={dotRef} className="custom-cursor__dot" />
+      <span ref={pulseRef} className="custom-cursor__pulse" data-active="false" />
     </div>
   );
 }
