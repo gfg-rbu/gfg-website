@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { NbReveal, NbSectionDecor } from "@/components/nb";
 import styles from "./FeedbackSection.module.css";
 
 function Arrow() {
@@ -61,21 +62,24 @@ export default function FeedbackSection() {
 
   return (
     <>
-      <section className={styles.section} aria-labelledby="feedback-heading">
-        <h2 id="feedback-heading" className={styles.heading}>
-          <span>CONNECT</span><i aria-hidden="true">•</i>
-          <span className={styles.create}>
-            CREATE
-            <span className={styles.progress} aria-hidden="true">
-              {Array.from({ length: 10 }, (_, index) => <span key={index} className={index < 6 ? styles.filled : undefined} />)}
+      <section className={`${styles.section} nb-feedback`} aria-labelledby="feedback-heading">
+        <NbSectionDecor corner="br" color="teal" />
+        <NbReveal variant="stamp">
+          <h2 id="feedback-heading" className={`${styles.heading} nb-feedback-heading`}>
+            <span>CONNECT</span><i aria-hidden="true">•</i>
+            <span className={`${styles.create} nb-feedback-create`}>
+              CREATE
+              <span className={`${styles.progress} nb-feedback-progress`} aria-hidden="true">
+                {Array.from({ length: 10 }, (_, index) => <span key={index} className={index < 6 ? `${styles.filled} nb-filled` : undefined} />)}
+              </span>
             </span>
-          </span>
-          <i aria-hidden="true">•</i><span>CONTRIBUTE</span>
-        </h2>
-        <p className={styles.tagline}>Build something<span className={styles.cursor} aria-hidden="true" /><br />people remember</p>
-        <div className={styles.action}>
-          <nav className={styles.follow} aria-label="Follow us">
-            <span className={styles.followHeading}>FOLLOW US</span>
+            <i aria-hidden="true">•</i><span>CONTRIBUTE</span>
+          </h2>
+          <p className={`${styles.tagline} nb-feedback-tagline`}>Build something<span className={`${styles.cursor} nb-feedback-cursor`} aria-hidden="true" /><br />people remember</p>
+        </NbReveal>
+        <NbReveal variant="slide" delay={100} className={`${styles.action} nb-feedback-action`}>
+          <nav className={`${styles.follow} nb-card nb-feedback-follow`} aria-label="Follow us">
+            <span className={`${styles.followHeading} nb-feedback-follow-head`}>FOLLOW US</span>
             <a href="https://www.instagram.com/gfg_campusbody_rbu?bqrl=eTVzZ3NqcXZjeWlr" target="_blank" rel="noopener noreferrer">
               <InstagramIcon /> <span>@gfg_campusbody_rbu</span>
             </a>
@@ -83,8 +87,8 @@ export default function FeedbackSection() {
               <LinkedInIcon /> <span>geeksforgeeks-rcoem-chapter</span>
             </a>
           </nav>
-          <button ref={trigger} type="button" className={styles.openButton} onClick={openFeedback}>SEND FEEDBACK <Arrow /></button>
-        </div>
+          <button ref={trigger} type="button" className={`${styles.openButton} nb-btn nb-btn-primary nb-feedback-open`} onClick={openFeedback}>SEND FEEDBACK <Arrow /></button>
+        </NbReveal>
       </section>
       <footer className={styles.footer}>
         <span>GFG COLLEGE CHAPTER</span>
@@ -93,29 +97,29 @@ export default function FeedbackSection() {
       </footer>
       <dialog
         ref={dialog}
-        className={styles.dialog}
+        className={`${styles.dialog} nb-feedback-dialog`}
         aria-labelledby="feedback-form-heading"
         onClose={() => trigger.current?.focus()}
       >
-        <button type="button" className={styles.closeButton} onClick={closeFeedback} aria-label="Close feedback form">×</button>
-        <div className={styles.formContent}>
-          <p className={styles.formKicker}>GFG CAMPUS BODY RBU</p>
-          <h2 id="feedback-form-heading" className={styles.formHeading}>Help us make it better !</h2>
-          <form className={styles.form} onSubmit={handleSubmit}>
+        <button type="button" className={`${styles.closeButton} nb-feedback-close`} onClick={closeFeedback} aria-label="Close feedback form">×</button>
+        <div className={`${styles.formContent} nb-feedback-form-wrap`}>
+          <p className={`${styles.formKicker} nb-feedback-kicker`}>GFG CAMPUS BODY RBU</p>
+          <h2 id="feedback-form-heading" className={`${styles.formHeading} nb-feedback-form-heading`}>Help us make it better !</h2>
+          <form className={`${styles.form} nb-feedback-form`} onSubmit={handleSubmit}>
             <label>
               YOUR NAME
-              <input value={name} onChange={(event) => setName(event.target.value)} placeholder="BUILDER NAME" autoComplete="name" required maxLength={120} />
+              <input className="nb-input" value={name} onChange={(event) => setName(event.target.value)} placeholder="BUILDER NAME" autoComplete="name" required maxLength={120} />
             </label>
             <label>
               EMAIL
-              <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="EMAIL@COLLEGE.EDU (OPTIONAL)" autoComplete="email" maxLength={254} />
+              <input className="nb-input" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="EMAIL@COLLEGE.EDU (OPTIONAL)" autoComplete="email" maxLength={254} />
             </label>
-            <label className={styles.feedbackField}>
+            <label className={`${styles.feedbackField} nb-feedback-field`}>
               WHAT SHOULD WE IMPROVE?
-              <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} placeholder="SHARE YOUR FEEDBACK" required maxLength={5000} />
+              <textarea className="nb-input" value={feedback} onChange={(event) => setFeedback(event.target.value)} placeholder="SHARE YOUR FEEDBACK" required maxLength={5000} />
             </label>
-            <button className={styles.submitButton} type="submit">Share your valuable feedback <Arrow /></button>
-            {message && <p className={styles.message} role="status">{message}</p>}
+            <button className={`${styles.submitButton} nb-btn nb-btn-primary nb-feedback-submit`} type="submit">Share your valuable feedback <Arrow /></button>
+            {message && <p className={`${styles.message} nb-feedback-message`} role="status">{message}</p>}
           </form>
         </div>
       </dialog>

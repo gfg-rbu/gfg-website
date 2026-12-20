@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SiteNav from "@/components/site-nav/SiteNav";
+import { NbReveal, NbSectionDecor } from "@/components/nb";
 import {
   december2026Hackathons,
   loadHackathons,
@@ -142,22 +143,26 @@ export default function HackathonCalendarPage() {
     <div className={`app hackathon-calendar-page ${lightMode ? "theme-light" : "theme-dark"}`}>
       <SiteNav active="events" lightMode={lightMode} onThemeToggle={() => setLightMode((current) => !current)} />
       <main className="hackathon-calendar-main">
+        <NbSectionDecor corner="tr" color="orange" />
         {/* ROUTE: /events — Return to Events list */}
         <Link className="hackathon-back-link" href="/events">
           <span aria-hidden="true">←</span> BACK TO EVENTS
         </Link>
 
-        <header className="hackathon-calendar-hero">
-          <span>EVENT / 02 / DATES. DEADLINES. REGISTRATIONS.</span>
-          <h1>
-            HACKATHON
-            <br />
-            CALENDAR
-          </h1>
-          <p>{events.length} HACKATHONS / ONE CALENDAR</p>
-        </header>
+        <NbReveal variant="stamp">
+          <header className="hackathon-calendar-hero nb-section-head">
+            <span>EVENT / 02 / DATES. DEADLINES. REGISTRATIONS.</span>
+            <h1>
+              HACKATHON
+              <br />
+              CALENDAR
+            </h1>
+            <p>{events.length} HACKATHONS / ONE CALENDAR</p>
+          </header>
+        </NbReveal>
 
-        <section className="hackathon-info-strip" aria-label="Calendar information">
+        <NbReveal variant="slide" delay={70}>
+          <section className="hackathon-info-strip" aria-label="Calendar information">
           <div>
             <span>ACTIVE MONTH</span>
             <strong>{monthLabel(activeMonth).toUpperCase()}</strong>
@@ -176,7 +181,8 @@ export default function HackathonCalendarPage() {
               {hasOpenDeadline ? "OPEN" : "CLOSED"}
             </strong>
           </div>
-        </section>
+          </section>
+        </NbReveal>
 
         <section className="hackathon-calendar-section" aria-label="Hackathon deadline calendar">
           <div className="hackathon-toolbar">

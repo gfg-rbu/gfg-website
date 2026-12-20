@@ -1,9 +1,333 @@
 "use client";
-import { useState } from "react";
+
+import Image from "next/image";
+import { Bricolage_Grotesque } from "next/font/google";
+import { useEffect, useRef } from "react";
+import styles from "./Hero.module.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-hero-display",
+  display: "swap",
+});
+
+function HeroIcon({
+  name,
+  small = false,
+}: {
+  name: "code" | "bolt" | "star" | "check" | "search" | "play" | "terminal" | "plus" | "layers" | "arrowDown";
+  small?: boolean;
+}) {
+  const cls = small ? `${styles.icon} ${styles.iconSm}` : styles.icon;
+  switch (name) {
+    case "code":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 7l-5 5 5 5" />
+          <path d="M16 7l5 5-5 5" />
+          <path d="M14 4l-4 16" />
+        </svg>
+      );
+    case "bolt":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+        </svg>
+      );
+    case "star":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+      );
+    case "play":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5l11 7-11 7V5z" />
+        </svg>
+      );
+    case "terminal":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 8l5 4-5 4" />
+          <path d="M12 16h7" />
+        </svg>
+      );
+    case "plus":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        </svg>
+      );
+    case "layers":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4l9 5-9 5-9-5 9-5z" />
+          <path d="M3 14l9 5 9-5" />
+        </svg>
+      );
+    case "arrowDown":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v13" />
+          <path d="M6 12l6 6 6-6" />
+        </svg>
+      );
+  }
+}
+
+function SparkleShape({ points = 4 }: { points?: 4 | 5 }) {
+  return (
+    <svg className={styles.stickerSparkleIcon} viewBox="0 0 24 24" aria-hidden="true">
+      {points === 4 ? (
+        <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
+      ) : (
+        <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z" />
+      )}
+    </svg>
+  );
+}
+
 export default function Hero() {
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
-  return <section id="home" className="hero" onMouseMove={(e) => setCursor({ x: (e.clientX / window.innerWidth - 0.5) * 18, y: (e.clientY / window.innerHeight - 0.5) * 18 })}>
-    <div className="hero-photo" style={{ transform: `scale(1.06) translate(${cursor.x * -0.3}px, ${cursor.y * -0.3}px)` }} />
-    <div className="hero-content"><h1 style={{ transform: `perspective(1100px) rotateX(${cursor.y * -0.035}deg) rotateY(${cursor.x * 0.07}deg)`, color: "var(--paper)" }}>WE DON'T<br />JUST <i>CODE.</i><br /><b>WE BUILD.</b></h1></div>
-  </section>;
+  const sectionRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(pointer: fine)");
+    if (motionQuery.matches || !finePointer.matches) return;
+
+    const handleMove = (event: PointerEvent) => {
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      frameRef.current = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+        const ny = (event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+        el.style.setProperty("--mx", `${(nx * 16).toFixed(2)}px`);
+        el.style.setProperty("--my", `${(ny * 12).toFixed(2)}px`);
+      });
+    };
+
+    const handleLeave = () => {
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      el.style.setProperty("--mx", "0px");
+      el.style.setProperty("--my", "0px");
+    };
+
+    el.addEventListener("pointermove", handleMove, { passive: true });
+    el.addEventListener("pointerleave", handleLeave, { passive: true });
+    return () => {
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      el.removeEventListener("pointermove", handleMove);
+      el.removeEventListener("pointerleave", handleLeave);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="home"
+      className={`hero ${styles.heroNb} ${bricolage.variable}`}
+    >
+      <div className={styles.board}>
+        <div className={styles.topChrome} aria-hidden="true">
+          <div className={styles.swatchRow}>
+            <span className={`${styles.swatchDot} ${styles.dotCoral}`} />
+            <span className={`${styles.swatchDot} ${styles.dotPurple}`} />
+            <span className={`${styles.swatchDot} ${styles.dotTeal}`} />
+            <span className={`${styles.swatchDot} ${styles.dotYellow}`} />
+            <span className={`${styles.swatchDot} ${styles.dotOrange}`} />
+            <span className={`${styles.swatchDot} ${styles.dotGreen}`} />
+          </div>
+          <div className={styles.segBar}>
+            <span className={`${styles.segCell} ${styles.segCellActive}`}>
+              <span className={styles.segLine} />
+            </span>
+            <span className={styles.segCell}>
+              <span className={`${styles.segLine} ${styles.segLineMuted}`} />
+            </span>
+            <span className={styles.segCell}>
+              <span className={`${styles.segLine} ${styles.segLineMuted}`} />
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.cornerYellow} aria-hidden="true">
+          <div className={styles.toggleGroup}>
+            <div className={styles.toggleRow}>
+              <span className={styles.togglePill}>
+                <span className={styles.toggleKnob} />
+              </span>
+              <span className={styles.toggleLabelBar} />
+            </div>
+            <div className={styles.toggleRow}>
+              <span className={`${styles.togglePill} ${styles.togglePillOff}`}>
+                <span className={styles.toggleKnob} />
+              </span>
+              <span className={`${styles.toggleLabelBar} ${styles.toggleLabelShort}`} />
+            </div>
+            <div className={styles.toggleRow}>
+              <span className={styles.checkSquare}>
+                <HeroIcon name="check" small />
+              </span>
+              <span className={styles.toggleLabelBar} />
+            </div>
+          </div>
+          <div className={styles.searchMock}>
+            <HeroIcon name="search" small />
+            <span className={styles.searchBar} />
+          </div>
+        </div>
+
+        <div className={styles.cornerPink} aria-hidden="true">
+          <div className={styles.checkTile}>
+            <HeroIcon name="check" small />
+            <span className={styles.checkBar} />
+          </div>
+          <div className={styles.discCluster}>
+            <span className={`${styles.disc} ${styles.discCoral}`} />
+            <span className={`${styles.disc} ${styles.discPurple}`} />
+            <span className={`${styles.disc} ${styles.discTeal}`} />
+            <span className={`${styles.disc} ${styles.discGreen}`} />
+          </div>
+        </div>
+
+        <div className={styles.stickerLayer} aria-hidden="true">
+          <span className={`${styles.sticker} ${styles.shapeSquare} ${styles.stickerSqOrange}`} />
+          <span className={`${styles.sticker} ${styles.shapeSquare} ${styles.stickerDiamondTeal}`} />
+          <span className={`${styles.sticker} ${styles.shapeSquare} ${styles.stickerSqYellow}`} />
+          <span className={`${styles.sticker} ${styles.shapeSquare} ${styles.stickerSqGreen}`} />
+          <span className={`${styles.sticker} ${styles.shapeSquare} ${styles.stickerSqPurple}`} />
+          <span className={`${styles.sticker} ${styles.stickerStarTop}`}>
+            <SparkleShape points={5} />
+          </span>
+          <span className={`${styles.sticker} ${styles.stickerSparkleBottom}`}>
+            <SparkleShape points={4} />
+          </span>
+        </div>
+
+        <div className={styles.leftFlank} aria-hidden="true">
+          <div className={styles.tagStack}>
+            <div className={`${styles.tagRow} ${styles.tagCoral}`}>
+              <HeroIcon name="code" small />
+              <span className={styles.tagBar} />
+            </div>
+            <div className={`${styles.tagRow} ${styles.tagPurple}`}>
+              <HeroIcon name="terminal" small />
+              <span className={`${styles.tagBar} ${styles.tagBarShort}`} />
+            </div>
+            <div className={`${styles.tagRow} ${styles.tagTeal}`}>
+              <HeroIcon name="star" small />
+              <span className={styles.tagBar} />
+            </div>
+          </div>
+
+          <div className={styles.miniCard}>
+            <div className={styles.miniCardHead}>
+              <span className={styles.miniIconBox}>
+                <HeroIcon name="bolt" small />
+              </span>
+              <span className={styles.skeletonBarTitle} />
+            </div>
+            <div className={styles.skeletonLines}>
+              <span className={styles.skeletonBar} />
+              <span className={`${styles.skeletonBar} ${styles.skeletonBarShort}`} />
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.center}>
+          <div className={styles.emblemTile} aria-hidden="true">
+            <Image
+              className={styles.emblemLogo}
+              src="/assets/gfg-logo.png"
+              alt=""
+              width={64}
+              height={44}
+              priority
+            />
+          </div>
+
+          <h1 className={styles.headline}>
+            <span className={styles.line}>WE DON&apos;T</span>{" "}
+            <span className={styles.line}>
+              JUST <em className={styles.codeWord}>CODE.</em>
+            </span>{" "}
+            <span className={styles.line}>
+              <strong className={styles.buildWord}>WE BUILD.</strong>
+            </span>
+          </h1>
+
+          <div className={styles.iconTileRow} aria-hidden="true">
+            <span className={`${styles.iconTile} ${styles.tileYellow}`}>
+              <HeroIcon name="play" small />
+            </span>
+            <span className={`${styles.iconTile} ${styles.tileTeal}`}>
+              <HeroIcon name="layers" small />
+            </span>
+            <span className={`${styles.iconTile} ${styles.tileOrange}`}>
+              <HeroIcon name="plus" small />
+            </span>
+            <span className={`${styles.iconTile} ${styles.tileCoral}`}>
+              <HeroIcon name="code" small />
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.rightFlank} aria-hidden="true">
+          <div className={styles.menuMock}>
+            <div className={styles.menuHead}>
+              <span className={styles.menuHeadBar} />
+              <HeroIcon name="code" small />
+            </div>
+            <div className={styles.menuItem}>
+              <span className={styles.menuDot} />
+              <span className={styles.menuItemBar} />
+            </div>
+            <div className={styles.menuItem}>
+              <span className={`${styles.menuDot} ${styles.menuDotAlt}`} />
+              <span className={styles.menuItemBar} />
+            </div>
+            <div className={styles.menuItem}>
+              <span className={`${styles.menuDot} ${styles.menuDotThird}`} />
+              <span className={styles.menuItemBar} />
+            </div>
+          </div>
+
+          <div className={styles.progressStack}>
+            <div className={styles.progressTrack}>
+              <div className={`${styles.progressFill} ${styles.fillCoral}`} />
+            </div>
+            <div className={styles.progressTrack}>
+              <div className={`${styles.progressFill} ${styles.fillPurple}`} />
+            </div>
+            <div className={styles.progressTrack}>
+              <div className={`${styles.progressFill} ${styles.fillGreen}`} />
+            </div>
+          </div>
+        </div>
+
+        <div className={`${styles.scrollCue} nb-scroll-cue`} aria-hidden="true">
+          <HeroIcon name="arrowDown" small />
+        </div>
+      </div>
+    </section>
+  );
 }

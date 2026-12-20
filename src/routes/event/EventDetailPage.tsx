@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SiteNav, { saveSiteTheme, useSiteTheme } from "@/components/site-nav/SiteNav";
+import { NbReveal, NbSectionDecor } from "@/components/nb";
 import type { EventDetail } from "./data";
 
 function ArrowIcon() {
@@ -32,44 +33,55 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="events" />
       <main>
         <article className="event-detail">
+          <NbSectionDecor corner="tr" color="purple" />
           <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> Back to events</Link>
-          <header className="event-detail-header">
-            <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>
-            <h1>{event.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
-            <p>{event.meta}</p>
-          </header>
-          <section className="event-info-strip" aria-label="Event information">
-            {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
-          </section>
+          <NbReveal variant="stamp">
+            <header className="event-detail-header nb-section-head">
+              <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>
+              <h1>{event.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
+              <p>{event.meta}</p>
+            </header>
+          </NbReveal>
+          <NbReveal variant="slide" delay={80}>
+            <section className="event-info-strip" aria-label="Event information">
+              {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+            </section>
+          </NbReveal>
           {event.recentEvents && event.recentEvents.length > 0 && (
             <section className="event-recent-list" aria-label="Recently happening events">
               <span>RECENTLY HAPPENING</span>
               <div className="event-recent-grid">
-                {event.recentEvents.map((item) => (
-                  <article className="event-recent-card" key={`${item.name}-${item.date}`}>
-                    <div className="event-recent-meta">
-                      <span>RECENT EVENT</span>
-                      <time>DATE: {item.date}</time>
-                    </div>
-                    <h2>{item.name}</h2>
-                    <p>{item.description}</p>
-                  </article>
+                {event.recentEvents.map((item, idx) => (
+                  <NbReveal key={`${item.name}-${item.date}`} delay={Math.min(idx * 60, 240)} fill>
+                    <article className="event-recent-card">
+                      <div className="event-recent-meta">
+                        <span>RECENT EVENT</span>
+                        <time>DATE: {item.date}</time>
+                      </div>
+                      <h2>{item.name}</h2>
+                      <p>{item.description}</p>
+                    </article>
+                  </NbReveal>
                 ))}
               </div>
             </section>
           )}
-          <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
-            {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><Image src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} fill sizes="(max-width: 600px) 100vw, 65vw" /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
-          </section>
-          <section className="event-description">
-            <span>EVENT OVERVIEW / FULL BRIEF</span>
-            <div>
-              <h2>{event.type}</h2>
-              <p>{event.overview}</p>
-              <p>{event.meta}<br />STATUS: {event.status}<br />OPEN TO ALL STUDENTS</p>
-              {event.slug === "hackathon-calendar" && <button className={`event-register-button ${registered ? "is-registered" : ""}`} type="button" onClick={() => setRegistered(true)} disabled={registered}><span>{registered ? "REGISTRATION RECORDED" : "REGISTER FOR HACKATHON"}</span><ArrowIcon /></button>}
-            </div>
-          </section>
+          <NbReveal variant="pop" delay={80}>
+            <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
+              {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><Image src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} fill sizes="(max-width: 600px) 100vw, 65vw" /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
+            </section>
+          </NbReveal>
+          <NbReveal variant="slide" delay={80}>
+            <section className="event-description">
+              <span>EVENT OVERVIEW / FULL BRIEF</span>
+              <div>
+                <h2>{event.type}</h2>
+                <p>{event.overview}</p>
+                <p>{event.meta}<br />STATUS: {event.status}<br />OPEN TO ALL STUDENTS</p>
+                {event.slug === "hackathon-calendar" && <button className={`event-register-button ${registered ? "is-registered" : ""}`} type="button" onClick={() => setRegistered(true)} disabled={registered}><span>{registered ? "REGISTRATION RECORDED" : "REGISTER FOR HACKATHON"}</span><ArrowIcon /></button>}
+              </div>
+            </section>
+          </NbReveal>
         </article>
       </main>
       <footer className="event-detail-footer"><span>GFG // COLLEGE CHAPTER</span><span>EVENT RECORD / {String(index + 1).padStart(2, "0")}</span><span>© 2025 / CHAPTER ACTIVE</span></footer>

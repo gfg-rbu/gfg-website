@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import SiteNav, { saveSiteTheme, useSiteTheme } from "@/components/site-nav/SiteNav";
+import { NbReveal, NbSectionDecor } from "@/components/nb";
 
 const mentors = [
   { name: "Aarav Sharma", domain: "Web Development", note: "Full-stack & community builds", image: "/assets/mentors/placeholder.svg" },
@@ -27,39 +28,44 @@ export default function MentorsPage() {
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="mentors" />
       <main>
         <section className="mentors-catalog" aria-label="Chapter mentors">
+          <NbSectionDecor corner="tr" color="yellow" />
           <Link className="domain-back-link" href="/#home">
             <span aria-hidden="true">←</span> Back home
           </Link>
 
-          <header className="mentors-page-title">
-            <div className="section-kicker">
-              <span>02</span>
-              <span>MENTORS</span>
-            </div>
-            <h1 className="mentors-page-heading">
-              <i><span>OUR</span> MENTORS</i>
-            </h1>
-          </header>
+          <NbReveal variant="stamp">
+            <header className="mentors-page-title nb-section-head">
+              <div className="section-kicker">
+                <span>02</span>
+                <span>MENTORS</span>
+              </div>
+              <h1 className="mentors-page-heading">
+                <i><span>OUR</span> MENTORS</i>
+              </h1>
+            </header>
+          </NbReveal>
 
           <div className="mentors-grid">
             {mentors.map((mentor, index) => (
-              <article className="mentor-card" key={mentor.name}>
-                <div className="mentor-card-top">
-                  <span className="mentor-index">MENTOR_{String(index + 1).padStart(2, "0")}</span>
-                  <span className="mentor-domain">{mentor.domain}</span>
-                </div>
-                <div className="mentor-photo">
-                  <Image
-                    src={mentor.image}
-                    alt={`${mentor.name} photo placeholder`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  />
-                </div>
-                <h3 className="mentor-name">{mentor.name}</h3>
-                <p className="mentor-note">{mentor.note}</p>
-              </article>
+              <NbReveal key={mentor.name} delay={Math.min(index * 60, 300)} fill>
+                <article className="mentor-card">
+                  <div className="mentor-card-top">
+                    <span className="mentor-index">MENTOR_{String(index + 1).padStart(2, "0")}</span>
+                    <span className="mentor-domain">{mentor.domain}</span>
+                  </div>
+                  <div className="mentor-photo">
+                    <Image
+                      src={mentor.image}
+                      alt={`${mentor.name} photo placeholder`}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                    />
+                  </div>
+                  <h3 className="mentor-name">{mentor.name}</h3>
+                  <p className="mentor-note">{mentor.note}</p>
+                </article>
+              </NbReveal>
             ))}
           </div>
         </section>

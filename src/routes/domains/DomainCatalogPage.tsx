@@ -19,7 +19,7 @@ export default function DomainCatalogPage() {
 
   return (
     <div
-      className={`app ${styles.page} ${
+      className={`app ${styles.page} nb-domains-page ${
         lightMode ? "theme-light" : "theme-dark"
       }`}
     >
