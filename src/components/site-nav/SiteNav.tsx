@@ -125,7 +125,11 @@ export default function SiteNav({
       </button>
 
       <nav id="event-site-navigation" aria-label="Main navigation">
-        <Link className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>
+        <Link
+          className="home-nav-link"
+          href="/#home"
+          onClick={() => setMenuOpen(false)}
+        >
           HOME
         </Link>
 
@@ -145,7 +149,13 @@ export default function SiteNav({
           MENTORS
         </Link>
 
-        <Link className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>
+        <Link
+          className={`home-nav-link home-domain-link ${
+            active === "domains" ? "active" : ""
+          }`}
+          href="/domains"
+          onClick={() => setMenuOpen(false)}
+        >
           DOMAINS
         </Link>
       </nav>
