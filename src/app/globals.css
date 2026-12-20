@@ -118,6 +118,100 @@ img {
   scrollbar-width: thin;
   scrollbar-color: var(--green) var(--black);
 }
+
+.custom-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .custom-cursor[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .custom-cursor__ring-position,
+  .custom-cursor__dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .custom-cursor__ring-position {
+    width: 32px;
+    height: 32px;
+  }
+
+  .custom-cursor__ring {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid rgba(245, 241, 230, 0.92);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    mix-blend-mode: difference;
+    transform: scale(1);
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 180ms ease, border-radius 180ms ease;
+    transform-origin: center;
+  }
+
+  .custom-cursor__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #41c464;
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+
+  .custom-cursor[data-mode="hover"] .custom-cursor__ring {
+    transform: scale(1.8);
+    background: rgba(65, 196, 100, 0.18);
+  }
+
+  .custom-cursor[data-mode="hover"] .custom-cursor__dot {
+    opacity: 0.55;
+    scale: 0.55;
+  }
+
+  .custom-cursor[data-mode="text"] .custom-cursor__ring {
+    border-radius: 1px;
+    transform: scaleX(0.055) scaleY(0.72);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .custom-cursor[data-mode="text"] .custom-cursor__dot {
+    opacity: 0;
+  }
+
+  .custom-cursor[data-pressed="true"] .custom-cursor__ring {
+    transform: scale(0.8);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .custom-cursor,
+  .custom-cursor__ring,
+  .custom-cursor__dot {
+    transition: none !important;
+  }
+}
 .app {
   position: relative;
   min-height: 100vh;

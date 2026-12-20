@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+export default function CustomCursor() {
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLSpanElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!finePointer.matches) return;
+
+    const cursor = cursorRef.current;
+    const ring = ringRef.current;
+    const dot = dotRef.current;
+    if (!cursor || !ring || !dot) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let x = -100;
+    let y = -100;
+    let ringX = x;
+    let ringY = y;
+    let frame = 0;
+    let visible = false;
+
+    const paint = () => {
+      const follow = reducedMotion.matches ? 1 : 0.15;
+      ringX += (x - ringX) * follow;
+      ringY += (y - ringY) * follow;
+      ring.style.transform = `translate3d(${ringX - 16}px, ${ringY - 16}px, 0)`;
+      frame = requestAnimationFrame(paint);
+    };
+
+    const updateTarget = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) {
+        cursor.dataset.mode = "default";
+        return;
+      }
+      const element = target.closest("a, button, [role='button'], [data-cursor='hover']");
+      const textEntry = target.closest("input, textarea, select, [contenteditable='true'], [role='textbox']");
+      cursor.dataset.mode = textEntry ? "text" : element ? "hover" : "default";
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      x = event.clientX;
+      y = event.clientY;
+      dot.style.transform = `translate3d(${x - 3}px, ${y - 3}px, 0)`;
+      updateTarget(event.target);
+      if (!visible) {
+        visible = true;
+        cursor.dataset.visible = "true";
+        ringX = x;
+        ringY = y;
+      }
+    };
+    const onPointerDown = () => { cursor.dataset.pressed = "true"; };
+    const onPointerUp = () => { cursor.dataset.pressed = "false"; };
+    const onPointerLeave = () => { visible = false; cursor.dataset.visible = "false"; };
+    const onPointerEnter = () => { visible = true; cursor.dataset.visible = "true"; };
+
+    frame = requestAnimationFrame(paint);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("pointerenter", onPointerEnter);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("pointerenter", onPointerEnter);
+    };
+  }, []);
+
+  return (
+    <div ref={cursorRef} className="custom-cursor" aria-hidden="true" data-visible="false" data-mode="default" data-pressed="false">
+      <span ref={ringRef} className="custom-cursor__ring-position">
+        <span className="custom-cursor__ring" />
+      </span>
+      <span ref={dotRef} className="custom-cursor__dot" />
+    </div>
+  );
+}
