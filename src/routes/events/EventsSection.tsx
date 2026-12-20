@@ -1,11 +1,28 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import type { PointerEvent } from "react";
 import { NbReveal, NbSectionDecor } from "@/components/nb";
 import { eventDetails } from "@/routes/event/data";
 import styles from "./EventsCatalog.module.css";
 
 function ArrowIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
+}
+
+function tiltCard(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  event.currentTarget.style.setProperty("--event-tilt-x", `${(-y * 3.5).toFixed(2)}deg`);
+  event.currentTarget.style.setProperty("--event-tilt-y", `${(x * 4.5).toFixed(2)}deg`);
+}
+
+function resetCardTilt(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.setProperty("--event-tilt-x", "0deg");
+  event.currentTarget.style.setProperty("--event-tilt-y", "0deg");
 }
 
 export default function EventsSection() {
@@ -28,7 +45,7 @@ export default function EventsSection() {
       <div className={`${styles.grid} nb-events-grid`}>
         {eventDetails.map((event, index) => (
           <NbReveal key={event.slug} delay={Math.min(index * 70, 280)} fill>
-            <Link className={`${styles.card} nb-card nb-event-card`} href={`/events/${event.slug}`}>
+            <Link className={`${styles.card} nb-card nb-event-card`} href={`/events/${event.slug}`} onPointerMove={tiltCard} onPointerLeave={resetCardTilt}>
               <div className={`${styles.image} nb-event-image`}>
                 <Image src={event.image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
                 <span className={`${styles.stamp} nb-badge nb-event-stamp`}>{event.stamp}</span>

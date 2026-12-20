@@ -48,6 +48,7 @@
   background: var(--charcoal);
   display: flex;
   flex-direction: column;
+  transform-style: preserve-3d;
   transition:
     border-color 0.25s,
     transform 0.25s,
@@ -59,7 +60,7 @@
   border-color: var(--green);
   box-shadow: 8px 8px 0 var(--olive-dark);
   outline: none;
-  transform: translateY(-6px);
+  transform: perspective(900px) rotateX(var(--event-tilt-x, 0deg)) rotateY(var(--event-tilt-y, 0deg)) translateY(-6px);
 }
 
 .image {
@@ -181,6 +182,11 @@
   transform: translateY(-2px);
 }
 
+.card:active {
+  box-shadow: 2px 2px 0 var(--olive-dark);
+  transform: perspective(900px) rotateX(var(--event-tilt-x, 0deg)) rotateY(var(--event-tilt-y, 0deg)) translateY(1px);
+}
+
 .footer {
   min-height: 65px;
   padding: 0 3vw;
@@ -216,6 +222,14 @@
   .sectionHeading {
     font-size: clamp(52px, 14vw, 78px);
     overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image img,
+  .cardAction {
+    transition: none;
   }
 }
 

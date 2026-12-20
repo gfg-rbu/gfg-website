@@ -119,6 +119,34 @@ img {
   scrollbar-color: var(--green) var(--black);
 }
 
+.page-scroll-progress {
+  position: fixed;
+  z-index: 10001;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: #41c464;
+  box-shadow: 0 0 10px rgba(65, 196, 100, .48);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.route-transition-shell {
+  animation: route-fade-in 180ms ease-out both;
+}
+
+@keyframes route-fade-in {
+  from { opacity: .82; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition-shell {
+    animation: none;
+  }
+}
+
 .custom-cursor {
   display: none;
 }

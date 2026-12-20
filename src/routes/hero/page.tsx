@@ -83,10 +83,10 @@ function SiteNav() {
         <span /><span /><span />
       </button>
       <nav id="site-navigation" aria-label="Main navigation">
-        <Link className={`home-nav-link ${activeSection === "home" ? "active" : ""}`} href="/#home" onClick={() => setMenuOpen(false)}>HOME</Link>
-        <Link className={`home-nav-link ${activeSection === "events" ? "active" : ""}`} href="/#events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
+        <Link className={`home-nav-link ${activeSection === "home" ? "active" : ""}`} aria-current={activeSection === "home" ? "location" : undefined} href="/#home" onClick={() => setMenuOpen(false)}>HOME</Link>
+        <Link className={`home-nav-link ${activeSection === "events" ? "active" : ""}`} aria-current={activeSection === "events" ? "location" : undefined} href="/#events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
         <Link className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</Link>
-        <Link className={`home-nav-link home-domain-link ${activeSection === "domains" ? "active" : ""}`} href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
+        <Link className={`home-nav-link home-domain-link ${activeSection === "domains" ? "active" : ""}`} aria-current={activeSection === "domains" ? "location" : undefined} href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
       </nav>
     </header>
   );

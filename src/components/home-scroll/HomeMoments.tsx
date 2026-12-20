@@ -2,13 +2,33 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { december2026Hackathons, type Hackathon } from "@/routes/events/hackathonData";
 import styles from "./HomeMoments.module.css";
 
 const motto = "BUILT BY STUDENTS. FOR WHAT'S NEXT.";
 
+function parseDeadline(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? new Date(`${value}T00:00:00`)
+    : new Date(value);
+}
+
 export default function HomeMoments() {
   const [copied, setCopied] = useState(false);
+  const [nextDeadline, setNextDeadline] = useState<Hackathon | null | undefined>(undefined);
   const resetTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const upcoming = december2026Hackathons
+        .filter((event) => parseDeadline(event.deadline).getTime() >= today.getTime())
+        .sort((first, second) => first.deadline.localeCompare(second.deadline));
+      setNextDeadline(upcoming[0] ?? null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => () => {
     if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
@@ -92,6 +112,29 @@ export default function HomeMoments() {
             <Link className={styles.pathLink} href="/mentors" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE MENTORS <span aria-hidden="true">→</span></Link>
           </article>
         </div>
+
+        <section className={styles.schedule} aria-labelledby="home-schedule-title">
+          <div className={styles.scheduleHeading}>
+            <span className={styles.eyebrow}>LIVE FROM THE CALENDAR</span>
+            <h3 id="home-schedule-title">Next up.</h3>
+          </div>
+          {nextDeadline ? (
+            <article className={styles.scheduleEvent}>
+              <div>
+                <span className={styles.scheduleMeta}>{nextDeadline.organiser} / {nextDeadline.type}</span>
+                <h4>{nextDeadline.title}</h4>
+                <time dateTime={nextDeadline.deadline}>{parseDeadline(nextDeadline.deadline).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" })}</time>
+              </div>
+              <a href={nextDeadline.link} target="_blank" rel="noreferrer">OPEN REGISTRATION <span aria-hidden="true">↗</span></a>
+            </article>
+          ) : (
+            <div className={styles.scheduleEmpty} aria-live="polite">
+              <span className={styles.scheduleStatus}>{nextDeadline === undefined ? "SYNCING THE SCHEDULE" : "NO UPCOMING DEADLINES POSTED"}</span>
+              <p>{nextDeadline === undefined ? "Checking the chapter calendar…" : "When new hackathons are announced, they’ll show up here."}</p>
+              <Link href="/events/hackathon-calendar">OPEN THE CALENDAR <span aria-hidden="true">→</span></Link>
+            </div>
+          )}
+        </section>
       </div>
     </section>
   );
