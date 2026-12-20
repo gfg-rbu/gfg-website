@@ -2,29 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Hero from "@/components/hero/Hero";
-
-function ThemeIcon({ light }: { light: boolean }) {
-  return light ? (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="3.5" />
-      <path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6 5 5M15 15l1.4 1.4M16.4 3.6 15 5M5 15l-1.4 1.4" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M16.5 13.2A7 7 0 0 1 6.8 3.5 7 7 0 1 0 16.5 13.2Z" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" className="icon-fill" />
-    </svg>
-  );
-}
+import FeedbackSection from "@/components/feedback/FeedbackSection";
 
 function StartupIntro() {
   const [visible, setVisible] = useState(true);
@@ -66,7 +44,7 @@ function StartupIntro() {
   );
 }
 
-function SiteNav({ lightMode, setLightMode }: { lightMode: boolean; setLightMode: React.Dispatch<React.SetStateAction<boolean>> }) {
+function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
@@ -96,14 +74,6 @@ function SiteNav({ lightMode, setLightMode }: { lightMode: boolean; setLightMode
         <a className="home-nav-link home-domain-link" href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
         <a className="home-nav-link home-domain-link" href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
       </nav>
-      <a className="instagram-link" href="https://www.instagram.com/gfg_campusbody_rbu?rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Open GFG Campus Body RBU on Instagram">
-        <InstagramIcon />
-        <span className="leading-[22.5px] text-[12px] text-[var(--paper)] tracking-[1.5px]">@GFG_CAMPUSBODY_RBU</span>
-      </a>
-      <button className="theme-toggle" type="button" onClick={() => setLightMode((mode) => !mode)} aria-label={`Switch to ${lightMode ? "dark" : "light"} mode`} title={`Switch to ${lightMode ? "dark" : "light"} mode`}>
-        <ThemeIcon light={lightMode} />
-        <span className="text-[10px] tracking-[1.5px]">{lightMode ? "DARK" : "LIGHT"}</span>
-      </button>
     </header>
   );
 }
@@ -122,9 +92,10 @@ export default function HeroPage() {
   return (
     <div className={`app ${lightMode ? "theme-light" : "theme-dark"}`}>
       <StartupIntro />
-      <SiteNav lightMode={lightMode} setLightMode={setLightMode} />
+      <SiteNav />
       <main>
         <Hero />
+        <FeedbackSection />
       </main>
     </div>
   );

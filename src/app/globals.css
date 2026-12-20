@@ -1,4 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Bahiana&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+@font-face {
+  font-family: "Bahiana";
+  src: url("/fonts/bahiana.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 /* Tailwind Preflight subset used by the original Vite export. */
 *,
@@ -501,7 +509,8 @@ svg {
   line-height: 0.88;
 }
 .hero h1 {
-  font-size: clamp(82px, 11.5vw, 180px);
+  font-size: clamp(72px, calc(11.5vw - 10px), 170px);
+  letter-spacing: -0.04em;
   transform-style: preserve-3d;
   transform-origin: 18% 50%;
   transition: transform 0.18s ease-out;
@@ -2383,7 +2392,7 @@ footer > span.text-\[18px\] {
     margin-top: clamp(120px, 20vh, 150px);
   }
   .hero h1 {
-    font-size: clamp(72px, min(10vw, 18vh), 150px);
+    font-size: clamp(62px, calc(min(10vw, 18vh) - 10px), 140px);
   }
 }
 
@@ -2415,7 +2424,7 @@ footer > span.text-\[18px\] {
     width: 100%;
   }
   .hero h1 {
-    font-size: clamp(68px, 17vw, 130px);
+    font-size: clamp(58px, calc(17vw - 10px), 120px);
   }
   .hero-scroll {
     right: 20px;
@@ -2518,7 +2527,7 @@ footer > span.text-\[18px\] {
     display: none;
   }
   .hero h1 {
-    font-size: clamp(65px, 20vw, 98px);
+    font-size: clamp(55px, calc(20vw - 10px), 88px);
     line-height: 0.82;
   }
   .hero-actions {
@@ -3674,7 +3683,7 @@ footer > span.text-\[18px\] {
     width: 44px;
   }
   .hero h1 {
-    font-size: clamp(54px, 18vw, 78px);
+    font-size: clamp(44px, calc(18vw - 10px), 68px);
     overflow-wrap: anywhere;
   }
   .section-title h2,

@@ -1,0 +1,409 @@
+.section {
+  position: relative;
+  min-height: clamp(480px, 31vw, 584px);
+  padding: clamp(72px, 5.7vw, 110px) 5vw 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--olive);
+  background: linear-gradient(110deg, #0a1510 35%, #192219 100%);
+  border-top: 1px solid var(--border);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 35px);
+  margin: 0 0 83px;
+  font: 400 clamp(42px, 4.7vw, 90px)/0.95 "Bahiana", "Barlow Condensed", sans-serif;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+.create {
+  position: relative;
+}
+
+.heading i {
+  color: var(--green);
+  font: normal 0.7em/1 "IBM Plex Mono", monospace;
+}
+
+.progress {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: clamp(150px, 10.2vw, 196px);
+  height: 27px;
+  margin: 25px 0 0;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  border: 2px solid var(--olive);
+  transform: translateX(-50%);
+}
+
+.progress span {
+  border-right: 1px solid rgba(146, 155, 88, 0.15);
+}
+
+.progress .filled {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.tagline {
+  margin: 0;
+  text-align: center;
+  font: 900 clamp(48px, 3.8vw, 74px)/0.91 "Barlow Condensed", sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.cursor {
+  display: inline-block;
+  height: 1.18em;
+  width: 2px;
+  margin-left: 1px;
+  background: var(--olive);
+  vertical-align: -0.17em;
+}
+
+.action {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.follow {
+  transform: translateY(12px);
+  min-width: min(340px, 100%);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--green);
+  background: rgba(47, 141, 70, 0.08);
+  color: var(--paper);
+  font: 400 15px/1.4 "IBM Plex Mono", monospace;
+}
+
+.followHeading {
+  color: var(--olive);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+.follow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.follow a:hover {
+  color: var(--paper);
+}
+
+.follow a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.instagramIcon,
+.linkedinIcon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  stroke: none;
+}
+
+.instagramIcon {
+  fill: none;
+  stroke: url("#feedback-instagram-gradient");
+  stroke-width: 2;
+}
+
+.instagramIcon .instagramDot {
+  fill: #c13584;
+  stroke: none;
+}
+
+.openButton,
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 0;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.openButton {
+  min-width: 230px;
+  min-height: 58px;
+  padding: 0 22px;
+  color: #06100c;
+  background: #328e47;
+  font: 500 16px/1 "IBM Plex Mono", monospace;
+}
+
+.openButton svg,
+.submitButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.openButton:hover {
+  background: #43a65f;
+  transform: translateY(-2px);
+}
+
+.footer {
+  min-height: 65px;
+  padding: 15px 3vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid var(--border);
+  background: #0a1410;
+  color: var(--paper);
+  font: 400 clamp(12px, 1vw, 19px)/1.4 "IBM Plex Mono", monospace;
+}
+
+.footer span:nth-child(2) {
+  text-align: center;
+}
+
+.footer span:last-child {
+  text-align: right;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(960px, calc(100% - 40px));
+  max-width: none;
+  height: auto;
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--green);
+  color: #0b1711;
+  background: #f0ece2;
+  overflow-y: auto;
+  scrollbar-color: var(--green) #f0ece2;
+}
+
+.dialog[open] {
+  animation: appear 180ms ease-out;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.closeButton {
+  position: sticky;
+  top: 18px;
+  float: right;
+  margin: 16px 20px 0 0;
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #0b1711;
+  background: #f0ece2;
+  font: 400 27px/1 "IBM Plex Mono", monospace;
+  z-index: 1;
+}
+
+.formContent {
+  clear: both;
+  width: 84%;
+  margin: 20px auto 65px;
+}
+
+.formKicker {
+  margin: 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #0b1711;
+  font: 500 clamp(16px, 1.8vw, 22px)/1.3 "IBM Plex Mono", monospace;
+  letter-spacing: 0.15em;
+}
+
+.formHeading {
+  margin: 10px 0 42px;
+  font: 900 clamp(42px, 5.7vw, 70px)/0.95 "Barlow Condensed", sans-serif;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: 400 13px/1.4 "IBM Plex Mono", monospace;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #0b1711;
+  padding: 16px;
+  color: #0b1711;
+  background: transparent;
+  font: 400 11px/1.4 "IBM Plex Mono", monospace;
+}
+
+.form input {
+  height: 51px;
+}
+
+.form textarea {
+  min-height: 114px;
+  resize: vertical;
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible,
+.closeButton:focus-visible,
+.openButton:focus-visible,
+.submitButton:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.feedbackField,
+.message {
+  grid-column: 1 / -1;
+}
+
+.submitButton {
+  min-height: 57px;
+  padding: 0 21px;
+  color: #f5f1e6;
+  background: #0b1711;
+  font: 600 15px/1.3 "IBM Plex Mono", monospace;
+  text-align: left;
+}
+
+.submitButton:hover {
+  background: #183c25;
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.message {
+  margin: 0;
+  font-size: 13px;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+:global(.theme-light) .section {
+  background: linear-gradient(110deg, #f5f1e6 35%, #e4e9d7 100%);
+}
+
+:global(.theme-light) .footer {
+  color: var(--paper);
+  background: var(--black);
+}
+
+@media (max-width: 700px) {
+  .section {
+    min-height: 440px;
+    padding: 70px 20px 32px;
+  }
+
+  .heading {
+    gap: 9px;
+    font-size: clamp(26px, 7.2vw, 48px);
+    letter-spacing: 0.02em;
+    margin-bottom: 78px;
+  }
+
+  .progress {
+    margin-top: 23px;
+  }
+
+  .action {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .follow {
+    width: min(100%, 360px);
+    padding: 16px;
+    font-size: 13px;
+  }
+
+  .openButton {
+    align-self: flex-end;
+    min-width: 0;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px;
+  }
+
+  .footer span:nth-child(2),
+  .footer span:last-child {
+    text-align: left;
+  }
+
+  .closeButton {
+    margin-right: 16px;
+  }
+
+  .dialog {
+    width: calc(100% - 24px);
+    max-height: 90dvh;
+  }
+
+  .formContent {
+    width: calc(100% - 40px);
+    margin-top: 16px;
+  }
+
+  .formHeading {
+    margin-bottom: 28px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+
+  .openButton,
+  .submitButton {
+    transition: none;
+  }
+}
