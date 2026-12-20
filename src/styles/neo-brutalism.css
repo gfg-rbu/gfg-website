@@ -2547,8 +2547,129 @@
 
 .nb .nb-dd-member-photo,
 .nb .nb-dd-dir-photo {
+  padding: 16px;
   border-bottom: var(--nb-border-in);
   background-color: var(--nb-yellow);
+}
+
+.nb .nb-dd-member-photo img,
+.nb .nb-dd-dir-photo img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.nb .nb-photo-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid var(--nb-ink-dark);
+  background-color: var(--nb-cream);
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.16) 1.6px, transparent 1.6px),
+    linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, 0 0;
+  box-shadow: 4px 4px 0 var(--nb-ink-dark);
+  overflow: hidden;
+  transition:
+    background-position 360ms var(--nb-ease),
+    box-shadow 240ms var(--nb-ease),
+    transform 240ms var(--nb-ease);
+}
+
+/* Creative polaroid-sticker border hugging the exact photo edges */
+.nb .nb-photo-img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 5px;
+  border: 3px solid var(--nb-ink-dark);
+  border-radius: 14px;
+  background-color: var(--nb-paper);
+  box-shadow: 5px 5px 0 var(--nb-ink-dark);
+  object-fit: contain;
+  transition:
+    transform 280ms var(--nb-ease),
+    box-shadow 240ms var(--nb-ease);
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 1) .nb-photo-frame,
+.nb .nb-dd-dir-card:nth-child(4n + 1) .nb-photo-frame {
+  background-color: #fff6cc;
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 1) .nb-photo-img,
+.nb .nb-dd-dir-card:nth-child(4n + 1) .nb-photo-img {
+  box-shadow: 5px 5px 0 var(--nb-green);
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 2) .nb-photo-frame,
+.nb .nb-dd-dir-card:nth-child(4n + 2) .nb-photo-frame {
+  background-color: #dcf7f5;
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 2) .nb-photo-img,
+.nb .nb-dd-dir-card:nth-child(4n + 2) .nb-photo-img {
+  box-shadow: 5px 5px 0 var(--nb-purple);
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 3) .nb-photo-frame,
+.nb .nb-dd-dir-card:nth-child(4n + 3) .nb-photo-frame {
+  background-color: #ffe8e8;
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 3) .nb-photo-img,
+.nb .nb-dd-dir-card:nth-child(4n + 3) .nb-photo-img {
+  box-shadow: 5px 5px 0 var(--nb-yellow);
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 4) .nb-photo-frame,
+.nb .nb-dd-dir-card:nth-child(4n + 4) .nb-photo-frame {
+  background-color: #eee6ff;
+}
+
+.nb .nb-dd-member-card:nth-child(4n + 4) .nb-photo-img,
+.nb .nb-dd-dir-card:nth-child(4n + 4) .nb-photo-img {
+  box-shadow: 5px 5px 0 var(--nb-teal);
+}
+
+.nb .nb-photo-frame img {
+  transition: transform 280ms var(--nb-ease), box-shadow 240ms var(--nb-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nb .nb-dd-dir-card:hover .nb-photo-frame,
+  .nb .nb-dd-member-card:hover .nb-photo-frame,
+  .nb .mentor-card:hover .nb-photo-frame,
+  .nb .event-recent-card:hover .nb-photo-frame {
+    background-position: 16px 16px, 8px 8px, 8px 8px;
+    box-shadow: 6px 6px 0 var(--nb-ink-dark);
+    transform: translate(-1px, -2px);
+  }
+
+  .nb .nb-dd-dir-card:hover .nb-photo-img,
+  .nb .nb-dd-member-card:hover .nb-photo-img,
+  .nb .mentor-card:hover .nb-photo-img,
+  .nb .event-recent-card:hover .nb-photo-img {
+    transform: translate(-2px, -3px) rotate(-1.4deg) scale(1.03);
+    box-shadow: 8px 8px 0 var(--nb-ink-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb .nb-photo-frame,
+  .nb .nb-photo-img,
+  .nb .nb-photo-frame img {
+    transition: none;
+  }
 }
 
 .nb .nb-dd-member-card:nth-child(4n + 2) .nb-dd-member-photo,
@@ -2830,6 +2951,7 @@
 
 .nb .mentor-photo {
   margin-top: var(--nb-sp-4);
+  padding: 12px;
   border: var(--nb-border-in);
   border-radius: var(--nb-r-md);
   background-color: var(--nb-yellow);
@@ -2840,6 +2962,8 @@
 }
 
 .nb .mentor-photo img {
+  object-fit: contain;
+  object-position: center;
   filter: none;
 }
 

@@ -2,7 +2,10 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { NbReveal, NbSectionDecor } from "@/components/nb";
+import { submitContact } from "@/lib/api";
 import styles from "./FeedbackSection.module.css";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function Arrow() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>;
@@ -39,11 +42,14 @@ export default function FeedbackSection() {
   const trigger = useRef<HTMLButtonElement>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [feedback, setFeedback] = useState("");
-  const [message, setMessage] = useState("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ kind: "success" | "error"; text: string } | null>(null);
 
   function openFeedback() {
-    setMessage("");
+    setStatus(null);
     dialog.current?.showModal();
   }
 
@@ -51,13 +57,62 @@ export default function FeedbackSection() {
     dialog.current?.close();
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!name.trim() || !feedback.trim()) {
-      setMessage("Please enter your name and feedback.");
+    if (submitting) return;
+
+    // Silent honeypot guard against basic bots.
+    if (honeypot.trim()) {
+      setStatus({ kind: "success", text: "Thanks! Your message has been received." });
       return;
     }
-    setMessage("Feedback submission is not configured yet.");
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedTitle = title.trim();
+    const trimmedDescription = description.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedTitle || !trimmedDescription) {
+      setStatus({ kind: "error", text: "Please fill in your name, email, subject, and message." });
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setStatus({ kind: "error", text: "Please enter a valid email address." });
+      return;
+    }
+
+    if (trimmedDescription.length > 5000) {
+      setStatus({ kind: "error", text: "Please keep your message under 5,000 characters." });
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus(null);
+
+    try {
+      const response = await submitContact({
+        name: trimmedName,
+        email: trimmedEmail,
+        title: trimmedTitle,
+        description: trimmedDescription,
+      });
+      setStatus({
+        kind: "success",
+        text: response?.message || "Thanks! Your feedback has been sent to the chapter.",
+      });
+      setName("");
+      setEmail("");
+      setTitle("");
+      setDescription("");
+    } catch (err) {
+      setStatus({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Could not send your feedback. Please try again.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -105,21 +160,93 @@ export default function FeedbackSection() {
         <div className={`${styles.formContent} nb-feedback-form-wrap`}>
           <p className={`${styles.formKicker} nb-feedback-kicker`}>GFG CAMPUS BODY RBU</p>
           <h2 id="feedback-form-heading" className={`${styles.formHeading} nb-feedback-form-heading`}>Help us make it better !</h2>
-          <form className={`${styles.form} nb-feedback-form`} onSubmit={handleSubmit}>
-            <label>
+          <form className={`${styles.form} nb-feedback-form`} onSubmit={handleSubmit} noValidate>
+            <div style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }} aria-hidden="true">
+              <label htmlFor="feedback-website">Website</label>
+              <input
+                id="feedback-website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+              />
+            </div>
+            <label htmlFor="feedback-name">
               YOUR NAME
-              <input className="nb-input" value={name} onChange={(event) => setName(event.target.value)} placeholder="BUILDER NAME" autoComplete="name" required maxLength={120} />
+              <input
+                id="feedback-name"
+                name="name"
+                className="nb-input"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="BUILDER NAME"
+                autoComplete="name"
+                required
+                maxLength={120}
+                disabled={submitting}
+              />
             </label>
-            <label>
+            <label htmlFor="feedback-email">
               EMAIL
-              <input className="nb-input" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="EMAIL@COLLEGE.EDU (OPTIONAL)" autoComplete="email" maxLength={254} />
+              <input
+                id="feedback-email"
+                name="email"
+                className="nb-input"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="EMAIL@COLLEGE.EDU"
+                autoComplete="email"
+                required
+                maxLength={254}
+                disabled={submitting}
+              />
             </label>
-            <label className={`${styles.feedbackField} nb-feedback-field`}>
+            <label htmlFor="feedback-title" className={`${styles.feedbackField} nb-feedback-field`}>
+              SUBJECT / TITLE
+              <input
+                id="feedback-title"
+                name="title"
+                className="nb-input"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+                placeholder="SHORT SUMMARY"
+                required
+                maxLength={160}
+                disabled={submitting}
+              />
+            </label>
+            <label htmlFor="feedback-description" className={`${styles.feedbackField} nb-feedback-field`}>
               WHAT SHOULD WE IMPROVE?
-              <textarea className="nb-input" value={feedback} onChange={(event) => setFeedback(event.target.value)} placeholder="SHARE YOUR FEEDBACK" required maxLength={5000} />
+              <textarea
+                id="feedback-description"
+                name="description"
+                className="nb-input"
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="SHARE YOUR FEEDBACK"
+                required
+                maxLength={5000}
+                disabled={submitting}
+              />
             </label>
-            <button className={`${styles.submitButton} nb-btn nb-btn-primary nb-feedback-submit`} type="submit">Share your valuable feedback <Arrow /></button>
-            {message && <p className={`${styles.message} nb-feedback-message`} role="status">{message}</p>}
+            <button
+              className={`${styles.submitButton} nb-btn nb-btn-primary nb-feedback-submit`}
+              type="submit"
+              disabled={submitting}
+            >
+              {submitting ? "Sending feedback…" : "Share your valuable feedback"} <Arrow />
+            </button>
+            {status && (
+              <p
+                className={`${styles.message} nb-feedback-message`}
+                role={status.kind === "error" ? "alert" : "status"}
+                aria-live={status.kind === "error" ? "assertive" : "polite"}
+              >
+                {status.text}
+              </p>
+            )}
           </form>
         </div>
       </dialog>

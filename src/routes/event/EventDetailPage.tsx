@@ -2,18 +2,47 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SiteNav, { saveSiteTheme, useSiteTheme } from "@/components/site-nav/SiteNav";
 import { NbReveal, NbSectionDecor } from "@/components/nb";
+import { getEventById, getEvents, type ApiEvent } from "@/lib/api";
 import type { EventDetail } from "./data";
 
 function ArrowIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>;
 }
 
+function formatEventDate(value?: string) {
+  if (!value) return "DATE TBA";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  })
+    .format(parsed)
+    .toUpperCase();
+}
+
 export default function EventDetailPage({ event, index }: { event: EventDetail; index: number }) {
   const [registered, setRegistered] = useState(false);
   const lightMode = useSiteTheme();
+
+  const isLiveEventList = event.slug === "recent-events" || event.slug === "upcoming-events";
+  const [apiEvents, setApiEvents] = useState<ApiEvent[]>([]);
+  const [loading, setLoading] = useState(isLiveEventList);
+  const [error, setError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
+
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<ApiEvent | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [detailError, setDetailError] = useState<string | null>(null);
+
+  const handleRetry = useCallback(() => {
+    setRetryToken((current) => current + 1);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -23,10 +52,72 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
     document.documentElement.style.colorScheme = lightMode ? "light" : "dark";
   }, [lightMode]);
 
-  const metadata = [
-    ["REGISTRATION", event.registration],
-    ["STATUS", event.status],
-  ];
+  useEffect(() => {
+    if (!isLiveEventList) return;
+
+    const controller = new AbortController();
+
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await getEvents(
+          event.slug === "upcoming-events" ? { upcoming: true } : {},
+          controller.signal,
+        );
+        const sorted = [...(data.events ?? [])].sort((a, b) => {
+          const timeA = new Date(a.startDate).getTime() || 0;
+          const timeB = new Date(b.startDate).getTime() || 0;
+          return event.slug === "upcoming-events" ? timeA - timeB : timeB - timeA;
+        });
+        setApiEvents(sorted);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : "Could not load events.");
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    load();
+    return () => controller.abort();
+  }, [event.slug, isLiveEventList, retryToken]);
+
+  async function toggleEventDetail(id: string) {
+    if (selectedEventId === id) {
+      setSelectedEventId(null);
+      setSelectedEvent(null);
+      setDetailError(null);
+      return;
+    }
+    setSelectedEventId(id);
+    setSelectedEvent(null);
+    setDetailError(null);
+    setDetailLoading(true);
+    try {
+      const data = await getEventById(id);
+      setSelectedEvent(data.event);
+    } catch (err) {
+      setDetailError(err instanceof Error ? err.message : "Could not load event details.");
+    } finally {
+      setDetailLoading(false);
+    }
+  }
+
+  const effectiveLoading = isLiveEventList && loading;
+  const effectiveError = isLiveEventList ? error : null;
+  const totalRegistrations = apiEvents.reduce((sum, item) => sum + (item.registrationsCount ?? 0), 0);
+  const metadata = isLiveEventList
+    ? [
+        ["EVENTS", effectiveLoading ? "LOADING..." : String(apiEvents.length)],
+        ["REGISTRATIONS", effectiveLoading ? "LOADING..." : totalRegistrations > 0 ? `${totalRegistrations} TOTAL` : event.registration],
+      ]
+    : [
+        ["REGISTRATION", event.registration],
+        ["STATUS", event.status],
+      ];
 
   return (
     <div className={`app event-detail-page ${lightMode ? "theme-light" : "theme-dark"}`}>
@@ -47,28 +138,136 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
               {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
             </section>
           </NbReveal>
-          {event.recentEvents && event.recentEvents.length > 0 && (
-            <section className="event-recent-list" aria-label="Recently happening events">
-              <span>RECENTLY HAPPENING</span>
-              <div className="event-recent-grid">
-                {event.recentEvents.map((item, idx) => (
-                  <NbReveal key={`${item.name}-${item.date}`} delay={Math.min(idx * 60, 240)} fill>
-                    <article className="event-recent-card">
+
+          {isLiveEventList && (
+            <section className="event-recent-list" aria-label={event.slug === "upcoming-events" ? "Upcoming events" : "Chapter events archive"}>
+              <span>{event.slug === "upcoming-events" ? "UPCOMING SCHEDULE" : "CHAPTER EVENTS ARCHIVE"}</span>
+              {effectiveLoading ? (
+                <div className="event-recent-grid" role="status" aria-live="polite" aria-busy="true">
+                  {[0, 1, 2].map((skeleton) => (
+                    <article className="event-recent-card" key={skeleton} aria-hidden="true">
                       <div className="event-recent-meta">
-                        <span>RECENT EVENT</span>
-                        <time>DATE: {item.date}</time>
+                        <span>LOADING</span>
+                        <time>DATE: ···</time>
                       </div>
-                      <h2>{item.name}</h2>
-                      <p>{item.description}</p>
+                      <h2>Loading event…</h2>
+                      <p>Fetching latest chapter event details.</p>
                     </article>
-                  </NbReveal>
-                ))}
-              </div>
+                  ))}
+                </div>
+              ) : effectiveError ? (
+                <div className="event-recent-card" role="alert">
+                  <div className="event-recent-meta">
+                    <span>ERROR</span>
+                    <time>UNAVAILABLE</time>
+                  </div>
+                  <h2>Could not load events</h2>
+                  <p>{effectiveError}</p>
+                  <button type="button" className="nb-btn nb-btn-primary" style={{ marginTop: "14px" }} onClick={handleRetry}>
+                    RETRY
+                  </button>
+                </div>
+              ) : apiEvents.length === 0 ? (
+                <div className="event-recent-card" role="status" aria-live="polite">
+                  <div className="event-recent-meta">
+                    <span>{event.slug === "upcoming-events" ? "UPCOMING" : "ARCHIVE"}</span>
+                    <time>EMPTY</time>
+                  </div>
+                  <h2>Nothing here yet</h2>
+                  <p>
+                    {event.slug === "upcoming-events"
+                      ? "No upcoming events are scheduled right now. Check back soon or explore our recent events archive."
+                      : "No chapter events have been published yet."}
+                  </p>
+                </div>
+              ) : (
+                <div className="event-recent-grid">
+                  {apiEvents.map((item, idx) => {
+                    const isExpanded = selectedEventId === item._id;
+                    const displayEvent = isExpanded && selectedEvent ? selectedEvent : item;
+
+                    return (
+                      <NbReveal key={item._id} delay={Math.min(idx * 60, 240)} fill>
+                        <article className="event-recent-card">
+                          <div className="event-recent-meta">
+                            <span>{(item.registrationStatus ?? "EVENT").toUpperCase()}</span>
+                            <time dateTime={item.startDate}>DATE: {formatEventDate(item.startDate)}</time>
+                          </div>
+                          {item.image && (
+                            <div
+                              className="nb-photo-frame"
+                              style={{
+                                aspectRatio: "16 / 10",
+                                marginBottom: "14px",
+                              }}
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={item.image}
+                                alt={item.name}
+                                className="nb-photo-img"
+                                loading="lazy"
+                              />
+                            </div>
+                          )}
+                          <h2>{item.name}</h2>
+                          <p>{displayEvent.shortDescription || displayEvent.description}</p>
+                          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "12px", fontSize: "11px" }}>
+                            {displayEvent.venue && <span className="nb-chip">{displayEvent.venue}</span>}
+                            {typeof displayEvent.registrationsCount === "number" && (
+                              <span className="nb-chip">{displayEvent.registrationsCount} REGISTERED</span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            className="nb-btn nb-btn-primary"
+                            style={{ marginTop: "14px", fontSize: "11px", padding: "8px 14px" }}
+                            onClick={() => toggleEventDetail(item._id)}
+                            aria-expanded={isExpanded}
+                          >
+                            {isExpanded ? "HIDE DETAILS" : "READ FULL BRIEF"}
+                          </button>
+                          {isExpanded && (
+                            <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid currentColor" }} aria-live="polite">
+                              {detailLoading ? (
+                                <p>Loading full brief…</p>
+                              ) : detailError ? (
+                                <p role="alert">{detailError}</p>
+                              ) : (
+                                <>
+                                  {displayEvent.theme && <p style={{ marginBottom: "8px" }}><strong>Theme:</strong> {displayEvent.theme}</p>}
+                                  <p>{displayEvent.description}</p>
+                                  {displayEvent.endDate && (
+                                    <p style={{ marginTop: "8px", fontSize: "12px" }}>
+                                      <strong>Ends:</strong> {formatEventDate(displayEvent.endDate)}
+                                    </p>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          )}
+                        </article>
+                      </NbReveal>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           )}
+
           <NbReveal variant="pop" delay={80}>
             <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
-              {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><Image src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} fill sizes="(max-width: 600px) 100vw, 65vw" /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
+              {[0, 1, 2].map((imageIndex) => (
+                <figure key={imageIndex}>
+                  <Image
+                    src={event.image}
+                    alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`}
+                    fill
+                    sizes="(max-width: 600px) 100vw, 65vw"
+                  />
+                  <figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption>
+                </figure>
+              ))}
             </section>
           </NbReveal>
           <NbReveal variant="slide" delay={80}>
@@ -78,13 +277,27 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
                 <h2>{event.type}</h2>
                 <p>{event.overview}</p>
                 <p>{event.meta}<br />STATUS: {event.status}<br />OPEN TO ALL STUDENTS</p>
-                {event.slug === "hackathon-calendar" && <button className={`event-register-button ${registered ? "is-registered" : ""}`} type="button" onClick={() => setRegistered(true)} disabled={registered}><span>{registered ? "REGISTRATION RECORDED" : "REGISTER FOR HACKATHON"}</span><ArrowIcon /></button>}
+                {event.slug === "hackathon-calendar" && (
+                  <button
+                    className={`event-register-button ${registered ? "is-registered" : ""}`}
+                    type="button"
+                    onClick={() => setRegistered(true)}
+                    disabled={registered}
+                  >
+                    <span>{registered ? "REGISTRATION RECORDED" : "REGISTER FOR HACKATHON"}</span>
+                    <ArrowIcon />
+                  </button>
+                )}
               </div>
             </section>
           </NbReveal>
         </article>
       </main>
-      <footer className="event-detail-footer"><span>GFG // COLLEGE CHAPTER</span><span>EVENT RECORD / {String(index + 1).padStart(2, "0")}</span><span>© 2025 / CHAPTER ACTIVE</span></footer>
+      <footer className="event-detail-footer">
+        <span>GFG // COLLEGE CHAPTER</span>
+        <span>EVENT RECORD / {String(index + 1).padStart(2, "0")}</span>
+        <span>© 2026 / CHAPTER ACTIVE</span>
+      </footer>
     </div>
   );
 }
