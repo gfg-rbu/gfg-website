@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig: NextConfig = {
   outputFileTracingRoot: projectRoot,
+  outputFileTracingIncludes: {
+    "/api/hackathons": ["./data/hackathons.xlsx"],
+  },
   experimental: {
     agentFeedback: true,
   },

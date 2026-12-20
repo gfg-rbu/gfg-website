@@ -187,6 +187,41 @@
   height: 20px;
 }
 
+.loadMore {
+  min-height: 46px;
+  margin: 28px auto 0;
+  padding: 0 18px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+.loadMore:hover,
+.loadMore:focus-visible {
+  color: var(--black);
+  background: var(--green);
+}
+
+.loadStatus {
+  margin: 24px 0 0;
+  color: var(--grey);
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.loadStatus button {
+  margin-left: 8px;
+  color: var(--green-light);
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .card:hover .cardAction,
 .card:focus-visible .cardAction {
   color: var(--black);

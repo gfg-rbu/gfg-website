@@ -61,7 +61,9 @@ export default function HackathonCalendarPage() {
   const [lightMode, setLightMode] = useState(false);
   const themeReady = useRef(false);
   const [today, setToday] = useState<Date>(() => new Date(2026, 11, 1));
-  const [events, setEvents] = useState<Hackathon[]>(december2026Hackathons);
+  const [events, setEvents] = useState<Hackathon[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [activeMonth, setActiveMonth] = useState<Date>(() => new Date(2026, 11, 1));
 
@@ -76,7 +78,10 @@ export default function HackathonCalendarPage() {
     document.documentElement.style.colorScheme = isLight ? "light" : "dark";
 
     window.scrollTo(0, 0);
-    loadHackathons().then(setEvents);
+    loadHackathons()
+      .then(setEvents)
+      .catch(() => setLoadError(true))
+      .finally(() => setLoading(false));
   }, []);
 
   // THEME HOOK: Connect to the main site theme provider/state when one is introduced.
@@ -270,7 +275,9 @@ export default function HackathonCalendarPage() {
             </div>
           </div>
 
-          <div className="hackathon-agenda">
+          {loading && <p className="hackathon-empty" role="status">LOADING HACKATHON DEADLINES…</p>}
+          {loadError && <div className="hackathon-empty" role="alert">COULD NOT LOAD THE CALENDAR. PLEASE REFRESH AND TRY AGAIN.</div>}
+          {!loading && !loadError && <div className="hackathon-agenda">
             {visibleMonthEvents.length ? (
               visibleMonthEvents.map((event) => {
                 const deadline = parseDeadline(event.deadline);
@@ -294,9 +301,9 @@ export default function HackathonCalendarPage() {
                 );
               })
             ) : (
-              <p className="hackathon-empty">NO DEADLINES TRACKED FOR THIS MONTH / FILTER.</p>
+              <p className="hackathon-empty">{events.length ? "NO DEADLINES TRACKED FOR THIS MONTH / FILTER." : "NO HACKATHONS HAVE BEEN ADDED YET."}</p>
             )}
-          </div>
+          </div>}
         </section>
       </main>
       <footer>

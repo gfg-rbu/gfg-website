@@ -34,7 +34,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
             <p>{domain.intro}</p>
             <div className={styles.focusList}>{domain.focus.map((item) => <span key={item}>{item}</span>)}</div>
           </div>
-          <div className={styles.heroImage}><Image src={domain.image} alt={`${domain.name} domain artwork`} fill priority sizes="(max-width: 800px) 100vw, 50vw" /></div>
+          <div className={styles.heroImage}><Image src={domain.image} alt={`${domain.name} domain artwork`} fill priority sizes="(max-width: 760px) calc(100vw - 40px), 46vw" /></div>
         </section>
         <section className={styles.membersSection}>
           <div className={styles.galleryHeading}>
@@ -49,6 +49,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
               {domain.directoryMembers.map((member, index) => (
                 <article className={styles.directoryCard} key={member.name}>
                   <div className={styles.directoryPhoto}>
+                    <Image src="/assets/mentors/placeholder.svg" alt="" fill sizes="(max-width: 760px) calc(100vw - 40px), 50vw" />
                     <span className={styles.directoryInitials} aria-hidden="true">{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
                     <span className={styles.directoryIndex}>{String(index + 1).padStart(2, "0")}</span>
                     <span className={styles.directoryLevel}>{domain.code}</span>
@@ -68,9 +69,12 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
                   <div className={styles.memberPhoto}>
                     {member.image ? (
                       // Member photos are optional; add them under public/assets/team/.
-                      <Image src={member.image} alt={member.name} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                      <Image src={member.image} alt={member.name} fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
                     ) : (
-                      <span className={styles.memberInitials}>{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
+                      <>
+                        <Image src="/assets/mentors/placeholder.svg" alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+                        <span className={styles.memberInitials}>{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
+                      </>
                     )}
                     <span className={styles.memberIndex}>0{index + 1}</span>
                     <span className={styles.memberLevel}>LVL {member.level}</span>
@@ -87,17 +91,6 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
             </div>
           )}
         </section>
-        {!domain.directoryMembers && <section className={styles.gallerySection}>
-          <div className={styles.galleryHeading}><div><span className={styles.eyebrow}>A CLOSER LOOK</span><h2>INSIDE THE <em>DOMAIN.</em></h2></div><span>01 — 03 / GALLERY</span></div>
-          <div className={styles.galleryGrid}>
-            {domain.gallery.map((item, index) => (
-              <article className={styles.galleryCard} key={`${domain.slug}-${index}`}>
-                <div className={styles.galleryImage}><Image src={item.image} alt={`${domain.name}: ${item.title}`} fill sizes="(max-width: 700px) 100vw, 33vw" /><span>0{index + 1}</span></div>
-                <h3>{item.title}</h3><p>{item.caption}</p>
-              </article>
-            ))}
-          </div>
-        </section>}
         <Link className={styles.nextDomain} href={`/domains/${nextDomain.slug}`}><span>NEXT DOMAIN / {nextDomain.number}</span><strong>{nextDomain.name} ↗</strong></Link>
       </main>
       <footer className={styles.footer}><span>GFG // CAMPUS BODY RBU</span><Link href="/domains">EXPLORE ALL DOMAINS ↗</Link><span>© 2026</span></footer>

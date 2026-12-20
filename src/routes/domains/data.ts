@@ -16,12 +16,11 @@ export type Domain = {
   intro: string;
   focus: string[];
   image: string;
-  gallery: { title: string; caption: string; image: string }[];
   members: DomainMember[];
   directoryMembers?: { name: string; role: string }[];
 };
 
-const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
+const domainContent: Omit<Domain, "number" | "image">[] = [
   {
     slug: "technical",
     name: "Technical",
@@ -145,11 +144,6 @@ export const domains: Domain[] = domainContent.map((domain, index) => {
     ...domain,
     number: String(index + 1).padStart(2, "0"),
     image: `/assets/domains/${artworkSlug}-01.svg`,
-    gallery: [
-    { title: "Inside the domain", caption: "A glimpse into the people and work behind the scenes.", image: `/assets/domains/${artworkSlug}-01.svg` },
-    { title: "What we create", caption: "Ideas, experiments and projects brought to life together.", image: `/assets/domains/${artworkSlug}-02.svg` },
-    { title: "Community in action", caption: "Learning, collaborating and building as one team.", image: `/assets/domains/${artworkSlug}-03.svg` },
-    ],
   };
 });
 
