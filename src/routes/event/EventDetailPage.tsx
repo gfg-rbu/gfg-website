@@ -34,20 +34,20 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
       <main>
         <article className="event-detail">
           <Link className="domain-back-link" href="/events"><span aria-hidden="true">←</span> Back to events</Link>
-          <header className={`event-detail-header ${event.slug === "upcoming-events" ? "upcoming-event-header" : event.slug === "recent-events" ? "recent-event-header" : ""}`}>
+          <header data-reveal className={`event-detail-header ${event.slug === "upcoming-events" ? "upcoming-event-header" : event.slug === "recent-events" ? "recent-event-header" : ""}`}>
             {!simplifyHeader && <span>EVENT / {String(index + 1).padStart(2, "0")} / {event.type}</span>}
             <h1>{event.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h1>
             {!simplifyHeader && <p>{event.meta}</p>}
           </header>
-          <section className="event-info-strip" aria-label="Event information">
+          <section className="event-info-strip" data-reveal aria-label="Event information">
             {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
           </section>
           {event.recentEvents && event.recentEvents.length > 0 && (
-            <section className="event-recent-list" aria-label="Recently happening events">
+            <section className="event-recent-list" data-reveal aria-label="Recently happening events">
               <span>RECENTLY HAPPENING</span>
               <div className="event-recent-grid">
-                {event.recentEvents.map((item) => (
-                  <article className="event-recent-card" key={`${item.name}-${item.date}`}>
+                {event.recentEvents.map((item, itemIndex) => (
+                  <article className="event-recent-card" key={`${item.name}-${item.date}`} data-reveal data-reveal-delay={String(itemIndex * 65)}>
                     <div className="event-recent-meta">
                       <span>RECENT EVENT</span>
                       <time>DATE: {item.date}</time>
@@ -59,10 +59,10 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
               </div>
             </section>
           )}
-          <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
+          <section className="event-gallery" data-reveal aria-label={`${event.title.replace(/\n/g, " ")} images`}>
             {[0, 1, 2].map((imageIndex) => <figure key={imageIndex}><Image src={event.image} alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`} fill sizes="(max-width: 600px) 100vw, 65vw" /><figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption></figure>)}
           </section>
-          <section className="event-description">
+          <section className="event-description" data-reveal>
             <span>EVENT OVERVIEW / FULL BRIEF</span>
             <div>
               <h2>{event.type}</h2>

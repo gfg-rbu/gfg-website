@@ -78,7 +78,7 @@ export default function EventsCatalogPage({ embedded = false }: { embedded?: boo
         <section className={styles.catalog} aria-label="Chapter events">
           {!embedded && <Link className="domain-back-link" href="/#home"><span aria-hidden="true">←</span> Back home</Link>}
 
-          <header className={styles.sectionTitle}>
+          <header className={styles.sectionTitle} data-reveal>
             <h1 className={styles.sectionHeading}>
               CHAPTER{" "}
               <i>EVENTS</i>
@@ -86,8 +86,8 @@ export default function EventsCatalogPage({ embedded = false }: { embedded?: boo
           </header>
 
           <div className={styles.grid}>
-            {events.map((event) => (
-              <Link className={styles.card} key={event.slug} href={`/events/${event.slug}`}>
+            {events.map((event, eventIndex) => (
+              <Link className={styles.card} key={event.slug} href={`/events/${event.slug}`} data-reveal data-reveal-delay={String((eventIndex % 6) * 65)}>
                 <div className={`${styles.image} ${event.slug === "hackathon-calendar" ? styles.calendarImage : ""} ${event.slug === "recent-events" ? styles.recentImage : ""} ${event.slug === "upcoming-events" ? styles.upcomingImage : ""}`}>
                   <Image src={event.cardImage ?? event.image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
                 </div>

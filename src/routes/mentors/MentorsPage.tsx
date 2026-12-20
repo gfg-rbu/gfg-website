@@ -31,15 +31,15 @@ export default function MentorsPage() {
             <span aria-hidden="true">←</span> Back home
           </Link>
 
-          <header className="mentors-page-title">
+          <header className="mentors-page-title" data-reveal>
             <h1 className="mentors-page-heading">
               <i><span>OUR</span> MENTORS</i>
             </h1>
           </header>
 
           <div className="mentors-grid">
-            {mentors.map((mentor) => (
-              <article className="mentor-card" key={mentor.name}>
+            {mentors.map((mentor, index) => (
+              <article className="mentor-card" key={mentor.name} data-reveal data-reveal-delay={String(index * 65)}>
                 <div className="mentor-photo">
                   <Image
                     src={mentor.image}

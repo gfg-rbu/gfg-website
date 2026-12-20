@@ -38,7 +38,7 @@ export default function DomainCatalogPage({ embedded = false }: { embedded?: boo
           </Link>
         </div>}
 
-        <section className={styles.leadershipSection} aria-labelledby="leadership-heading">
+        <section className={styles.leadershipSection} aria-labelledby="leadership-heading" data-reveal>
           <header className={styles.leadershipSectionHeader}>
             <div>
               <span className={styles.eyebrow}>THE GFG RBU TEAM</span>
@@ -47,7 +47,7 @@ export default function DomainCatalogPage({ embedded = false }: { embedded?: boo
           </header>
           <div className={styles.leadershipGrid} aria-label="Explore leadership teams">
             {domains.slice(5).map((domain, index) => (
-              <Link className={styles.domainCard} href={`/domains/${domain.slug}`} key={domain.slug}>
+              <Link className={styles.domainCard} href={`/domains/${domain.slug}`} key={domain.slug} data-reveal data-reveal-delay={String(index * 65)}>
                 <span className={styles.cardTitle}>{domain.name}</span>
                 <span className={styles.cardRule} aria-hidden="true" />
               </Link>
@@ -55,13 +55,13 @@ export default function DomainCatalogPage({ embedded = false }: { embedded?: boo
           </div>
         </section>
 
-        <section className={styles.domainSection} aria-labelledby="domains-heading">
+        <section className={styles.domainSection} aria-labelledby="domains-heading" data-reveal>
           <header className={styles.heading}>
             <h2 id="domains-heading">DOMAINS</h2>
           </header>
           <div className={styles.domainGrid} aria-label="Explore our domains">
             {domains.slice(0, 5).map((domain, index) => (
-              <Link className={styles.domainCard} href={`/domains/${domain.slug}`} key={domain.slug}>
+              <Link className={styles.domainCard} href={`/domains/${domain.slug}`} key={domain.slug} data-reveal data-reveal-delay={String(index * 65)}>
                 <span className={styles.cardTitle}>{domain.name}</span>
                 <span className={styles.cardRule} aria-hidden="true" />
               </Link>

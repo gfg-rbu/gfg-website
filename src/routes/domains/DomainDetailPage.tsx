@@ -27,7 +27,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="domains" />
       <main className={styles.detail}>
         <Link className="domain-back-link" href="/domains">← All domains</Link>
-        <section className={styles.detailHero}>
+        <section className={styles.detailHero} data-reveal>
           <div className={styles.detailCopy}>
             <span className={styles.eyebrow}>DOMAIN_{domain.number} / GFG RBU</span>
             <h1>{domain.name}<em>.</em></h1>
@@ -36,7 +36,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
           </div>
           <div className={styles.heroImage}><Image src={domain.image} alt={`${domain.name} domain artwork`} fill priority sizes="(max-width: 760px) calc(100vw - 40px), 46vw" /></div>
         </section>
-        <section className={styles.membersSection}>
+        <section className={styles.membersSection} data-reveal>
           <div className={styles.galleryHeading}>
             <div>
               <span className={styles.eyebrow}>{domain.directoryMembers ? "MEET THE TEAM / " + domain.code : `MEET THE BUILDERS / ${domain.code}`}</span>
@@ -47,7 +47,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
           {domain.directoryMembers ? (
             <div className={styles.directoryGrid}>
               {domain.directoryMembers.map((member, index) => (
-                <article className={styles.directoryCard} key={member.name}>
+                <article className={styles.directoryCard} key={member.name} data-reveal data-reveal-delay={String(index * 55)}>
                   <div className={styles.directoryPhoto}>
                     <Image src="/assets/mentors/placeholder.svg" alt="" fill sizes="(max-width: 760px) calc(100vw - 40px), 50vw" />
                     <span className={styles.directoryInitials} aria-hidden="true">{member.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
@@ -65,7 +65,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
           ) : (
             <div className={styles.memberGrid}>
               {domain.members.map((member, index) => (
-                <article className={styles.memberCard} key={`${domain.slug}-${member.name}`}>
+                <article className={styles.memberCard} key={`${domain.slug}-${member.name}`} data-reveal data-reveal-delay={String(index * 55)}>
                   <div className={styles.memberPhoto}>
                     {member.image ? (
                       // Member photos are optional; add them under public/assets/team/.

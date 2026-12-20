@@ -61,7 +61,7 @@ export default function FeedbackSection() {
 
   return (
     <>
-      <section className={styles.section} aria-labelledby="feedback-heading">
+      <section className={styles.section} aria-labelledby="feedback-heading" data-reveal>
         <h2 id="feedback-heading" className={styles.heading}>
           <span>CONNECT</span><i aria-hidden="true">•</i>
           <span className={styles.create}>
