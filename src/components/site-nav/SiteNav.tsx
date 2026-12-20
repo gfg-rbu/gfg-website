@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 const THEME_CHANGE_EVENT = "gfg-theme-change";
@@ -44,6 +45,8 @@ export default function SiteNav({ active }: {
   active?: "events" | "mentors" | "domains";
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [sectionActive, setSectionActive] = useState("home");
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -62,6 +65,17 @@ export default function SiteNav({ active }: {
       window.removeEventListener("resize", closeOnDesktop);
     };
   }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const sections = ["home", "events", "domains"].map((id) => document.getElementById(id)).filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setSectionActive(visible.target.id);
+    }, { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.15, 0.4] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <header className={`nav event-site-nav ${menuOpen ? "is-menu-open" : ""}`}>
@@ -95,7 +109,7 @@ export default function SiteNav({ active }: {
 
       <nav id="event-site-navigation" aria-label="Main navigation">
         <Link
-          className="home-nav-link"
+          className={`home-nav-link ${pathname === "/" && sectionActive === "home" ? "active" : ""}`}
           href="/#home"
           onClick={() => setMenuOpen(false)}
         >
@@ -103,8 +117,8 @@ export default function SiteNav({ active }: {
         </Link>
 
         <Link
-          className={`home-nav-link ${active === "events" ? "active" : ""}`}
-          href="/events"
+          className={`home-nav-link ${pathname === "/" ? sectionActive === "events" ? "active" : "" : active === "events" ? "active" : ""}`}
+          href="/#events"
           onClick={() => setMenuOpen(false)}
         >
           EVENTS
@@ -119,10 +133,8 @@ export default function SiteNav({ active }: {
         </Link>
 
         <Link
-          className={`home-nav-link home-domain-link ${
-            active === "domains" ? "active" : ""
-          }`}
-          href="/domains"
+          className={`home-nav-link home-domain-link ${pathname === "/" ? sectionActive === "domains" ? "active" : "" : active === "domains" ? "active" : ""}`}
+          href="/#domains"
           onClick={() => setMenuOpen(false)}
         >
           DOMAINS

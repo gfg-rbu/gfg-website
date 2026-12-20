@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Hero from "@/components/hero/Hero";
 import FeedbackSection from "@/components/feedback/FeedbackSection";
+import GlobalSiteNav from "@/components/site-nav/SiteNav";
 
 function StartupIntro() {
   const [visible, setVisible] = useState(true);
@@ -44,38 +45,7 @@ function StartupIntro() {
   );
 }
 
-function SiteNav() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
-    const closeOnDesktop = () => { if (window.innerWidth > 900) setMenuOpen(false); };
-    window.addEventListener("keydown", closeOnEscape);
-    window.addEventListener("resize", closeOnDesktop);
-    return () => {
-      window.removeEventListener("keydown", closeOnEscape);
-      window.removeEventListener("resize", closeOnDesktop);
-    };
-  }, []);
-
-  return (
-    <header className={`nav ${menuOpen ? "is-menu-open" : ""}`}>
-      <button className="brand" type="button" onClick={() => { setMenuOpen(false); window.location.assign("/#home"); }}>
-        <img className="brand-logo" src="/assets/gfg-logo.png" alt="" />
-      </button>
-      <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-        <span /><span /><span />
-      </button>
-      <nav id="site-navigation" aria-label="Main navigation">
-        <a className="home-nav-link" href="/#home" onClick={() => setMenuOpen(false)}>HOME</a>
-        <a className="home-nav-link" href="/events" onClick={() => setMenuOpen(false)}>EVENTS</a>
-        <a className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</a>
-        <a className="home-nav-link home-domain-link" href="/domains" onClick={() => setMenuOpen(false)}>DOMAINS</a>
-      </nav>
-    </header>
-  );
-}
-
-export default function HeroPage() {
+export default function HeroPage({ children }: { children?: React.ReactNode }) {
   const [lightMode, setLightMode] = useState(false);
   useEffect(() => {
     localStorage.setItem("gfg-theme", "dark");
@@ -87,11 +57,12 @@ export default function HeroPage() {
   }, [lightMode]);
 
   return (
-    <div className={`app ${lightMode ? "theme-light" : "theme-dark"}`}>
+    <div className={`app home-scroll-enabled ${lightMode ? "theme-light" : "theme-dark"}`}>
       <StartupIntro />
-      <SiteNav />
+      <GlobalSiteNav />
       <main>
         <Hero />
+        {children}
         <FeedbackSection />
       </main>
     </div>
