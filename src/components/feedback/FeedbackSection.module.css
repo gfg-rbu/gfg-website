@@ -189,12 +189,13 @@
 
 .dialog {
   position: fixed;
-  inset: 0;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
   width: min(960px, calc(100% - 40px));
   max-width: none;
-  height: auto;
-  max-height: 88dvh;
-  margin: auto;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: 0;
   padding: 0;
   border: 2px solid var(--green);
   color: #0b1711;
@@ -229,7 +230,7 @@
 .formContent {
   clear: both;
   width: 84%;
-  margin: 20px auto 65px;
+  margin: 20px auto 36px;
 }
 
 .formKicker {
@@ -379,12 +380,13 @@
 
   .dialog {
     width: calc(100% - 24px);
-    max-height: 90dvh;
+    max-height: calc(100dvh - 24px);
   }
 
   .formContent {
     width: calc(100% - 40px);
     margin-top: 16px;
+    margin-bottom: 24px;
   }
 
   .formHeading {
