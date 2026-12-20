@@ -146,18 +146,6 @@ export default function SiteNav({
         </Link>
 
         <Link className="home-nav-link" href="/#builds" onClick={() => setMenuOpen(false)}>
-          BUILDS
-        </Link>
-
-        <Link className="home-nav-link" href="/#people" onClick={() => setMenuOpen(false)}>
-          PEOPLE
-        </Link>
-
-        <Link
-          className={`home-nav-link home-domain-link ${active === "domains" ? "active" : ""}`}
-          href="/domains"
-          onClick={() => setMenuOpen(false)}
-        >
           DOMAINS
         </Link>
       </nav>
