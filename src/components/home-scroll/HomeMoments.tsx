@@ -90,9 +90,9 @@ export default function HomeMoments() {
             <details className={styles.eventDetails}>
               <summary>WHAT TO EXPECT <span aria-hidden="true">＋</span></summary>
               <ul>
-                <li>Pick a session that interests you.</li>
-                <li>Open its details for the latest info.</li>
-                <li>Bring a question, an idea, or a friend.</li>
+                <li><Link href="/events">Browse sessions and event details.</Link></li>
+                <li><Link href="/events/hackathon-calendar">Check hackathon deadlines.</Link></li>
+                <li><Link href="/#domains">Find a team to build with.</Link></li>
               </ul>
             </details>
             <Link className={styles.pathLink} href="/events" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>EXPLORE EVENTS <span aria-hidden="true">→</span></Link>
