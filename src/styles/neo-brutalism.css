@@ -324,6 +324,7 @@
   border-radius: var(--nb-r-sm);
   background-color: var(--nb-paper);
   color: var(--nb-ink-dark);
+  caret-color: var(--nb-ink-dark);
   font-family: var(--nb-font-body);
   font-size: 16px;
   line-height: 1.4;
@@ -1567,18 +1568,18 @@
 }
 
 /* Modal dialog */
+.nb .nb-feedback-backdrop {
+  background: rgba(17, 17, 17, 0.72);
+}
+
 .nb .nb-feedback-dialog {
-  width: min(860px, calc(100% - 28px));
+  width: min(860px, 100%);
   max-height: 88dvh;
   border: 3px solid var(--nb-border-inner);
   border-radius: var(--nb-r-lg);
   background-color: var(--nb-cream);
   color: var(--nb-ink-dark);
   box-shadow: 10px 10px 0 var(--nb-green);
-}
-
-.nb .nb-feedback-dialog::backdrop {
-  background: rgba(17, 17, 17, 0.72);
 }
 
 .nb .nb-feedback-close {
@@ -1649,6 +1650,7 @@
   border-radius: var(--nb-r-sm);
   background-color: var(--nb-paper);
   color: var(--nb-ink-dark);
+  caret-color: var(--nb-ink-dark);
   font-family: var(--nb-font-body);
   font-size: 16px;
   line-height: 1.45;
@@ -1870,6 +1872,19 @@
   line-height: 1.05;
 }
 
+.nb .event-info-strip .event-info-desc {
+  margin: 0;
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .nb .event-recent-list {
   max-width: 1320px;
   margin: clamp(44px, 6vw, 72px) auto 0;
@@ -1883,6 +1898,9 @@
 }
 
 .nb .event-recent-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: var(--nb-card-pad);
   border: var(--nb-border);
   border-radius: var(--nb-r-lg);
@@ -1927,6 +1945,27 @@
   font-family: var(--nb-font-body);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.nb .event-recent-card p.event-recent-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 0 0 auto;
+  min-height: calc(1.6em * 3);
+}
+
+.nb .event-recent-card .nb-chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.nb .event-recent-actions {
+  margin-top: auto;
+  padding-top: 14px;
 }
 
 .nb .event-gallery {
@@ -2834,10 +2873,13 @@
 
 /* ── 15. PHASE 3: MENTORS (/mentors) ────────────────────────────────────── */
 .nb .mentors-catalog {
-  min-height: calc(100vh - 72px);
-  padding: 108px var(--nb-section-pad-x) var(--nb-sp-20);
+  position: relative;
+  min-height: 60svh;
+  padding: clamp(72px, 8vw, 108px) var(--nb-section-pad-x) var(--nb-sp-20);
+  border-bottom: var(--nb-border);
   background: var(--nb-surface-warm);
   color: var(--nb-ink);
+  overflow: hidden;
 }
 
 .nb .mentors-page-title {

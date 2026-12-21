@@ -35,7 +35,7 @@ function StartupIntro() {
         if (event.target === event.currentTarget) setVisible(false);
       }}
     >
-      <div className="intro-frame" aria-hidden="true"><span>GFG / COMMUNITY</span><span>EST. 2026</span></div>
+      <div className="intro-frame" aria-hidden="true"><span>GFG / COMMUNITY</span></div>
       <div className="intro-lockup" aria-hidden="true">
         <div className="intro-mark"><img src="/assets/gfg-logo.png" alt="" /></div>
         <div className="intro-copy"><h1>GeeksforGeeks</h1><p>Built by students at RBU.</p></div>
@@ -61,7 +61,7 @@ function SiteNav() {
     };
   }, []);
   useEffect(() => {
-    const sections = ["home", "events", "domains"]
+    const sections = ["home", "events", "mentors", "domains"]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver((entries) => {
@@ -85,7 +85,7 @@ function SiteNav() {
       <nav id="site-navigation" aria-label="Main navigation">
         <Link className={`home-nav-link ${activeSection === "home" ? "active" : ""}`} aria-current={activeSection === "home" ? "location" : undefined} href="/#home" onClick={() => setMenuOpen(false)}>HOME</Link>
         <Link className={`home-nav-link ${activeSection === "events" ? "active" : ""}`} aria-current={activeSection === "events" ? "location" : undefined} href="/#events" onClick={() => setMenuOpen(false)}>EVENTS</Link>
-        <Link className="home-nav-link" href="/mentors" onClick={() => setMenuOpen(false)}>MENTORS</Link>
+        <Link className={`home-nav-link ${activeSection === "mentors" ? "active" : ""}`} aria-current={activeSection === "mentors" ? "location" : undefined} href="/#mentors" onClick={() => setMenuOpen(false)}>MENTORS</Link>
         <Link className={`home-nav-link home-domain-link ${activeSection === "domains" ? "active" : ""}`} aria-current={activeSection === "domains" ? "location" : undefined} href="/#domains" onClick={() => setMenuOpen(false)}>DOMAINS</Link>
       </nav>
     </header>

@@ -67,7 +67,7 @@
 }
 
 .intro h2 {
-  margin: 22px 0 16px;
+  margin: 0 0 16px;
   font: 800 clamp(44px, 5.2vw, 76px)/.92 var(--nb-font-display);
   letter-spacing: -.045em;
   color: var(--nb-ink);
@@ -246,9 +246,24 @@
   position: absolute;
   top: 15px;
   right: 20px;
-  font-size: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: currentColor;
   line-height: 1;
   transition: transform 220ms ease;
+}
+
+.cardGlyph svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .pathCard:hover .cardGlyph {
@@ -257,7 +272,7 @@
 
 .pathCard h3 {
   max-width: 330px;
-  margin: 42px 0 8px;
+  margin: 42px 0 20px;
   font: 800 clamp(24px, 2.7vw, 38px)/.95 "Bricolage Grotesque", sans-serif;
   letter-spacing: -.04em;
 }
@@ -413,8 +428,16 @@
   letter-spacing: .11em;
 }
 
+.scheduleEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+}
+
 .scheduleEmpty p {
-  margin: 8px 0 14px;
+  margin: 0;
   color: var(--nb-ink-muted);
   font: 500 13px/1.5 var(--nb-font-body);
 }

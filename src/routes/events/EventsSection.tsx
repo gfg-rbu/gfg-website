@@ -53,7 +53,7 @@ export default function EventsSection() {
               <div className={`${styles.content} nb-event-content`}>
                 <span className={`${styles.index} nb-event-index`}>EVENT_{String(index + 1).padStart(2, "0")} / {event.type}</span>
                 <h2 className={`${styles.cardTitle} nb-event-title`}>{event.title.replace(/\n/g, " ")}</h2>
-                <p className={`${styles.overview} nb-event-overview`}>{event.overview}</p>
+                {event.overview && <p className={`${styles.overview} nb-event-overview`}>{event.overview}</p>}
                 <span className={`${styles.cardAction} nb-btn nb-btn-primary nb-event-cta`}>VIEW DETAILS <ArrowIcon /></span>
               </div>
             </Link>

@@ -26,7 +26,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "technical",
     name: "Technical",
     code: "TECH",
-    intro: "Builders shipping products, infrastructure, open source and intelligent systems.",
+    intro: "",
     focus: ["Web & App Development", "Problem Solving", "Open Source"],
     members: [
       { name: "SHARDUL PATHAK", course: "CSE / 2ND YEAR", role: "OPEN SOURCE BUILDER", contributions: 37, level: "07", stack: "REACT / NODE / GITHUB" },
@@ -38,7 +38,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "graphics",
     name: "Graphics",
     code: "GFX",
-    intro: "Visual thinkers shaping identity, interfaces and every chapter touchpoint.",
+    intro: "",
     focus: ["Visual Design", "Brand Identity", "UI / UX"],
     members: [
       { name: "NEHA IYER", course: "IT / 2ND YEAR", role: "DESIGN ENGINEER", contributions: 22, level: "04", stack: "FIGMA / REACT / MOTION" },
@@ -50,7 +50,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "media",
     name: "Media",
     code: "MEDIA",
-    intro: "Storytellers documenting the people, process and energy behind every build.",
+    intro: "",
     focus: ["Photography & Video", "Editing", "Content Creation"],
     members: [
       { name: "MEERA KULKARNI", course: "CSE / 2ND YEAR", role: "CONTENT PRODUCER", contributions: 24, level: "05", stack: "VIDEO / PHOTO / EDIT" },
@@ -63,7 +63,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "public-relations",
     name: "Public Relation",
     code: "PR",
-    intro: "Connectors building partnerships, chapter visibility and community trust.",
+    intro: "",
     focus: ["Outreach", "Partnerships", "Communication"],
     members: [
       { name: "ANANYA JOSHI", course: "CSE / 2ND YEAR", role: "PUBLIC RELATION LEAD", contributions: 28, level: "06", stack: "OUTREACH / PARTNERS / PRESS" },
@@ -75,7 +75,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "management",
     name: "Management",
     code: "MGMT",
-    intro: "Operators aligning people, timelines and resources to keep the chapter moving.",
+    intro: "",
     focus: ["Event Planning", "Operations", "Team Coordination"],
     members: [
       { name: "ARJUN RAO", course: "CSE / 3RD YEAR", role: "OPERATIONS LEAD", contributions: 21, level: "04", stack: "PLANNING / OPS / PEOPLE" },
@@ -87,7 +87,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "heads",
     name: "Heads",
     code: "HEADS",
-    intro: "The chapter’s president and vice president setting direction and keeping our community moving forward.",
+    intro: "",
     focus: ["Direction", "Community", "Leadership"],
     members: [],
     directoryMembers: [
@@ -99,7 +99,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "leads",
     name: "Leads",
     code: "LEADS",
-    intro: "The domain leads guiding teams, shaping ideas and bringing every part of the chapter to life.",
+    intro: "",
     focus: ["Technical", "Management", "PR", "Graphics", "Media", "Outreach"],
     members: [],
     directoryMembers: [
@@ -115,7 +115,7 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
     slug: "executive-members",
     name: "Executive Members",
     code: "EXEC",
-    intro: "The people who turn plans into action and bring the GFG RBU community together.",
+    intro: "",
     focus: ["Teamwork", "Execution", "Community"],
     members: [],
     directoryMembers: [

@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/mentors",
+        destination: "/#mentors",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

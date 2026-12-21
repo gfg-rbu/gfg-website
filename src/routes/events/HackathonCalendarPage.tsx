@@ -157,7 +157,6 @@ export default function HackathonCalendarPage() {
               <br />
               CALENDAR
             </h1>
-            <p>{events.length} HACKATHONS / ONE CALENDAR</p>
           </header>
         </NbReveal>
 
@@ -209,7 +208,6 @@ export default function HackathonCalendarPage() {
               <button type="button" onClick={() => changeMonth(1)}>
                 NEXT &gt;
               </button>
-              <span>↗ CLICK ANY EVENT TO REGISTER</span>
             </div>
           </div>
 
@@ -265,7 +263,6 @@ export default function HackathonCalendarPage() {
                                 <i>
                                   {event.type} / {event.prizePool || "PRIZE POOL TBA"}
                                 </i>
-                                <em>Click to open registration page in new tab ↗</em>
                               </span>
                             </a>
                           </div>

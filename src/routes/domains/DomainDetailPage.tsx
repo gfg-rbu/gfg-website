@@ -187,7 +187,7 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
           <NbReveal variant="stamp" className={`${styles.detailCopy} nb-dd-copy`}>
             <span className={`${styles.eyebrow} nb-dd-eyebrow`}>DOMAIN_{domain.number} / GFG RBU</span>
             <h1>{domain.name}<em>.</em></h1>
-            <p>{domain.intro}</p>
+            {domain.intro && <p>{domain.intro}</p>}
             <div className={`${styles.focusList} nb-dd-focus`}>
               {domain.focus.map((item) => (
                 <span className="nb-chip" key={item}>{item}</span>

@@ -10,6 +10,10 @@
   min-height: 82svh;
 }
 
+.mentors {
+  min-height: 60svh;
+}
+
 .domains {
   min-height: 125svh;
 }
@@ -26,6 +30,11 @@
   background:
     radial-gradient(circle at 85% 18%, rgba(146, 155, 88, .12), transparent 30rem),
     #06100c;
+}
+
+.sectionPlaceholder.mentors,
+.sectionPlaceholder.mentorsPlaceholder {
+  min-height: 60svh;
 }
 
 .sectionPlaceholder.domains,

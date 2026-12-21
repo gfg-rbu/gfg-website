@@ -7,6 +7,33 @@ import styles from "./HomeMoments.module.css";
 
 const motto = "BUILT BY STUDENTS. FOR WHAT'S NEXT.";
 
+function PathIcon({ name }: { name: "calendar" | "layers" | "book" }) {
+  switch (name) {
+    case "calendar":
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+      );
+    case "layers":
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+          <path d="m3 12 9 5 9-5" />
+          <path d="m3 16 9 5 9-5" />
+        </svg>
+      );
+    case "book":
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5v-17Z" />
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5v-17Z" />
+        </svg>
+      );
+  }
+}
+
 function parseDeadline(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value)
     ? new Date(`${value}T00:00:00`)
@@ -69,24 +96,21 @@ export default function HomeMoments() {
 
       <div className={styles.content}>
         <div className={styles.intro}>
-          <span className={styles.eyebrow}>YOUR NEXT MOVE / START HERE</span>
           <h2 id="home-moments-title">Pick a path.<br /><em>Make some noise.</em></h2>
-          <p>Show up curious. Leave with people to build with and something real to show for it.</p>
           <button className={styles.motto} type="button" onClick={copyMotto} aria-label="Copy the chapter motto">
             {copied && <span className={styles.confetti} aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
             <span>{copied ? "COPIED TO CLIPBOARD" : "COPY OUR MOTTO"}</span>
             <strong>{motto}</strong>
             <span className={styles.copyIcon} aria-hidden="true">{copied ? "✓" : "↗"}</span>
           </button>
-          <span className={styles.liveStatus} role="status" aria-live="polite">{copied ? "Nice. Pass it on." : ""}</span>
+          <span className={styles.liveStatus} role="status" aria-live="polite">{copied ? "Copied." : ""}</span>
         </div>
 
         <div className={styles.paths}>
           <article className={`${styles.pathCard} ${styles.eventCard}`}>
             <span className={styles.cardIndex}>01 / SHOW UP</span>
-            <span className={styles.cardGlyph} aria-hidden="true">↗</span>
+            <span className={styles.cardGlyph} aria-hidden="true"><PathIcon name="calendar" /></span>
             <h3>Find your next event.</h3>
-            <p>Workshops, meetups, and the chapter schedule live here.</p>
             <details className={styles.eventDetails}>
               <summary>WHAT TO EXPECT <span aria-hidden="true">＋</span></summary>
               <ul>
@@ -99,17 +123,15 @@ export default function HomeMoments() {
           </article>
           <article className={`${styles.pathCard} ${styles.domainCard}`}>
             <span className={styles.cardIndex}>02 / FIND YOUR CREW</span>
-            <span className={styles.cardGlyph} aria-hidden="true">✳</span>
+            <span className={styles.cardGlyph} aria-hidden="true"><PathIcon name="layers" /></span>
             <h3>Build in a domain.</h3>
-            <p>Explore teams, meet collaborators, and find a place to start.</p>
             <Link className={styles.pathLink} href="/#domains" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE DOMAINS <span aria-hidden="true">→</span></Link>
           </article>
           <article className={`${styles.pathCard} ${styles.mentorCard}`}>
             <span className={styles.cardIndex}>03 / LEVEL UP</span>
-            <span className={styles.cardGlyph} aria-hidden="true">✦</span>
+            <span className={styles.cardGlyph} aria-hidden="true"><PathIcon name="book" /></span>
             <h3>Learn from builders.</h3>
-            <p>Get perspective from people who have been in the build loop.</p>
-            <Link className={styles.pathLink} href="/mentors" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE MENTORS <span aria-hidden="true">→</span></Link>
+            <Link className={styles.pathLink} href="/#mentors" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE MENTORS <span aria-hidden="true">→</span></Link>
           </article>
         </div>
 
@@ -130,7 +152,7 @@ export default function HomeMoments() {
           ) : (
             <div className={styles.scheduleEmpty} aria-live="polite">
               <span className={styles.scheduleStatus}>{nextDeadline === undefined ? "SYNCING THE SCHEDULE" : "NO UPCOMING DEADLINES POSTED"}</span>
-              <p>{nextDeadline === undefined ? "Checking the chapter calendar…" : "When new hackathons are announced, they’ll show up here."}</p>
+              {nextDeadline === undefined && <p>Checking the chapter calendar…</p>}
               <Link href="/events/hackathon-calendar">OPEN THE CALENDAR <span aria-hidden="true">→</span></Link>
             </div>
           )}

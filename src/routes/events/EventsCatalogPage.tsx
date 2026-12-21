@@ -22,7 +22,7 @@ export default function EventsCatalogPage() {
       <footer className={styles.footer}>
         <span>GFG // COLLEGE CHAPTER</span>
         <span>EVENTS / CHAPTER CALENDAR</span>
-        <span>© 2025 / CHAPTER ACTIVE</span>
+        <span>© 2026 / CHAPTER ACTIVE</span>
       </footer>
     </div>
   );

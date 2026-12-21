@@ -108,16 +108,21 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
 
   const effectiveLoading = isLiveEventList && loading;
   const effectiveError = isLiveEventList ? error : null;
-  const totalRegistrations = apiEvents.reduce((sum, item) => sum + (item.registrationsCount ?? 0), 0);
-  const metadata = isLiveEventList
+  const isUpcomingEvents = event.slug === "upcoming-events";
+  const metadata = isUpcomingEvents
     ? [
         ["EVENTS", effectiveLoading ? "LOADING..." : String(apiEvents.length)],
-        ["REGISTRATIONS", effectiveLoading ? "LOADING..." : totalRegistrations > 0 ? `${totalRegistrations} TOTAL` : event.registration],
+        ["DESCRIPTION", event.overview],
       ]
-    : [
-        ["REGISTRATION", event.registration],
-        ["STATUS", event.status],
-      ];
+    : isLiveEventList
+      ? [
+          ["EVENTS", effectiveLoading ? "LOADING..." : String(apiEvents.length)],
+          ["STATUS", event.status],
+        ]
+      : [
+          ...(event.registration ? [["REGISTRATION", event.registration]] : []),
+          ["STATUS", event.status],
+        ];
 
   return (
     <div className={`app event-detail-page ${lightMode ? "theme-light" : "theme-dark"}`}>
@@ -135,7 +140,16 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
           </NbReveal>
           <NbReveal variant="slide" delay={80}>
             <section className="event-info-strip" aria-label="Event information">
-              {metadata.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+              {metadata.map(([label, value]) => (
+                <div key={label}>
+                  <span>{label}</span>
+                  {label === "DESCRIPTION" ? (
+                    <p className="event-info-desc">{value}</p>
+                  ) : (
+                    <strong>{value}</strong>
+                  )}
+                </div>
+              ))}
             </section>
           </NbReveal>
 
@@ -176,7 +190,7 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
                   <h2>Nothing here yet</h2>
                   <p>
                     {event.slug === "upcoming-events"
-                      ? "No upcoming events are scheduled right now. Check back soon or explore our recent events archive."
+                      ? "No upcoming events are scheduled right now."
                       : "No chapter events have been published yet."}
                   </p>
                 </div>
@@ -211,22 +225,25 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
                             </div>
                           )}
                           <h2>{item.name}</h2>
-                          <p>{displayEvent.shortDescription || displayEvent.description}</p>
-                          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "12px", fontSize: "11px" }}>
-                            {displayEvent.venue && <span className="nb-chip">{displayEvent.venue}</span>}
-                            {typeof displayEvent.registrationsCount === "number" && (
-                              <span className="nb-chip">{displayEvent.registrationsCount} REGISTERED</span>
-                            )}
+                          {(displayEvent.shortDescription || displayEvent.description) && (
+                            <p className="event-recent-desc">{displayEvent.shortDescription || displayEvent.description}</p>
+                          )}
+                          {displayEvent.venue && (
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "12px", fontSize: "11px" }}>
+                              <span className="nb-chip">{displayEvent.venue}</span>
+                            </div>
+                          )}
+                          <div className="event-recent-actions">
+                            <button
+                              type="button"
+                              className="nb-btn nb-btn-primary"
+                              style={{ fontSize: "11px", padding: "8px 14px" }}
+                              onClick={() => toggleEventDetail(item._id)}
+                              aria-expanded={isExpanded}
+                            >
+                              {isExpanded ? "HIDE DETAILS" : "READ FULL BRIEF"}
+                            </button>
                           </div>
-                          <button
-                            type="button"
-                            className="nb-btn nb-btn-primary"
-                            style={{ marginTop: "14px", fontSize: "11px", padding: "8px 14px" }}
-                            onClick={() => toggleEventDetail(item._id)}
-                            aria-expanded={isExpanded}
-                          >
-                            {isExpanded ? "HIDE DETAILS" : "READ FULL BRIEF"}
-                          </button>
                           {isExpanded && (
                             <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid currentColor" }} aria-live="polite">
                               {detailLoading ? (
@@ -275,7 +292,7 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
               <span>EVENT OVERVIEW / FULL BRIEF</span>
               <div>
                 <h2>{event.type}</h2>
-                <p>{event.overview}</p>
+                {event.overview && <p>{event.overview}</p>}
                 <p>{event.meta}<br />STATUS: {event.status}<br />OPEN TO ALL STUDENTS</p>
                 {event.slug === "hackathon-calendar" && (
                   <button
