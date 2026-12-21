@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import Hero from "@/components/hero/Hero";
-import HomeMoments from "@/components/home-scroll/HomeMoments";
-import FeedbackSection from "@/components/feedback/FeedbackSection";
+
+const HomeMoments = dynamic(() => import("@/components/home-scroll/HomeMoments"));
+const FeedbackSection = dynamic(() => import("@/components/feedback/FeedbackSection"));
 
 function StartupIntro() {
   const [visible, setVisible] = useState(true);

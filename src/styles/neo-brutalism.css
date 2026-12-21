@@ -1893,6 +1893,7 @@
 .nb .event-recent-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
   gap: var(--nb-gap);
   margin-top: var(--nb-sp-5);
 }
@@ -1907,6 +1908,18 @@
   background: var(--nb-surface);
   color: var(--nb-ink);
   box-shadow: var(--nb-sh-md);
+  transition: transform 160ms var(--nb-ease), box-shadow 160ms var(--nb-ease), border-color 160ms ease;
+}
+
+.nb .event-recent-card.is-selected {
+  border-color: var(--nb-yellow);
+  box-shadow: 6px 6px 0 var(--nb-yellow);
+}
+
+.nb .theme-light .event-recent-card.is-selected,
+.nb.theme-light .event-recent-card.is-selected {
+  border-color: var(--nb-ink-dark);
+  box-shadow: 6px 6px 0 var(--nb-green);
 }
 
 .nb .event-recent-meta {

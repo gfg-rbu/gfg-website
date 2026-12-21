@@ -60,6 +60,7 @@ function MemberAvatar({
         alt={name}
         className="nb-photo-img"
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
       />
     </div>

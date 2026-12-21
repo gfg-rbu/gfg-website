@@ -47,7 +47,7 @@ export default function EventsSection() {
           <NbReveal key={event.slug} delay={Math.min(index * 70, 280)} fill>
             <Link className={`${styles.card} nb-card nb-event-card`} href={`/events/${event.slug}`} onPointerMove={tiltCard} onPointerLeave={resetCardTilt}>
               <div className={`${styles.image} nb-event-image`}>
-                <Image src={event.image} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+                <Image src={event.image} alt="" fill loading="lazy" decoding="async" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
                 <span className={`${styles.stamp} nb-badge nb-event-stamp`}>{event.stamp}</span>
               </div>
               <div className={`${styles.content} nb-event-content`}>

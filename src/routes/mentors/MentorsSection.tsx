@@ -18,6 +18,7 @@ function MentorPhoto({ src, alt }: { src?: string | null; alt: string }) {
         alt={alt}
         className="nb-photo-img"
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
       />
     </div>
