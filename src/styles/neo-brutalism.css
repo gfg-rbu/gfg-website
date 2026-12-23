@@ -3159,16 +3159,3 @@
     transition: none;
   }
 }
-
-/* Focus Mode (toggled from Hero settings panel) */
-html[data-focus-mode="true"] .nb .nb-decor-wrap {
-  opacity: 0.25;
-}
-
-html[data-focus-mode="true"] .nb *,
-html[data-focus-mode="true"] .nb *::before,
-html[data-focus-mode="true"] .nb *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-}
