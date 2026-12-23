@@ -256,7 +256,7 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
                           </div>
                           {item.image && (
                             <div
-                              className="nb-photo-frame"
+                              className="nb-photo-frame nb-pattern nb-pattern--sunburst"
                               style={{
                                 aspectRatio: "16 / 10",
                                 marginBottom: "14px",
