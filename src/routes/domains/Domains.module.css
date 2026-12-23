@@ -98,7 +98,7 @@
 .leadershipSectionHeader h1 { margin: 11px 0 0; color: var(--paper); font: 900 clamp(46px, 6vw, 78px)/.9 "Barlow Condensed", sans-serif; letter-spacing: -.025em; }
 .leadershipSectionHeader h1 em { color: var(--green); font-style: normal; }
 .leadershipGrid { width: min(100%, 1050px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto; }
-.leadershipGrid .domainCard { aspect-ratio: 1.12; background: #102019; }
+.leadershipGrid .domainCard { aspect-ratio: 1.12; }
 .leadershipGrid .cardTitle { font-size: clamp(25px, 2.7vw, 38px); }
 @media (max-width: 1150px) { .domainGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .domainGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .leadershipGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .leadershipSection { margin-top: 28px; padding-top: 0; } .leadershipSectionHeader { align-items: flex-start; flex-direction: column; gap: 13px; } }
