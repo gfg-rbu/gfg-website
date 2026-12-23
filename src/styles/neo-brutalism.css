@@ -3046,13 +3046,84 @@
   line-height: 1.5;
 }
 
+.nb .mentors-page .mentors-catalog {
+  min-height: 100svh;
+  padding-top: 108px;
+}
+
+.nb .mentors-page-heading-wrap {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nb-sp-4);
+}
+
+.nb .mentors-intro {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--nb-ink-muted);
+  font-family: var(--nb-font-body);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.nb .mentors-view-all {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: var(--nb-border-in-sm);
+  border-radius: var(--nb-r-pill);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  box-shadow: 3px 3px 0 var(--nb-shadow-color);
+  font-family: var(--nb-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 140ms var(--nb-ease), background-color 140ms var(--nb-ease);
+}
+
+.nb .mentor-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--nb-sp-4);
+}
+
+.nb .mentor-social-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: var(--nb-border-in-sm);
+  border-radius: var(--nb-r-pill);
+  background: var(--nb-surface-band);
+  color: var(--nb-ink);
+  font-family: var(--nb-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 140ms var(--nb-ease), background-color 140ms var(--nb-ease), color 140ms var(--nb-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nb .mentors-view-all:hover,
+  .nb .mentor-social-link:hover {
+    background-color: var(--nb-yellow);
+    color: var(--nb-ink-dark);
+    transform: translate(-1px, -1px);
+  }
+}
+
 @media (max-width: 1024px) {
   .nb .mentors-page-title {
     grid-template-columns: 1fr;
     gap: var(--nb-sp-4);
   }
 
-  .nb .mentors-page-heading {
+  .nb .mentors-page-heading,
+  .nb .mentors-page-heading-wrap {
     grid-column: 1;
   }
 
@@ -3087,4 +3158,17 @@
   .nb .intro-skip {
     transition: none;
   }
+}
+
+/* Focus Mode (toggled from Hero settings panel) */
+html[data-focus-mode="true"] .nb .nb-decor-wrap {
+  opacity: 0.25;
+}
+
+html[data-focus-mode="true"] .nb *,
+html[data-focus-mode="true"] .nb *::before,
+html[data-focus-mode="true"] .nb *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

@@ -112,7 +112,7 @@ export default function SiteNav({ active }: {
 
         <Link
           className={`home-nav-link ${active === "mentors" ? "active" : ""}`}
-          href="/#mentors"
+          href="/mentors"
           onClick={() => setMenuOpen(false)}
         >
           MENTORS
