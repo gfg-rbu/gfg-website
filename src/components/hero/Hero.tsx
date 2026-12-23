@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Bricolage_Grotesque } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Hero.module.css";
+import QuickExplorePanel from "./QuickExplorePanel";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -225,31 +226,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className={styles.cornerYellow} aria-hidden="true">
-          <div className={styles.toggleGroup}>
-            <div className={styles.toggleRow}>
-              <span className={styles.togglePill}>
-                <span className={styles.toggleKnob} />
-              </span>
-              <span className={styles.toggleText}>DEV MODE</span>
-            </div>
-            <div className={styles.toggleRow}>
-              <span className={`${styles.togglePill} ${styles.togglePillOff}`}>
-                <span className={styles.toggleKnob} />
-              </span>
-              <span className={`${styles.toggleText} ${styles.toggleTextMuted}`}>FOCUS</span>
-            </div>
-            <div className={styles.toggleRow}>
-              <span className={styles.checkSquare}>
-                <HeroIcon name="check" small />
-              </span>
-              <span className={styles.toggleText}>ACTIVE</span>
-            </div>
-          </div>
-          <div className={styles.searchMock}>
-            <HeroIcon name="search" small />
-            <span className={styles.searchText}>SEARCH</span>
-          </div>
+        <div className={styles.cornerYellow}>
+          <QuickExplorePanel />
         </div>
 
         <div className={styles.cornerPink} aria-hidden="true">
