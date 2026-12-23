@@ -238,33 +238,47 @@ export default function HackathonCalendarPage() {
                     <div className="hackathon-day-events">
                       {dayEvents.map((event) => {
                         const isPast = parseDeadline(event.deadline) < today;
+                        const meta = [event.organiser, event.prizePool || "PRIZE TBA", event.type]
+                          .filter(Boolean)
+                          .join(" · ");
+                        const content = (
+                          <>
+                            <strong>
+                              {event.title}
+                              {event.link ? " ↗" : ""}
+                            </strong>
+                            <span>{meta}</span>
+                            <span
+                              className={`hackathon-tooltip ${weekday >= 4 ? "align-right" : ""}`}
+                              role="tooltip"
+                            >
+                              <b>{event.title}</b>
+                              {event.organiser && <i>{event.organiser}</i>}
+                              <i>
+                                {event.type} / {event.prizePool || "PRIZE POOL TBA"}
+                              </i>
+                            </span>
+                          </>
+                        );
                         return (
                           <div
                             className="hackathon-chip-wrap"
                             key={`${event.deadline}-${event.title}`}
                           >
-                            {/* EXTERNAL REDIRECT: event.link — Opens registration in a new tab */}
-                            <a
-                              className={`hackathon-event-chip ${isPast ? "past" : "upcoming"}`}
-                              href={event.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <strong>{event.title} ↗</strong>
-                              <span>
-                                {event.organiser} · {event.prizePool || "PRIZE TBA"} · {event.type}
-                              </span>
-                              <span
-                                className={`hackathon-tooltip ${weekday >= 4 ? "align-right" : ""}`}
-                                role="tooltip"
+                            {event.link ? (
+                              <a
+                                className={`hackathon-event-chip ${isPast ? "past" : "upcoming"}`}
+                                href={event.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
                               >
-                                <b>{event.title}</b>
-                                <i>{event.organiser}</i>
-                                <i>
-                                  {event.type} / {event.prizePool || "PRIZE POOL TBA"}
-                                </i>
-                              </span>
-                            </a>
+                                {content}
+                              </a>
+                            ) : (
+                              <div className={`hackathon-event-chip ${isPast ? "past" : "upcoming"}`}>
+                                {content}
+                              </div>
+                            )}
                           </div>
                         );
                       })}
@@ -280,21 +294,33 @@ export default function HackathonCalendarPage() {
               visibleMonthEvents.map((event) => {
                 const deadline = parseDeadline(event.deadline);
                 const isPast = deadline < today;
+                const meta = [event.organiser, event.prizePool || "PRIZE TBA", event.type]
+                  .filter(Boolean)
+                  .join(" · ");
+                const rowContent = (
+                  <>
+                    <strong>
+                      {event.title}
+                      {event.link ? " ↗" : ""}
+                    </strong>
+                    <span>{meta}</span>
+                  </>
+                );
                 return (
                   <div className="hackathon-agenda-row" key={`${event.deadline}-${event.title}`}>
                     <time dateTime={event.deadline}>{agendaDate(deadline)}</time>
-                    {/* EXTERNAL REDIRECT: event.link — Opens registration in a new tab */}
-                    <a
-                      className={isPast ? "past" : "upcoming"}
-                      href={event.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <strong>{event.title} ↗</strong>
-                      <span>
-                        {event.organiser} · {event.prizePool || "PRIZE TBA"} · {event.type}
-                      </span>
-                    </a>
+                    {event.link ? (
+                      <a
+                        className={isPast ? "past" : "upcoming"}
+                        href={event.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {rowContent}
+                      </a>
+                    ) : (
+                      <div className={isPast ? "past" : "upcoming"}>{rowContent}</div>
+                    )}
                   </div>
                 );
               })

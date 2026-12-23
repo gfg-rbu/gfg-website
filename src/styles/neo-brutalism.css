@@ -177,6 +177,7 @@
 /* Anchor clearance matching fixed navbar height */
 .nb #home,
 .nb #events,
+.nb #mentors,
 .nb #domains {
   scroll-margin-top: var(--nb-nav-offset);
 }

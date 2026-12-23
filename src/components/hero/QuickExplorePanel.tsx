@@ -1,363 +1,196 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from "react";
-import {
-  formatMemberName,
-  getEvents,
-  getMentors,
-  type ApiEvent,
-  type ApiTeamMember,
-} from "@/lib/api";
-import { domains } from "@/routes/domains/data";
+import { useEffect, useRef, useState } from "react";
 import styles from "./QuickExplorePanel.module.css";
 
-type SearchResult = {
-  id: string;
-  label: string;
-  category: "Event" | "Mentor" | "Domain";
-  href: string;
-};
-
-type DiscoveryItem = {
-  label: string;
-  category: "Event" | "Domain";
-  href: string;
-};
-
-function PanelIcon({
-  name,
-}: {
-  name: "search" | "close" | "calendar" | "users" | "grid" | "refresh" | "arrow";
-}) {
-  switch (name) {
-    case "search":
-      return (
-        <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="M16 16l4.5 4.5" />
-        </svg>
-      );
-    case "close":
-      return (
-        <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      );
-    case "calendar":
-      return (
-        <svg className={styles.iconSm} viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2" />
-          <path d="M16 3v4M8 3v4M3 10h18" />
-        </svg>
-      );
-    case "users":
-      return (
-        <svg className={styles.iconSm} viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="9" cy="8" r="3.5" />
-          <path d="M3 19c0-3 2.7-5 6-5s6 2 6 5" />
-          <circle cx="17" cy="9" r="2.5" />
-          <path d="M16.5 14c2.4.3 4.5 1.9 4.5 4.5" />
-        </svg>
-      );
-    case "grid":
-      return (
-        <svg className={styles.iconSm} viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
-          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
-          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
-          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" />
-        </svg>
-      );
-    case "refresh":
-      return (
-        <svg className={styles.iconXs} viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 12a8 8 0 1 1-2.3-5.6L20 9" />
-          <path d="M20 4v5h-5" />
-        </svg>
-      );
-    case "arrow":
-      return (
-        <svg className={styles.iconXs} viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 12h14m-6-6 6 6-6 6" />
-        </svg>
-      );
-  }
-}
-
 export default function QuickExplorePanel() {
-  const router = useRouter();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const fetchedRef = useRef(false);
+  const [happy, setHappy] = useState(false);
+  const [sparkPop, setSparkPop] = useState<number | null>(null);
+  const happyTimer = useRef<number | null>(null);
+  const sparkTimer = useRef<number | null>(null);
 
-  const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [events, setEvents] = useState<ApiEvent[]>([]);
-  const [mentors, setMentors] = useState<ApiTeamMember[]>([]);
-  const [discoveryIdx, setDiscoveryIdx] = useState(0);
-
-  // Lazy-fetch real backend events & mentors once on mount
   useEffect(() => {
-    if (fetchedRef.current) return;
-    fetchedRef.current = true;
-    const controller = new AbortController();
-
-    async function load() {
-      setLoading(true);
-      const [eventsRes, mentorsRes] = await Promise.allSettled([
-        getEvents({ limit: 30 }, controller.signal),
-        getMentors(controller.signal),
-      ]);
-
-      if (controller.signal.aborted) return;
-
-      if (eventsRes.status === "fulfilled" && Array.isArray(eventsRes.value?.events)) {
-        setEvents(eventsRes.value.events);
-      }
-
-      if (mentorsRes.status === "fulfilled" && Array.isArray(mentorsRes.value?.domains)) {
-        setMentors(
-          mentorsRes.value.domains.flatMap((d) =>
-            Array.isArray(d?.members) ? d.members : [],
-          ),
-        );
-      }
-
-      setLoading(false);
-    }
-
-    load();
-    return () => controller.abort();
-  }, []);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
+    return () => {
+      if (happyTimer.current !== null) window.clearTimeout(happyTimer.current);
+      if (sparkTimer.current !== null) window.clearTimeout(sparkTimer.current);
     };
-    document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [open]);
-
-  const results = useMemo<SearchResult[]>(() => {
-    const q = query.trim().toLowerCase();
-    const all: SearchResult[] = [
-      ...events.map((event) => ({
-        id: `event-${event._id}`,
-        label: event.name,
-        category: "Event" as const,
-        href: `/events/${event._id}`,
-      })),
-      ...mentors.map((mentor, idx) => ({
-        id: `mentor-${mentor._id ?? idx}`,
-        label: formatMemberName(mentor) || "Chapter Mentor",
-        category: "Mentor" as const,
-        href: "/mentors",
-      })),
-      ...domains.map((domain) => ({
-        id: `domain-${domain.slug}`,
-        label: domain.name,
-        category: "Domain" as const,
-        href: `/domains/${domain.slug}`,
-      })),
-    ];
-
-    if (!q) return all.slice(0, 6);
-    return all
-      .filter(
-        (item) =>
-          item.label.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q),
-      )
-      .slice(0, 8);
-  }, [query, events, mentors]);
-
-  const discoveryItems = useMemo<DiscoveryItem[]>(() => {
-    const fromEvents: DiscoveryItem[] = events.slice(0, 5).map((e) => ({
-      label: e.name,
-      category: "Event",
-      href: `/events/${e._id}`,
-    }));
-    const fromDomains: DiscoveryItem[] = domains.slice(0, 5).map((d) => ({
-      label: d.name,
-      category: "Domain",
-      href: `/domains/${d.slug}`,
-    }));
-    return [...fromEvents, ...fromDomains];
-  }, [events]);
-
-  const activeDiscovery =
-    discoveryItems[discoveryIdx % Math.max(discoveryItems.length, 1)] ?? null;
-
-  const handleClear = useCallback(() => {
-    setQuery("");
-    setActiveIndex(0);
-    inputRef.current?.focus();
   }, []);
 
-  const handleKeyDown = useCallback(
-    (event: ReactKeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        inputRef.current?.blur();
-        return;
-      }
-      if (!open && (event.key === "ArrowDown" || event.key === "Enter")) {
-        setOpen(true);
-        return;
-      }
-      if (event.key === "ArrowDown") {
-        event.preventDefault();
-        setActiveIndex((prev) =>
-          results.length === 0 ? 0 : (prev + 1) % results.length,
-        );
-      } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        setActiveIndex((prev) =>
-          results.length === 0 ? 0 : (prev - 1 + results.length) % results.length,
-        );
-      } else if (event.key === "Enter" && open && results[activeIndex]) {
-        event.preventDefault();
-        const target = results[activeIndex];
-        setOpen(false);
-        router.push(target.href);
-      }
-    },
-    [open, results, activeIndex, router],
-  );
+  const handleMascotClick = () => {
+    setHappy(true);
+    if (happyTimer.current !== null) window.clearTimeout(happyTimer.current);
+    happyTimer.current = window.setTimeout(() => setHappy(false), 1100);
+  };
 
-  const cycleDiscovery = useCallback(() => {
-    setDiscoveryIdx((prev) => prev + 1);
-  }, []);
+  const handleSparkClick = (index: number) => {
+    setSparkPop(index);
+    if (sparkTimer.current !== null) window.clearTimeout(sparkTimer.current);
+    sparkTimer.current = window.setTimeout(() => setSparkPop(null), 550);
+  };
 
   return (
-    <div ref={rootRef} className={styles.panel} role="region" aria-label="Quick Explore">
-      <div className={styles.header}>
-        <span className={styles.kicker}>QUICK EXPLORE</span>
-      </div>
+    <div className={styles.stage} aria-label="Playful corner mascot illustration">
+      {/* Floating retro sticker stars */}
+      <button
+        type="button"
+        className={`${styles.spark} ${styles.sparkOne} ${
+          sparkPop === 1 ? styles.sparkPop : ""
+        }`}
+        onClick={() => handleSparkClick(1)}
+        aria-label="Pop coral star"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
+        </svg>
+      </button>
 
-      {/* A. Search Interface */}
-      <div className={styles.searchWrap}>
-        <div className={styles.searchBar}>
-          <PanelIcon name="search" />
-          <input
-            ref={inputRef}
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setActiveIndex(0);
-              setOpen(true);
-            }}
-            onFocus={() => setOpen(true)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search events, mentors…"
-            aria-label="Search events, mentors, and domains"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={open}
-            aria-controls="quick-explore-results"
-            className={styles.input}
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={handleClear}
-              className={styles.clearBtn}
-              aria-label="Clear search"
-              title="Clear search"
-            >
-              <PanelIcon name="close" />
-            </button>
-          )}
-        </div>
+      <button
+        type="button"
+        className={`${styles.spark} ${styles.sparkTwo} ${
+          sparkPop === 2 ? styles.sparkPop : ""
+        }`}
+        onClick={() => handleSparkClick(2)}
+        aria-label="Pop teal dot"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+        </svg>
+      </button>
 
-        {open && (
-          <div
-            id="quick-explore-results"
-            className={styles.dropdown}
-            role="listbox"
-            aria-label="Search results"
-          >
-            {loading && results.length === 0 ? (
-              <p className={styles.status}>Searching chapter content…</p>
-            ) : results.length === 0 ? (
-              <p className={styles.status}>No matches found.</p>
-            ) : (
-              results.map((item, idx) => (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  role="option"
-                  aria-selected={idx === activeIndex}
-                  className={`${styles.result} ${
-                    idx === activeIndex ? styles.resultActive : ""
-                  }`}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => setOpen(false)}
-                >
-                  <span className={styles.resultLabel}>{item.label}</span>
-                  <span className={styles.resultTag}>{item.category}</span>
-                </Link>
-              ))
-            )}
-          </div>
+      <button
+        type="button"
+        className={`${styles.spark} ${styles.sparkThree} ${
+          sparkPop === 3 ? styles.sparkPop : ""
+        }`}
+        onClick={() => handleSparkClick(3)}
+        aria-label="Pop purple sparkle"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5l2.8 6 6.7.9-4.9 4.5 1.2 6.6L12 17.3l-5.8 3.2 1.2-6.6L2.5 9.4l6.7-.9L12 2.5z" />
+        </svg>
+      </button>
+
+      {/* Cute neo-brutalist mascot sticker */}
+      <button
+        type="button"
+        className={`${styles.mascotBtn} ${happy ? styles.isHappy : ""}`}
+        onClick={handleMascotClick}
+        aria-label="Wave at mascot"
+      >
+        {happy && (
+          <span className={styles.heartPop} aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 20.5s-7-4.4-9-8.8C1.5 8.3 3.7 5 7 5c2 0 3.5 1.1 5 2.8C13.5 6.1 15 5 17 5c3.3 0 5.5 3.3 4 6.7-2 4.4-9 8.8-9 8.8z" />
+            </svg>
+          </span>
         )}
-      </div>
 
-      {/* B. Interactive Category Navigation */}
-      <nav className={styles.categories} aria-label="Explore categories">
-        <Link href="/events" className={`${styles.catBtn} ${styles.catCoral}`}>
-          <PanelIcon name="calendar" />
-          <span>EVENTS</span>
-        </Link>
-        <Link href="/mentors" className={`${styles.catBtn} ${styles.catTeal}`}>
-          <PanelIcon name="users" />
-          <span>MENTORS</span>
-        </Link>
-        <Link href="/domains" className={`${styles.catBtn} ${styles.catPurple}`}>
-          <PanelIcon name="grid" />
-          <span>DOMAINS</span>
-        </Link>
-      </nav>
+        <svg className={styles.mascotSvg} viewBox="0 0 130 112" aria-hidden="true">
+          {/* Offset shadow */}
+          <ellipse cx="67" cy="100" rx="34" ry="7" fill="#111111" opacity="0.22" />
 
-      {/* C. Interactive Discovery Element */}
-      {activeDiscovery && (
-        <div className={styles.discovery}>
-          <div className={styles.discoveryHead}>
-            <span className={styles.discoveryLabel}>EXPLORE SOMETHING NEW</span>
-            {discoveryItems.length > 1 && (
-              <button
-                type="button"
-                className={styles.refreshBtn}
-                onClick={cycleDiscovery}
-                aria-label="Show another suggestion"
-                title="Next suggestion"
-              >
-                <PanelIcon name="refresh" />
-              </button>
-            )}
-          </div>
-          <Link href={activeDiscovery.href} className={styles.discoveryLink}>
-            <span className={styles.discoveryText}>{activeDiscovery.label}</span>
-            <PanelIcon name="arrow" />
-          </Link>
-        </div>
-      )}
+          {/* Tiny waving arm */}
+          <g className={styles.arm}>
+            <path
+              d="M95 58 C110 50, 117 38, 111 32 C106 27, 98 34, 91 45"
+              fill="#fffdf8"
+              stroke="#111111"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+
+          {/* Little left arm */}
+          <path
+            d="M35 60 C23 64, 18 72, 23 77 C27 81, 34 75, 39 67"
+            fill="#fffdf8"
+            stroke="#111111"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Cute little leaf sprout */}
+          <g className={styles.sprout}>
+            <path
+              d="M65 26 C65 16, 65 12, 65 10"
+              fill="none"
+              stroke="#111111"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M65 15 C56 4, 44 6, 46 15 C48 21, 59 20, 65 15 Z"
+              fill="#43c667"
+              stroke="#111111"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M65 13 C74 2, 86 5, 84 14 C82 20, 71 19, 65 13 Z"
+              fill="#4ecdc4"
+              stroke="#111111"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+          </g>
+
+          {/* Rounded friendly body */}
+          <path
+            d="M31 74 C29 44, 43 24, 65 24 C87 24, 101 44, 99 74 C97 92, 83 96, 65 96 C47 96, 33 92, 31 74 Z"
+            fill="#fffdf8"
+            stroke="#111111"
+            strokeWidth="4.2"
+            strokeLinejoin="round"
+          />
+
+          {/* Little feet */}
+          <ellipse cx="52" cy="95" rx="9" ry="5.5" fill="#43c667" stroke="#111111" strokeWidth="3.5" />
+          <ellipse cx="78" cy="95" rx="9" ry="5.5" fill="#43c667" stroke="#111111" strokeWidth="3.5" />
+
+          {/* Rosy coral cheeks */}
+          <ellipse cx="47" cy="67" rx="7" ry="4.5" fill="#ff6b6b" opacity="0.65" />
+          <ellipse cx="83" cy="67" rx="7" ry="4.5" fill="#ff6b6b" opacity="0.65" />
+
+          {/* Eyes (happy arcs when clicked, blinking dots when idle) */}
+          {happy ? (
+            <>
+              <path
+                d="M46 58 Q51 51 56 58"
+                fill="none"
+                stroke="#111111"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M74 58 Q79 51 84 58"
+                fill="none"
+                stroke="#111111"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </>
+          ) : (
+            <g className={styles.eyes}>
+              <circle cx="51" cy="57" r="4.8" fill="#111111" />
+              <circle cx="49.5" cy="55.3" r="1.5" fill="#fffdf8" />
+              <circle cx="79" cy="57" r="4.8" fill="#111111" />
+              <circle cx="77.5" cy="55.3" r="1.5" fill="#fffdf8" />
+            </g>
+          )}
+
+          {/* Friendly smile */}
+          <path
+            d={happy ? "M57 68 Q65 79 73 68" : "M59 68 Q65 74 71 68"}
+            fill={happy ? "#ff6b6b" : "none"}
+            stroke="#111111"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
     </div>
   );
 }
