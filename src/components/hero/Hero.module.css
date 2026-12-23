@@ -1266,3 +1266,118 @@ html:not(:global(.nb)) .heroNb .board {
   transform: scale(1.22);
   box-shadow: 0 0 0 2px var(--nb-board), 0 0 0 4px var(--nb-ink);
 }
+
+.segCell {
+  width: auto;
+  min-width: 56px;
+  padding: 0 10px;
+}
+
+.segText {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.segTextMuted {
+  color: rgba(17, 17, 17, 0.55);
+}
+
+.toggleText {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.toggleTextMuted {
+  color: rgba(17, 17, 17, 0.55);
+}
+
+.searchText {
+  color: rgba(17, 17, 17, 0.55);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.checkText {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tagText {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.miniCardTitle {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-display, system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.miniCardCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.miniCardLine {
+  color: rgba(17, 17, 17, 0.78);
+  font-family: var(--nb-font-body, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.miniCardBadge {
+  padding: 2px 8px;
+  border: 2px solid var(--nb-border-inner);
+  border-radius: 999px;
+  background-color: var(--nb-green);
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.menuHeadText {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.menuItemText {
+  color: var(--nb-ink-dark);
+  font-family: var(--nb-font-body, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .cornerYellow .toggleText {
+    display: none;
+  }
+}

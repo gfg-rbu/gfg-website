@@ -214,13 +214,13 @@ export default function Hero() {
           </div>
           <div className={styles.segBar} aria-hidden="true">
             <span className={`${styles.segCell} ${styles.segCellActive}`}>
-              <span className={styles.segLine} />
+              <span className={styles.segText}>Code</span>
             </span>
             <span className={styles.segCell}>
-              <span className={`${styles.segLine} ${styles.segLineMuted}`} />
+              <span className={`${styles.segText} ${styles.segTextMuted}`}>Learn</span>
             </span>
             <span className={styles.segCell}>
-              <span className={`${styles.segLine} ${styles.segLineMuted}`} />
+              <span className={`${styles.segText} ${styles.segTextMuted}`}>Build</span>
             </span>
           </div>
         </div>
@@ -231,31 +231,31 @@ export default function Hero() {
               <span className={styles.togglePill}>
                 <span className={styles.toggleKnob} />
               </span>
-              <span className={styles.toggleLabelBar} />
+              <span className={styles.toggleText}>DEV MODE</span>
             </div>
             <div className={styles.toggleRow}>
               <span className={`${styles.togglePill} ${styles.togglePillOff}`}>
                 <span className={styles.toggleKnob} />
               </span>
-              <span className={`${styles.toggleLabelBar} ${styles.toggleLabelShort}`} />
+              <span className={`${styles.toggleText} ${styles.toggleTextMuted}`}>FOCUS</span>
             </div>
             <div className={styles.toggleRow}>
               <span className={styles.checkSquare}>
                 <HeroIcon name="check" small />
               </span>
-              <span className={styles.toggleLabelBar} />
+              <span className={styles.toggleText}>ACTIVE</span>
             </div>
           </div>
           <div className={styles.searchMock}>
             <HeroIcon name="search" small />
-            <span className={styles.searchBar} />
+            <span className={styles.searchText}>SEARCH</span>
           </div>
         </div>
 
         <div className={styles.cornerPink} aria-hidden="true">
           <div className={styles.checkTile}>
             <HeroIcon name="check" small />
-            <span className={styles.checkBar} />
+            <span className={styles.checkText}>RBU CHAPTER</span>
           </div>
           <div className={styles.discCluster}>
             <span className={`${styles.disc} ${styles.discCoral}`} />
@@ -283,15 +283,15 @@ export default function Hero() {
           <div className={styles.tagStack}>
             <div className={`${styles.tagRow} ${styles.tagCoral}`}>
               <HeroIcon name="code" small />
-              <span className={styles.tagBar} />
+              <span className={styles.tagText}>CODE</span>
             </div>
             <div className={`${styles.tagRow} ${styles.tagPurple}`}>
               <HeroIcon name="terminal" small />
-              <span className={`${styles.tagBar} ${styles.tagBarShort}`} />
+              <span className={styles.tagText}>BUILD</span>
             </div>
             <div className={`${styles.tagRow} ${styles.tagTeal}`}>
               <HeroIcon name="star" small />
-              <span className={styles.tagBar} />
+              <span className={styles.tagText}>SHIP</span>
             </div>
           </div>
 
@@ -300,11 +300,11 @@ export default function Hero() {
               <span className={styles.miniIconBox}>
                 <HeroIcon name="bolt" small />
               </span>
-              <span className={styles.skeletonBarTitle} />
+              <span className={styles.miniCardTitle}>GFG RBU</span>
             </div>
-            <div className={styles.skeletonLines}>
-              <span className={styles.skeletonBar} />
-              <span className={`${styles.skeletonBar} ${styles.skeletonBarShort}`} />
+            <div className={styles.miniCardCopy}>
+              <span className={styles.miniCardLine}>Student developers</span>
+              <span className={styles.miniCardBadge}>Learning together</span>
             </div>
           </div>
         </div>
@@ -350,20 +350,20 @@ export default function Hero() {
         <div className={styles.rightFlank} aria-hidden="true">
           <div className={styles.menuMock}>
             <div className={styles.menuHead}>
-              <span className={styles.menuHeadBar} />
+              <span className={styles.menuHeadText}>CHAPTER</span>
               <HeroIcon name="code" small />
             </div>
             <div className={styles.menuItem}>
               <span className={styles.menuDot} />
-              <span className={styles.menuItemBar} />
+              <span className={styles.menuItemText}>Events</span>
             </div>
             <div className={styles.menuItem}>
               <span className={`${styles.menuDot} ${styles.menuDotAlt}`} />
-              <span className={styles.menuItemBar} />
+              <span className={styles.menuItemText}>Mentors</span>
             </div>
             <div className={styles.menuItem}>
               <span className={`${styles.menuDot} ${styles.menuDotThird}`} />
-              <span className={styles.menuItemBar} />
+              <span className={styles.menuItemText}>Domains</span>
             </div>
           </div>
 
