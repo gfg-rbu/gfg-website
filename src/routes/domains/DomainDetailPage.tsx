@@ -53,7 +53,7 @@ function MemberAvatar({
   }
 
   return (
-    <div className="nb-photo-frame nb-pattern nb-pattern--sunburst">
+    <div className="nb-photo-frame">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}

@@ -11,7 +11,7 @@ function MentorPhoto({ src, alt }: { src?: string | null; alt: string }) {
   const imageSrc = !failed && src ? src : PLACEHOLDER_IMAGE;
 
   return (
-    <div className="nb-photo-frame nb-pattern nb-pattern--sunburst">
+    <div className="nb-photo-frame">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={imageSrc}

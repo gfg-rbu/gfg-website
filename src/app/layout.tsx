@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import "../styles/neo-brutalism.css";
 import "../styles/nb-motion.css";
-import "../styles/nb-patterns.css";
 import CustomCursor from "./CustomCursor";
 import ScrollProgress from "./ScrollProgress";
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-nb-display", display: "swap" });
