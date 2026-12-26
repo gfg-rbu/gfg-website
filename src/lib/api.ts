@@ -253,6 +253,14 @@ export function getMentors(signal?: AbortSignal): Promise<TeamsResponse> {
   });
 }
 
+export function getExecutiveMembers(signal?: AbortSignal): Promise<TeamsResponse> {
+  return apiRequest<TeamsResponse>("/api/executive-members", {
+    method: "GET",
+    cache: "no-store",
+    signal,
+  });
+}
+
 export function submitContact(payload: ContactPayload, signal?: AbortSignal): Promise<ContactResponse> {
   return apiRequest<ContactResponse>("/api/contact", {
     method: "POST",

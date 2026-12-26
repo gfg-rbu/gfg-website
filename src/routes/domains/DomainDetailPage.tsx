@@ -7,6 +7,7 @@ import SiteNav, { saveSiteTheme, useSiteTheme } from "@/components/site-nav/Site
 import { NbReveal, NbSectionDecor } from "@/components/nb";
 import {
   formatMemberName,
+  getExecutiveMembers,
   getLeaders,
   getMemberInitials,
   getTeams,
@@ -144,6 +145,40 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
           return;
         }
 
+        if (slug === "executive-members") {
+          const data = await getExecutiveMembers(controller.signal);
+          const raw = data as unknown;
+          let mapped: MappedTeamMember[] = [];
+
+          if (Array.isArray(raw)) {
+            mapped = (raw as ApiTeamMember[]).map((member, index) =>
+              mapApiMember(member, domain?.name || "Executive Members", index),
+            );
+          } else if (raw && typeof raw === "object") {
+            const record = raw as Record<string, unknown>;
+            if (Array.isArray(record.domains)) {
+              mapped = (record.domains as Array<{ name?: string; members?: ApiTeamMember[] }>).flatMap(
+                (group) =>
+                  (group.members ?? []).map((member, index) =>
+                    mapApiMember(member, group.name?.trim() || domain?.name || "Executive Members", index),
+                  ),
+              );
+            } else {
+              const list =
+                (Array.isArray(record.executiveMembers) ? record.executiveMembers : null) ??
+                (Array.isArray(record.members) ? record.members : null) ??
+                (Array.isArray(record.data) ? record.data : null) ??
+                [];
+              mapped = (list as ApiTeamMember[]).map((member, index) =>
+                mapApiMember(member, domain?.name || "Executive Members", index),
+              );
+            }
+          }
+
+          setLiveMembers(mapped);
+          return;
+        }
+
         const data = await getTeams(undefined, controller.signal);
         const groups = data.domains ?? [];
 
@@ -153,22 +188,6 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
             const label = group.name.trim();
             (group.members ?? []).forEach((member, index) => {
               if ((member.role ?? "").toLowerCase().includes("lead")) {
-                mapped.push(mapApiMember(member, label, index));
-              }
-            });
-          });
-          setLiveMembers(mapped);
-          return;
-        }
-
-        if (slug === "executive-members") {
-          const mapped: MappedTeamMember[] = [];
-          groups.forEach((group) => {
-            const label = group.name.trim();
-            const isExecGroup = label.toLowerCase().includes("exec");
-            (group.members ?? []).forEach((member, index) => {
-              const role = (member.role ?? "").toLowerCase();
-              if (isExecGroup || role.includes("exec")) {
                 mapped.push(mapApiMember(member, label, index));
               }
             });
@@ -216,7 +235,14 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
   const effectiveLoading = usesLiveApi && loading;
   const effectiveError = usesLiveApi ? error : null;
   const staticCount = domain.directoryMembers ? domain.directoryMembers.length : domain.members.length;
-  const memberCount = usesLiveApi ? liveMembers.length : staticCount;
+  const hasFallbackDirectory = Boolean(domain.directoryMembers && domain.directoryMembers.length > 0);
+  const memberCount = usesLiveApi
+    ? liveMembers.length > 0
+      ? liveMembers.length
+      : hasFallbackDirectory
+        ? staticCount
+        : 0
+    : staticCount;
 
   return (
     <div className={`app ${styles.page} nb-dd-page ${lightMode ? "theme-light" : "theme-dark"}`}>
@@ -289,6 +315,30 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
                 <button type="button" className="nb-btn nb-btn-primary" onClick={handleRetry}>
                   RETRY
                 </button>
+              </div>
+            ) : liveMembers.length === 0 && hasFallbackDirectory ? (
+              <div className={`${styles.directoryGrid} nb-dd-dir-grid`}>
+                {(domain.directoryMembers ?? []).map((member, index) => (
+                  <NbReveal key={member.name} delay={Math.min(index * 60, 240)} fill>
+                    <article className={`${styles.directoryCard} nb-card nb-dd-dir-card`}>
+                      <div className={`${styles.directoryPhoto} nb-dd-dir-photo`}>
+                        <span className={`${styles.directoryInitials} nb-dd-initials`} aria-hidden="true">
+                          {getMemberInitials(member.name)}
+                        </span>
+                        <span className={`${styles.directoryIndex} nb-dd-idx`}>{String(index + 1).padStart(2, "0")}</span>
+                        <span className={`${styles.directoryLevel} nb-dd-lvl`}>{domain.code}</span>
+                      </div>
+                      <div className={`${styles.directoryInfo} nb-dd-dir-info`}>
+                        <h3>{member.name}</h3>
+                        <p>{member.role}</p>
+                        <div className={`${styles.directoryFooter} nb-dd-dir-foot`}>
+                          <span>GFG / RBU</span>
+                          <span>TEAM {String(index + 1).padStart(2, "0")}</span>
+                        </div>
+                      </div>
+                    </article>
+                  </NbReveal>
+                ))}
               </div>
             ) : liveMembers.length === 0 ? (
               <div className="nb-card" role="status" aria-live="polite" style={{ padding: "28px", maxWidth: "560px" }}>
