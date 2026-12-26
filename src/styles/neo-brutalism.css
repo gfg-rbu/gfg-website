@@ -978,6 +978,7 @@
   position: absolute;
   top: 14px;
   right: 14px;
+  max-width: calc(100% - 28px);
   padding: 6px 12px;
   border: var(--nb-border-in-sm);
   border-radius: var(--nb-r-pill);
@@ -1004,14 +1005,18 @@
 
 .nb .nb-event-content {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   padding: var(--nb-card-pad);
   display: flex;
   flex-direction: column;
   gap: var(--nb-sp-3);
+  overflow-wrap: anywhere;
 }
 
 .nb .nb-event-index {
   align-self: flex-start;
+  max-width: 100%;
   padding: 4px 10px;
   border: var(--nb-border-in-sm);
   border-radius: var(--nb-r-pill);
@@ -1021,6 +1026,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
 }
 
 .nb .nb-event-title {
@@ -1041,6 +1047,7 @@
   font-family: var(--nb-font-body);
   font-size: 0.95rem;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .nb .nb-event-cta {
@@ -1180,9 +1187,9 @@
 /* Hexagon Neo-Brutalist card grid */
 .nb .nb-domains-lead-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 2.2vw, 28px);
-  width: min(100%, 980px);
+  width: min(100%, 1180px);
   margin: 0 auto;
 }
 
@@ -1214,6 +1221,8 @@
   overflow: visible;
   color: var(--nb-ink-dark);
   isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   transition: transform 160ms var(--nb-ease);
 }
 
@@ -1257,6 +1266,10 @@
 
 .nb .nb-domains-lead-grid .nb-domain-card:nth-child(3) .nb-hex-face {
   fill: var(--nb-purple);
+}
+
+.nb .nb-domains-lead-grid .nb-domain-card:nth-child(4) .nb-hex-face {
+  fill: var(--nb-teal);
 }
 
 .nb .nb-domains-grid .nb-domain-card:nth-child(1) .nb-hex-face {
@@ -1324,6 +1337,14 @@
   .nb .nb-domain-card:focus-visible .nb-hex-shadow {
     transform: translate(2px, 2px);
   }
+}
+
+.nb .nb-domain-card:hover,
+.nb .nb-domain-card:focus,
+.nb .nb-domain-card:focus-visible,
+.nb .nb-domain-card:active {
+  background: transparent;
+  background-color: transparent;
 }
 
 .nb .nb-domain-card:focus-visible {
@@ -2404,6 +2425,7 @@
 }
 
 .nb .hackathon-tooltip {
+  pointer-events: none;
   border: 3px solid var(--nb-border-inner);
   border-radius: var(--nb-r-md);
   background-color: var(--nb-paper);

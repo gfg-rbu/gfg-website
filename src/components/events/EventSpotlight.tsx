@@ -75,6 +75,10 @@ export default function EventSpotlight({
     Boolean(event.shortDescription) &&
     event.shortDescription?.trim() !== event.description?.trim();
 
+  const galleryImages = Array.isArray(event.gallery)
+    ? event.gallery.map((url) => url?.trim()).filter((url): url is string => Boolean(url))
+    : [];
+
   return (
     <section
       ref={panelRef}
@@ -184,6 +188,26 @@ export default function EventSpotlight({
           </div>
         </div>
       </div>
+
+      {galleryImages.length > 0 && (
+        <div className={styles.gallerySection} aria-label={`${event.name} gallery`}>
+          <span className={styles.galleryLabel}>EVENT GALLERY</span>
+          <div className={styles.galleryGrid}>
+            {galleryImages.map((src, idx) => (
+              <figure key={`${src}-${idx}`} className={styles.galleryItem}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={`${event.name} photo ${idx + 1}`}
+                  className={styles.galleryImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

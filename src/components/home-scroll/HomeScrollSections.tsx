@@ -17,9 +17,6 @@ function SectionPlaceholder({ label, className = "" }: { label: string; classNam
 const EventsSection = dynamic(() => import("@/routes/events/EventsSection"), {
   loading: () => <SectionPlaceholder label="EVENTS" />,
 });
-const MentorsSection = dynamic(() => import("@/routes/mentors/MentorsSection"), {
-  loading: () => <SectionPlaceholder label="MENTORS" className={styles.mentorsPlaceholder} />,
-});
 const DomainsSection = dynamic(() => import("@/routes/domains/DomainsSection"), {
   loading: () => <SectionPlaceholder label="DOMAINS" className={styles.domainPlaceholder} />,
 });
@@ -44,7 +41,7 @@ function DeferredSection({
 
     const loadIfTargeted = () => {
       const hash = window.location.hash.replace(/^#/, "");
-      if (hash === id || hash === "events" || hash === "mentors" || hash === "domains") {
+      if (hash === id || hash === "events" || hash === "domains") {
         setShouldLoad(true);
       }
     };
@@ -113,9 +110,6 @@ export default function HomeScrollSections() {
     <>
       <DeferredSection id="events" label="EVENTS" className={styles.events}>
         <EventsSection />
-      </DeferredSection>
-      <DeferredSection id="mentors" label="MENTORS" className={styles.mentors}>
-        <MentorsSection />
       </DeferredSection>
       <DeferredSection id="domains" label="DOMAINS" className={styles.domains}>
         <DomainsSection />

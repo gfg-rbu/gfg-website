@@ -16,6 +16,7 @@ export type Domain = {
   intro: string;
   focus: string[];
   image: string;
+  groupPhoto?: string;
   gallery: { title: string; caption: string; image: string }[];
   members: DomainMember[];
   directoryMembers?: { name: string; role: string }[];
@@ -145,6 +146,7 @@ export const domains: Domain[] = domainContent.map((domain, index) => {
     ...domain,
     number: String(index + 1).padStart(2, "0"),
     image: `/assets/domains/${artworkSlug}-01.svg`,
+    groupPhoto: `/assets/domains/${domain.slug}-group.jpg`,
     gallery: [
     { title: "Inside the domain", caption: "A glimpse into the people and work behind the scenes.", image: `/assets/domains/${artworkSlug}-01.svg` },
     { title: "What we create", caption: "Ideas, experiments and projects brought to life together.", image: `/assets/domains/${artworkSlug}-02.svg` },

@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Hero from "@/components/hero/Hero";
 
-const SECTION_IDS = ["home", "events", "mentors", "domains"] as const;
+const SECTION_IDS = ["home", "events", "domains"] as const;
 type SectionId = (typeof SECTION_IDS)[number];
 
 const HomeMoments = dynamic(() => import("@/components/home-scroll/HomeMoments"));
@@ -243,7 +243,6 @@ function SiteNav() {
       <nav id="site-navigation" aria-label="Main navigation">
         <Link className={`home-nav-link ${activeSection === "home" ? "active" : ""}`} aria-current={activeSection === "home" ? "location" : undefined} href="/#home" onClick={(e) => handleNavClick(e, "home")}>HOME</Link>
         <Link className={`home-nav-link ${activeSection === "events" ? "active" : ""}`} aria-current={activeSection === "events" ? "location" : undefined} href="/#events" onClick={(e) => handleNavClick(e, "events")}>EVENTS</Link>
-        <Link className={`home-nav-link ${activeSection === "mentors" ? "active" : ""}`} aria-current={activeSection === "mentors" ? "location" : undefined} href="/#mentors" onClick={(e) => handleNavClick(e, "mentors")}>MENTORS</Link>
         <Link className={`home-nav-link home-domain-link ${activeSection === "domains" ? "active" : ""}`} aria-current={activeSection === "domains" ? "location" : undefined} href="/#domains" onClick={(e) => handleNavClick(e, "domains")}>DOMAINS</Link>
       </nav>
     </header>

@@ -62,6 +62,20 @@ function normalizeMode(raw?: string): HackathonMode {
   return "Online";
 }
 
+function normalizeRegistrationUrl(raw?: string): string {
+  const trimmed = (raw ?? "").trim();
+  if (!trimmed) return "";
+  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    return parsed.protocol === "https:" || parsed.protocol === "http:"
+      ? parsed.toString()
+      : "";
+  } catch {
+    return "";
+  }
+}
+
 function parseHackathonsCsv(csvText: string): Hackathon[] {
   const lines = csvText
     .replace(/^\uFEFF/, "")
@@ -85,7 +99,7 @@ function parseHackathonsCsv(csvText: string): Hackathon[] {
     (h) => h.includes("type") || h.includes("mode"),
   );
   const linkIdx = headers.findIndex(
-    (h) => h.includes("link") || h.includes("url"),
+    (h) => h.includes("link") || h.includes("url") || h.includes("register"),
   );
   const prizeIdx = headers.findIndex((h) => h.includes("prize"));
 
@@ -104,7 +118,7 @@ function parseHackathonsCsv(csvText: string): Hackathon[] {
       organiser: organiserIdx >= 0 && cols[organiserIdx] ? cols[organiserIdx] : "",
       deadline,
       type: normalizeMode(typeIdx >= 0 ? cols[typeIdx] : undefined),
-      link: linkIdx >= 0 && cols[linkIdx] ? cols[linkIdx] : "",
+      link: linkIdx >= 0 ? normalizeRegistrationUrl(cols[linkIdx]) : "",
       prizePool: prizeIdx >= 0 && cols[prizeIdx] ? cols[prizeIdx] : undefined,
     });
   }

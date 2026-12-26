@@ -148,6 +148,14 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
 
   const effectiveLoading = isLiveEventList && loading;
   const effectiveError = isLiveEventList ? error : null;
+  const liveGalleryImages = isLiveEventList
+    ? apiEvents.flatMap((item) =>
+        (Array.isArray(item.gallery) ? item.gallery : [])
+          .map((src) => src?.trim())
+          .filter((src): src is string => Boolean(src))
+          .map((src) => ({ src, eventName: item.name })),
+      )
+    : [];
   const isUpcomingEvents = event.slug === "upcoming-events";
   const metadata = isUpcomingEvents
     ? [
@@ -305,44 +313,70 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
             </section>
           )}
 
-          <NbReveal variant="pop" delay={80}>
-            <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
-              {[0, 1, 2].map((imageIndex) => (
-                <figure key={imageIndex}>
-                  <Image
-                    src={event.image}
-                    alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`}
-                    fill
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 600px) 100vw, 65vw"
-                  />
-                  <figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption>
-                </figure>
-              ))}
-            </section>
-          </NbReveal>
-          <NbReveal variant="slide" delay={80}>
-            <section className="event-description">
-              <span>EVENT OVERVIEW / FULL BRIEF</span>
-              <div>
-                <h2>{event.type}</h2>
-                {event.overview && <p>{event.overview}</p>}
-                <p>{event.meta}<br />STATUS: {event.status}<br />OPEN TO ALL STUDENTS</p>
-                {event.slug === "hackathon-calendar" && (
-                  <button
-                    className={`event-register-button ${registered ? "is-registered" : ""}`}
-                    type="button"
-                    onClick={() => setRegistered(true)}
-                    disabled={registered}
-                  >
-                    <span>{registered ? "REGISTRATION RECORDED" : "REGISTER FOR HACKATHON"}</span>
-                    <ArrowIcon />
-                  </button>
-                )}
-              </div>
-            </section>
-          </NbReveal>
+          {isLiveEventList && !effectiveLoading && !effectiveError && liveGalleryImages.length > 0 && (
+            <NbReveal variant="pop" delay={80}>
+              <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} gallery`}>
+                {liveGalleryImages.map((image, imageIndex) => (
+                  <figure key={`${image.src}-${imageIndex}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={image.src}
+                      alt={`${image.eventName} photo ${imageIndex + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                    <figcaption>
+                      FRAME_{String(imageIndex + 1).padStart(2, "0")} / {image.eventName}
+                    </figcaption>
+                  </figure>
+                ))}
+              </section>
+            </NbReveal>
+          )}
+
+          {!isLiveEventList && (
+            <>
+              <NbReveal variant="pop" delay={80}>
+                <section className="event-gallery" aria-label={`${event.title.replace(/\n/g, " ")} images`}>
+                  {[0, 1, 2].map((imageIndex) => (
+                    <figure key={imageIndex}>
+                      <Image
+                        src={event.image}
+                        alt={`${event.title.replace(/\n/g, " ")} event moment ${imageIndex + 1}`}
+                        fill
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(max-width: 600px) 100vw, 65vw"
+                      />
+                      <figcaption>FRAME_{String(imageIndex + 1).padStart(2, "0")} / CHAPTER ARCHIVE</figcaption>
+                    </figure>
+                  ))}
+                </section>
+              </NbReveal>
+              <NbReveal variant="slide" delay={80}>
+                <section className="event-description">
+                  <span>EVENT OVERVIEW / FULL BRIEF</span>
+                  <div>
+                    <h2>{event.type}</h2>
+                    {event.overview && <p>{event.overview}</p>}
+                    <p>{event.meta}<br />STATUS: {event.status}<br />OPEN TO ALL STUDENTS</p>
+                    {event.slug === "hackathon-calendar" && (
+                      <button
+                        className={`event-register-button ${registered ? "is-registered" : ""}`}
+                        type="button"
+                        onClick={() => setRegistered(true)}
+                        disabled={registered}
+                      >
+                        <span>{registered ? "REGISTRATION RECORDED" : "REGISTER FOR HACKATHON"}</span>
+                        <ArrowIcon />
+                      </button>
+                    )}
+                  </div>
+                </section>
+              </NbReveal>
+            </>
+          )}
         </article>
       </main>
       <footer className="event-detail-footer">

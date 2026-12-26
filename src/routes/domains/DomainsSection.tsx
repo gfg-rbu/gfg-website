@@ -41,6 +41,13 @@ export default function DomainsSection() {
               </Link>
             </NbReveal>
           ))}
+          <NbReveal delay={210}>
+            <Link className={`${styles.domainCard} nb-domain-card`} href="/mentors">
+              <HexFrame />
+              <span className={`${styles.cardTitle} nb-domain-title`}>Mentors</span>
+              <span className={`${styles.cardRule} nb-domain-rule`} aria-hidden="true" />
+            </Link>
+          </NbReveal>
         </div>
       </section>
 

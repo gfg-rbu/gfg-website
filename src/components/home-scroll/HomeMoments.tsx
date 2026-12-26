@@ -131,7 +131,7 @@ export default function HomeMoments() {
             <span className={styles.cardIndex}>03 / LEVEL UP</span>
             <span className={styles.cardGlyph} aria-hidden="true"><PathIcon name="book" /></span>
             <h3>Learn from builders.</h3>
-            <Link className={styles.pathLink} href="/#mentors" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE MENTORS <span aria-hidden="true">→</span></Link>
+            <Link className={styles.pathLink} href="/mentors" onPointerMove={moveMagnet} onPointerLeave={resetMagnet}>MEET THE MENTORS <span aria-hidden="true">→</span></Link>
           </article>
         </div>
 

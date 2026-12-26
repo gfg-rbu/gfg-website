@@ -80,13 +80,37 @@ function mapApiMember(member: ApiTeamMember, domainLabel: string, index: number)
   };
 }
 
+function DomainHeroPhoto({ src, fallbackSrc, alt }: { src?: string; fallbackSrc: string; alt: string }) {
+  const [useFallback, setUseFallback] = useState(false);
+  const activeSrc = !useFallback && src ? src : fallbackSrc;
+
+  return (
+    <Image
+      src={activeSrc}
+      alt={alt}
+      fill
+      priority
+      sizes="(max-width: 800px) 100vw, 50vw"
+      onError={() => {
+        if (!useFallback && activeSrc !== fallbackSrc) {
+          setUseFallback(true);
+        }
+      }}
+    />
+  );
+}
+
 export default function DomainDetailPage({ slug }: { slug: string }) {
   const lightMode = useSiteTheme();
   const domain = getDomain(slug);
   const currentIndex = domains.findIndex((item) => item.slug === slug);
   const nextDomain = domains[(currentIndex + 1) % domains.length];
 
-  const usesLiveApi = slug === "heads" || slug === "leads" || slug in DOMAIN_MATCHERS;
+  const usesLiveApi =
+    slug === "heads" ||
+    slug === "leads" ||
+    slug === "executive-members" ||
+    slug in DOMAIN_MATCHERS;
 
   const [liveMembers, setLiveMembers] = useState<MappedTeamMember[]>([]);
   const [loading, setLoading] = useState(usesLiveApi);
@@ -129,6 +153,22 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
             const label = group.name.trim();
             (group.members ?? []).forEach((member, index) => {
               if ((member.role ?? "").toLowerCase().includes("lead")) {
+                mapped.push(mapApiMember(member, label, index));
+              }
+            });
+          });
+          setLiveMembers(mapped);
+          return;
+        }
+
+        if (slug === "executive-members") {
+          const mapped: MappedTeamMember[] = [];
+          groups.forEach((group) => {
+            const label = group.name.trim();
+            const isExecGroup = label.toLowerCase().includes("exec");
+            (group.members ?? []).forEach((member, index) => {
+              const role = (member.role ?? "").toLowerCase();
+              if (isExecGroup || role.includes("exec")) {
                 mapped.push(mapApiMember(member, label, index));
               }
             });
@@ -196,7 +236,11 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
             </div>
           </NbReveal>
           <NbReveal variant="pop" delay={90} className={`${styles.heroImage} nb-frame nb-dd-hero-img`}>
-            <Image src={domain.image} alt={`${domain.name} domain artwork`} fill priority sizes="(max-width: 800px) 100vw, 50vw" />
+            <DomainHeroPhoto
+              src={domain.groupPhoto}
+              fallbackSrc={domain.image}
+              alt={`${domain.name} domain group photo`}
+            />
           </NbReveal>
         </section>
 
