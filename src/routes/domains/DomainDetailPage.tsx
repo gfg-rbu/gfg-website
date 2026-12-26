@@ -244,13 +244,15 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
         : 0
     : staticCount;
 
+  const showHeroImage = Boolean(domain.groupPhoto);
+
   return (
     <div className={`app ${styles.page} nb-dd-page ${lightMode ? "theme-light" : "theme-dark"}`}>
       <SiteNav lightMode={lightMode} onThemeToggle={() => saveSiteTheme(!lightMode)} active="domains" />
       <main className={`${styles.detail} nb-dd`}>
         <NbSectionDecor corner="tr" color="teal" />
         <Link className="domain-back-link" href="/domains">← All domains</Link>
-        <section className={`${styles.detailHero} nb-dd-hero`}>
+        <section className={`${styles.detailHero} ${!showHeroImage ? styles.detailHeroSingle : ""} nb-dd-hero`}>
           <NbReveal variant="stamp" className={`${styles.detailCopy} nb-dd-copy`}>
             <span className={`${styles.eyebrow} nb-dd-eyebrow`}>DOMAIN_{domain.number} / GFG RBU</span>
             <h1>{domain.name}<em>.</em></h1>
@@ -261,18 +263,20 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
               ))}
             </div>
           </NbReveal>
-          <NbReveal
-            variant="pop"
-            delay={90}
-            className={`${styles.heroImage} nb-frame nb-dd-hero-img`}
-            style={domain.groupPhotoAspect ? { aspectRatio: domain.groupPhotoAspect } : undefined}
-          >
-            <DomainHeroPhoto
-              src={domain.groupPhoto}
-              fallbackSrc={domain.image}
-              alt={`${domain.name} domain group photo`}
-            />
-          </NbReveal>
+          {showHeroImage && (
+            <NbReveal
+              variant="pop"
+              delay={90}
+              className={`${styles.heroImage} nb-frame nb-dd-hero-img`}
+              style={domain.groupPhotoAspect ? { aspectRatio: domain.groupPhotoAspect } : undefined}
+            >
+              <DomainHeroPhoto
+                src={domain.groupPhoto}
+                fallbackSrc={domain.image}
+                alt={`${domain.name} domain group photo`}
+              />
+            </NbReveal>
+          )}
         </section>
 
         <section className={`${styles.membersSection} nb-dd-members`}>

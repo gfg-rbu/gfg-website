@@ -18,6 +18,7 @@
 .detail { padding-top:38px; }
 .detail > .domain-back-link { margin-bottom:34px; }
 .detailHero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7vw; padding:20px 0 100px; }
+.detailHeroSingle { grid-template-columns:1fr; }
 .detailCopy h1 { margin:18px 0; color:var(--paper); font:900 clamp(70px,9vw,132px)/.88 "Barlow Condensed",sans-serif; letter-spacing:-.035em; text-transform:uppercase; }
 .detailCopy > p { max-width:520px; color:var(--grey); font-size:13px; line-height:1.9; }
 .focusList { display:flex; flex-wrap:wrap; gap:9px; margin-top:28px; }

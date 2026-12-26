@@ -29,7 +29,6 @@ const GROUP_PHOTO_BY_SLUG: Record<string, { src: string; aspect: string }> = {
   media: { src: "/assets/group/Media_Group.jpg", aspect: "4 / 3" },
   "public-relations": { src: "/assets/group/PR_Group.jpg", aspect: "4 / 3" },
   management: { src: "/assets/group/Management_Group.jpg", aspect: "16 / 9" },
-  heads: { src: "/assets/group/Heads.JPG", aspect: "3 / 2" },
   leads: { src: "/assets/group/Leads.JPG", aspect: "5184 / 2912" },
   "executive-members": { src: "/assets/group/Group.JPG", aspect: "3 / 2" },
 };
