@@ -28,6 +28,22 @@ function formatEventDate(value?: string) {
     .toUpperCase();
 }
 
+function extractGalleryUrl(entry: unknown): string | null {
+  if (typeof entry === "string") {
+    const trimmed = entry.trim();
+    return trimmed || null;
+  }
+  if (entry && typeof entry === "object") {
+    const record = entry as Record<string, unknown>;
+    const candidate = record.url ?? record.secure_url ?? record.src ?? record.image;
+    if (typeof candidate === "string") {
+      const trimmed = candidate.trim();
+      return trimmed || null;
+    }
+  }
+  return null;
+}
+
 export default function EventDetailPage({ event, index }: { event: EventDetail; index: number }) {
   const [registered, setRegistered] = useState(false);
   const lightMode = useSiteTheme();
@@ -71,7 +87,8 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
           event.slug === "upcoming-events" ? { upcoming: true } : {},
           controller.signal,
         );
-        const sorted = [...(data.events ?? [])].sort((a, b) => {
+        const eventsList = Array.isArray(data?.events) ? data.events : [];
+        const sorted = [...eventsList].sort((a, b) => {
           const timeA = new Date(a.startDate).getTime() || 0;
           const timeB = new Date(b.startDate).getTime() || 0;
           return event.slug === "upcoming-events" ? timeA - timeB : timeB - timeA;
@@ -150,10 +167,10 @@ export default function EventDetailPage({ event, index }: { event: EventDetail; 
   const effectiveError = isLiveEventList ? error : null;
   const liveGalleryImages = isLiveEventList
     ? apiEvents.flatMap((item) =>
-        (Array.isArray(item.gallery) ? item.gallery : [])
-          .map((src) => src?.trim())
+        (Array.isArray(item?.gallery) ? item.gallery : [])
+          .map((entry) => extractGalleryUrl(entry))
           .filter((src): src is string => Boolean(src))
-          .map((src) => ({ src, eventName: item.name })),
+          .map((src) => ({ src, eventName: item.name ?? "Event" })),
       )
     : [];
   const isUpcomingEvents = event.slug === "upcoming-events";

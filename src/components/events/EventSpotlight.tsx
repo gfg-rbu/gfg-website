@@ -76,7 +76,17 @@ export default function EventSpotlight({
     event.shortDescription?.trim() !== event.description?.trim();
 
   const galleryImages = Array.isArray(event.gallery)
-    ? event.gallery.map((url) => url?.trim()).filter((url): url is string => Boolean(url))
+    ? event.gallery
+        .map((entry: unknown) => {
+          if (typeof entry === "string") return entry.trim() || null;
+          if (entry && typeof entry === "object") {
+            const record = entry as Record<string, unknown>;
+            const candidate = record.url ?? record.secure_url ?? record.src ?? record.image;
+            return typeof candidate === "string" ? candidate.trim() || null : null;
+          }
+          return null;
+        })
+        .filter((url): url is string => Boolean(url))
     : [];
 
   return (
