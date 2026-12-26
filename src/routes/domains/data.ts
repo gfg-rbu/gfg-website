@@ -17,9 +17,21 @@ export type Domain = {
   focus: string[];
   image: string;
   groupPhoto?: string;
+  groupPhotoAspect?: string;
   gallery: { title: string; caption: string; image: string }[];
   members: DomainMember[];
   directoryMembers?: { name: string; role: string }[];
+};
+
+const GROUP_PHOTO_BY_SLUG: Record<string, { src: string; aspect: string }> = {
+  technical: { src: "/assets/group/Technical_Group.jpg", aspect: "4 / 3" },
+  graphics: { src: "/assets/group/Graphics_Group.jpg", aspect: "16 / 9" },
+  media: { src: "/assets/group/Media_Group.jpg", aspect: "4 / 3" },
+  "public-relations": { src: "/assets/group/PR_Group.jpg", aspect: "4 / 3" },
+  management: { src: "/assets/group/Management_Group.jpg", aspect: "16 / 9" },
+  heads: { src: "/assets/group/Heads.JPG", aspect: "3 / 2" },
+  leads: { src: "/assets/group/Leads.JPG", aspect: "5184 / 2912" },
+  "executive-members": { src: "/assets/group/Group.JPG", aspect: "3 / 2" },
 };
 
 const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
@@ -141,12 +153,14 @@ const domainContent: Omit<Domain, "number" | "image" | "gallery">[] = [
 
 export const domains: Domain[] = domainContent.map((domain, index) => {
   const artworkSlug = ["heads", "leads", "executive-members"].includes(domain.slug) ? "management" : domain.slug;
+  const groupMedia = GROUP_PHOTO_BY_SLUG[domain.slug];
 
   return {
     ...domain,
     number: String(index + 1).padStart(2, "0"),
     image: `/assets/domains/${artworkSlug}-01.svg`,
-    groupPhoto: `/assets/domains/${domain.slug}-group.jpg`,
+    groupPhoto: groupMedia?.src,
+    groupPhotoAspect: groupMedia?.aspect,
     gallery: [
     { title: "Inside the domain", caption: "A glimpse into the people and work behind the scenes.", image: `/assets/domains/${artworkSlug}-01.svg` },
     { title: "What we create", caption: "Ideas, experiments and projects brought to life together.", image: `/assets/domains/${artworkSlug}-02.svg` },

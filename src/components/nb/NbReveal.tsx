@@ -8,12 +8,14 @@ export function NbReveal({
   delay = 0,
   variant = "pop",
   fill = false,
+  style,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   variant?: "pop" | "stamp" | "slide";
   fill?: boolean;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -52,14 +54,20 @@ export function NbReveal({
     return () => observer.disconnect();
   }, []);
 
-  const style = delay ? ({ "--nb-delay": `${delay}ms` } as CSSProperties) : undefined;
+  const mergedStyle =
+    delay || style
+      ? ({
+          ...style,
+          ...(delay ? { "--nb-delay": `${delay}ms` } : {}),
+        } as CSSProperties)
+      : undefined;
 
   return (
     <div
       ref={ref}
       className={`nb-reveal ${fill ? "nb-reveal-fill" : ""} ${className}`.trim()}
       data-nb-variant={variant}
-      style={style}
+      style={mergedStyle}
     >
       {children}
     </div>

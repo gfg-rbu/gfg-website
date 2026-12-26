@@ -261,7 +261,12 @@ export default function DomainDetailPage({ slug }: { slug: string }) {
               ))}
             </div>
           </NbReveal>
-          <NbReveal variant="pop" delay={90} className={`${styles.heroImage} nb-frame nb-dd-hero-img`}>
+          <NbReveal
+            variant="pop"
+            delay={90}
+            className={`${styles.heroImage} nb-frame nb-dd-hero-img`}
+            style={domain.groupPhotoAspect ? { aspectRatio: domain.groupPhotoAspect } : undefined}
+          >
             <DomainHeroPhoto
               src={domain.groupPhoto}
               fallbackSrc={domain.image}
